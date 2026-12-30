@@ -1,0 +1,99 @@
+Write a review memo comparing the two contracts. Explain timing, who pays, thresholds, conditions, governing law, and what cannot be known. Distinguish the two forms of notice and the two audit regimes. Describe the assignment exception. Do not supply legal advice.
+
+Franchisee must give Pretzel Time written notice of its election to obtain a Successor Franchise. [S1]
+
+The notice must be given not more than twelve months before the expiration of the current Agreement. [S1]
+
+The notice must also be given not less than six months before the expiration of the current Agreement. [S1]
+
+The excerpt does not specify the exact form or delivery method for this written notice. [S1]
+
+The excerpt does not state what happens if Franchisee fails to give this notice within the twelve-to-six-month window. [S1]
+
+The excerpt does not state whether this notice is required for every renewal or only for a Successor Franchise. [S1]
+
+The excerpt does not identify the recipients or addresses for this written notice. [S1]
+
+The excerpt does not specify any consequences for late or missing notice beyond the general release provision. [S1]
+
+The excerpt does not define the term "Successor Franchise" in this passage. [S2]
+
+The excerpt does not state whether Pretzel Time must acknowledge receipt of this notice. [S1]
+
+Term shall expire Effective Date twenty years. [S3]
+
+The term of this Agreement shall commence on the Effective Date of this Agreement. [S3]
+
+The term of this Agreement shall expire twenty (20) years from the effective date of this Agreement. [S3]
+
+References in this Agreement to the term of this Agreement mean the initial term and any renewal term. [S3]
+
+The excerpt does not supply the actual Effective Date, so the precise calendar expiration date cannot be known from this excerpt alone. [S3]
+
+Proposed test: verify that the Agreement states a commencement on the Effective Date and an expiration twenty years from the effective date of this Agreement. [S3]
+
+Proposed interpretation: the twenty-year period is the initial term, while references to the term also include any renewal term. [S3]
+
+If an audit shows Franchisee’s actual net revenues exceed reported net revenues by two percent (2%) or more for any thirty-day period, Franchisee must pay Pretzel Time within fifteen (15) days after receiving the inspection or audit report. [S5]
+
+The payment equals the royalty of seven percent (7%) plus the Advertising Fund Fee of one percent (1%) of the understated amount, plus interest from the date those payments were originally due. [S5]
+
+The audit is conducted at Pretzel Time’s expense, except when it discloses an understatement of two percent (2%) or more as described above. [S5]
+
+In that case, Franchisee bears the audit cost, including attorneys’ charges, independent accountants’ charges, their travel expenses, room and board, and compensation of Pretzel Time’s representatives and independent accountants. [S5]
+
+Franchisee is never obligated to pay more than ten thousand dollars ($10,000) for such inspection or audit costs. [S5]
+
+The stated remedies are in addition to Pretzel Time’s other remedies and rights under the agreement or applicable law. [S5]
+
+The excerpt is irrelevant to the requested subsection on Lanham Act conflict laws governed. [S6]
+
+It contains only a fragment of a franchise agreement concerning applicable law, entire agreement, and amendment requirements, with no discussion of Lanham Act conflict laws or governing-law selection. [S6]
+
+The audit will be conducted at the expense of Pretzel Time, provided that if an audit disclosed an understatement of two percent (2%), as described above, Franchisee will bear the cost of the audit, including without limitation, the charges of attorneys and any independent accountants, their travel expenses, room and board, and compensation of Pretzel Time's representatives and independent accountants. [S8]
+
+Providing that in no case will Franchisee be obligated to pay more than ten thousand dollars ($10,000) for such inspection or audit costs. [S8]
+
+The foregoing remedies shall be in addition to Pretzel Time's other remedies and rights under this Agreement or applicable law. [S9]
+
+Array may inspect Ono’s records no more than once each Calendar Year, at reasonable times and on reasonable prior written notice. [S10]
+
+Such records for any particular calendar quarter are subject to no more than one inspection. [S10]
+
+The Auditor must execute a reasonable confidentiality agreement before beginning any inspection. [S10]
+
+Inspections under Section 7.4 are at Array’s expense unless an underpayment exceeding [ * ] of the amount paid for the inspected period is established. [S10]
+
+If that threshold is exceeded, Ono must pay all reasonable inspection costs for that period and any unpaid amounts discovered. [S10]
+
+Ono must also pay interest on unpaid amounts at the rate in Section 7.1. [S10]
+
+This Agreement and all questions regarding its validity or interpretation, or the breach or performance of this Agreement, shall be governed by, and construed and enforced in accordance with, the laws of the State of New York, United States, without reference to conflict of law principles. [S11]
+
+The Parties hereby agree that the provisions of the United Nations Convention on Contracts for the International Sale of Goods shall not apply to this Agreement and are strictly excluded. [S11]
+
+This passage states that the agreement and all questions about its validity, interpretation, breach, or performance are governed by New York State law in the United States. [S11]
+
+Assigning party may transfer this Agreement to an entity acquiring substantially all of its business or assets, whether through merger, acquisition, or otherwise, without the other party’s written consent. [S12]
+
+The acquiring party must agree in writing, delivered to the non-assigning party, to assume all rights and obligations of the assigning party under this Agreement. [S12]
+
+This exception does not apply to assignments to an Affiliate, which require the other party’s prior written consent, not to be unreasonably withheld or delayed. [S12]
+
+For an Affiliate assignment, the assigning party must guarantee performance by that Affiliate, and the Affiliate must agree in a writing delivered to the non-assigning party to assume all rights and obligations under this Agreement. [S12]
+
+If the non-assigning party reasonably believes the proposed assignment could result in material adverse tax consequences to it, it has no obligation to consent to the proposed assignment. [S13]
+
+[S1] pretzel.txt L520-535
+[S2] pretzel.txt L530-540
+[S3] pretzel.txt L370-384
+[S4] pretzel.txt L512-522
+[S5] pretzel.txt L1352-1359
+[S6] pretzel.txt L2036-2048
+[S7] pretzel.txt L517-528
+[S8] pretzel.txt L1349-1359
+[S9] pretzel.txt L1355-1367
+[S10] array.txt L1646-1652
+[S11] array.txt L2800-2806
+[S12] array.txt L2863-2870
+[S13] array.txt L2866-2872

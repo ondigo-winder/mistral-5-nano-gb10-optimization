@@ -1,0 +1,38 @@
+[
+ {
+  "variant": "speedeager",
+  "records_total": 116,
+  "mismatches": 0,
+  "issues": []
+ },
+ {
+  "variant": "speedgraph",
+  "records_total": 120,
+  "mismatches": 0,
+  "issues": []
+ },
+ {
+  "variant": "speedgraphm2",
+  "records_total": 116,
+  "mismatches": 0,
+  "issues": []
+ },
+ {
+  "variant": "speedgraphm4",
+  "records_total": 116,
+  "mismatches": 0,
+  "issues": []
+ },
+ {
+  "variant": "speedgraphb32",
+  "records_total": 120,
+  "mismatches": 0,
+  "issues": []
+ },
+ {
+  "variant": "precgraph",
+  "records_total": 116,
+  "mismatches": 0,
+  "issues": []
+ }
+]

@@ -1,0 +1,1553 @@
+{
+  "tag": "long-262144-general",
+  "q": "Write a close reading of how ordinary objects and games become unreliable in Alice. Follow the fall, the tea party and the croquet game. Make each episode concrete. Contrast the three scenes, clearly marking interpretation and avoiding invented quotations.",
+  "text": "Alice falls down a rabbit-hole and lands in a deep well. [S1]\n\nAs she falls, she looks at the sides of the well and notices they are filled with cupboards and book-shelves. [S1]\n\nShe takes down a jar from one of the shelves as she passes. [S1]\n\nThe jar is labelled \"ORANGE MARMALADE\", but to her great disappointment it is empty. [S1]\n\nShe does not like to drop the jar for fear of killing somebody underneath, so she manages to put it into one of the cupboards as she falls past it. [S1]\n\nAlice is falling down a rabbit-hole and wonders how many miles she has fallen. [S2]\n\nShe estimates four thousand miles down, which would place her near the centre of the earth. [S2]\n\nShe recalls learning this in schoolroom lessons, though there is no one to listen to her, so it is good practice to say it over. [S2]\n\nShe then wonders what Latitude or Longitude she has reached, admitting she has no idea what either term means but thinking they are nice grand words to say. [S2]\n\nShe wonders if she will fall right through the earth and come out among the Antipathies, people who walk with their heads downward. [S2]\n\nShe is glad there is no one listening because the word does not sound right. [S2]\n\nShe decides she will have to ask them what the name of the country is, such as New Zealand or Australia, and tries to curtsey as she speaks while falling through the air. [S2]\n\nShe worries that an ignorant little girl asking such a question will be thought foolish, so she decides it will never do to ask and hopes she will see the answer written up somewhere. [S2]\n\nThe Dormouse explains that three sisters named Elsie, Lacie, and Tillie lived at the bottom of a treacle-well and were learning to draw. [S3]\n\nAlice asks what they drew, and the Dormouse answers \"Treacle\" without considering the question. [S3]\n\nThe Hatter interrupts to request a clean cup and proposes that everyone move one place on. [S3]\n\nThe Dormouse follows the Hatter, the March Hare moves into the Dormouse's place, and Alice unwillingly takes the March Hare's place. [S3]\n\nThe Hatter is the only one who gains an advantage from the change, while Alice is worse off because the March Hare has just upset the milk-jug into his plate. [S3]\n\nAlice does not wish to offend the Dormouse again, so she cautiously asks where the sisters drew the treacle from. [S3]\n\nThe Dormouse begins a story about three little sisters named Elsie, Lacie, and Tillie who lived at the bottom of a well. [S4]\n\nThe March Hare and the Hatter pinch the Dormouse on both sides to wake it up so it can tell the story. [S4]\n\nAlice pleads for the Dormouse to tell a story, and the Hatter warns that the Dormouse will fall asleep again before the story is finished if it is not quick. [S4]\n\nThe Dormouse claims it was not asleep and heard every word the others were saying. [S4]\n\nThe excerpt ends as the Dormouse begins the story in a great hurry. [S4]\n\nAlice asks what they lived on, and the Dormouse replies that they lived on treacle. [S5]\n\nAlice remarks that they couldn't have done that and would have been ill, to which the Dormouse agrees they were very ill. [S5]\n\nThe Dormouse explains that three sisters\u2014Elsie, Lacie, and Tillie\u2014lived at the bottom of a well and subsisted on treacle. [S7]\n\nAlice questions the plausibility of this diet, noting they would have become ill, which the Dormouse confirms. [S7]\n\nThe Hatter and March Hare interrupt to silence her, and the Dormouse suggests she finish the story herself if she cannot be civil. [S7]\n\nAlice apologizes and asks to continue, prompting the Dormouse to begin recounting how the sisters learned to draw treacle. [S7]\n\nAlice's croquet game transforms ordinary objects into unreliable participants. [S8]\n\nThe balls are live hedgehogs, the mallets are live flamingoes, and the soldiers must double themselves up and stand on their hands and feet to make the arches. [S8]\n\nAlice struggles to manage her flamingo, which twists itself round and looks up in her face with a puzzled expression. [S9]\n\nThe hedgehog unrolls itself and crawls away when she tries to hit it. [S9]\n\nThe soldiers, doubled up as arches, keep getting up and walking off to other parts of the ground. [S10]\n\nThese living, mobile objects make the game confusing and difficult to control. [S8]\n\nAlice's flamingo mallet becomes unreliable because its neck and head act independently of her control. [S12]\n\nShe tucks the body under her arm with legs hanging down, but the neck twists around to look up at her face with a puzzled expression, causing her to laugh. [S13]\n\nWhen she finally gets the head down to strike the hedgehog, the hedgehog unrolls and crawls away. [S14]\n\nThe tea party at the March Hare's house subverts social ritual\u2014the Hatter's watch tells the day of the month but not the time, the Dormouse sleeps through conversations, and the party keeps moving around the table because it is \"always tea-time\" with no time to wash things. [S16]\n\nThe croquet game in the Queen's garden makes even the playing equipment unstable: the balls are live hedgehogs that crawl away, the mallets are live flamingoes that twist and look puzzled, and the soldiers must double themselves up to form arches. [S9]\n\nThe Queen's croquet game transforms ordinary sports equipment into living, uncontrollable creatures. [S9]\n\nThe balls are live hedgehogs that unroll and crawl away when Alice attempts to strike them. [S9]\n\nThe mallets are live flamingoes whose necks twist independently, looking up at Alice with puzzled expressions. [S9]\n\nThe soldiers must double themselves up and stand on their hands and feet to form the arches. [S9]\n\nAlice finds the game extremely difficult because the equipment refuses to remain still or obey her commands. [S9]",
+  "words": 991,
+  "sources": [
+    {
+      "path": "alice.txt",
+      "start": 85,
+      "end": 108,
+      "digest": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+    },
+    {
+      "path": "alice.txt",
+      "start": 106,
+      "end": 127,
+      "digest": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+    },
+    {
+      "path": "alice.txt",
+      "start": 1842,
+      "end": 1865,
+      "digest": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+    },
+    {
+      "path": "alice.txt",
+      "start": 1779,
+      "end": 1802,
+      "digest": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+    },
+    {
+      "path": "alice.txt",
+      "start": 1794,
+      "end": 1817,
+      "digest": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+    },
+    {
+      "path": "alice.txt",
+      "start": 1795,
+      "end": 1818,
+      "digest": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+    },
+    {
+      "path": "alice.txt",
+      "start": 1830,
+      "end": 1853,
+      "digest": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+    },
+    {
+      "path": "alice.txt",
+      "start": 2070,
+      "end": 2093,
+      "digest": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+    },
+    {
+      "path": "alice.txt",
+      "start": 2084,
+      "end": 2103,
+      "digest": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+    },
+    {
+      "path": "alice.txt",
+      "start": 2098,
+      "end": 2121,
+      "digest": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+    },
+    {
+      "path": "alice.txt",
+      "start": 734,
+      "end": 755,
+      "digest": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+    },
+    {
+      "path": "alice.txt",
+      "start": 2087,
+      "end": 2107,
+      "digest": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+    },
+    {
+      "path": "alice.txt",
+      "start": 2089,
+      "end": 2111,
+      "digest": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+    },
+    {
+      "path": "alice.txt",
+      "start": 2093,
+      "end": 2114,
+      "digest": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+    },
+    {
+      "path": "alice.txt",
+      "start": 1254,
+      "end": 1277,
+      "digest": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+    },
+    {
+      "path": "alice.txt",
+      "start": 1765,
+      "end": 1788,
+      "digest": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+    }
+  ],
+  "chapter_words": [
+    289,
+    358,
+    344
+  ],
+  "gaps": [],
+  "status": "checked",
+  "calls": [
+    {
+      "stage": "chapter",
+      "sample": "Alice falls down a rabbit-hole and lands in a deep well. As she falls, she looks at the sides of the well and notices they are filled with c",
+      "seconds": 4.5713246170198545,
+      "prompt_hash": "02af5182883d83c127505bfd5e1d596da22b66076acd8bf52b4e19f00227ce1b",
+      "finish": "stop",
+      "ttft": 0.2948566289851442,
+      "generated": 109,
+      "cached": 262272,
+      "n": 262743,
+      "decode_tps": 25.25448578176599
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1526055419817567,
+      "prompt_hash": "cf1e2277b3c0823b51d89ed16b9bd0dfc53b5c2aa2cc780a29f24346e9080db7",
+      "finish": "stop",
+      "ttft": 0.3389791799709201,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262836,
+      "decode_tps": 25.81037313995033
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1690048429882154,
+      "prompt_hash": "5a95cd835384ac159b24d403dc6002bc047d117d57948597712a26ec6524ff79",
+      "finish": "stop",
+      "ttft": 0.3426081769866869,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262848,
+      "decode_tps": 25.411525559036026
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1534374059410766,
+      "prompt_hash": "8c245b0680936dfeb81d9f4c5519db0491ca0be417fed4479b792565f60493cf",
+      "finish": "stop",
+      "ttft": 0.3383208679733798,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262836,
+      "decode_tps": 25.763187252167167
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1525473990477622,
+      "prompt_hash": "4cbd79345c0ebb785819753284ccdd83c4157c1a18802117d6b6fe79338c1138",
+      "finish": "stop",
+      "ttft": 0.34211329906247556,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262843,
+      "decode_tps": 25.91203899290671
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1760226429905742,
+      "prompt_hash": "7f748b86faed1dc97b2596e164ee9fbe79b565f58308bd89e4ee4ff7e04c872e",
+      "finish": "stop",
+      "ttft": 0.359319020062685,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262855,
+      "decode_tps": 25.713122129561306
+    },
+    {
+      "stage": "chapter",
+      "sample": "Alice is falling down a rabbit-hole and wonders how many miles she has fallen. She estimates four thousand miles down, which would place her",
+      "seconds": 8.801540561951697,
+      "prompt_hash": "8c8d1ca8ddebc21f8a21e3bb556dcc85778ab971fa0d63850c56bb2fc7b5e07a",
+      "finish": "stop",
+      "ttft": 0.3222548369085416,
+      "generated": 214,
+      "cached": 262272,
+      "n": 262776,
+      "decode_tps": 25.120040402803614
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1778894460294396,
+      "prompt_hash": "79ab8b822ad78cd4d233e8a57e16f0d4dff411f47f653d3535ca97895e5e2980",
+      "finish": "stop",
+      "ttft": 0.36633318196982145,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262870,
+      "decode_tps": 25.876209611090268
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1817172650480643,
+      "prompt_hash": "1caa3142f507a6a2f220a690176815ef258329db7524eee993055178b9fc0693",
+      "finish": "stop",
+      "ttft": 0.3677501829806715,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262871,
+      "decode_tps": 25.79956912589408
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1830607460578904,
+      "prompt_hash": "fbdb90d4b943a44d223ce5389f34bbcbf382e0987d55204a4327cd8be73ad4d6",
+      "finish": "stop",
+      "ttft": 0.36866175301838666,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262883,
+      "decode_tps": 25.785886499716437
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1855918739456683,
+      "prompt_hash": "c916ed2f7b12ccd4e8a9a144cb392d5668b994345f0f20ad4cd58a056b3cc7b7",
+      "finish": "stop",
+      "ttft": 0.36741142091341317,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262884,
+      "decode_tps": 25.666709491985525
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1747014690190554,
+      "prompt_hash": "21583a2784f45cf38a582af4d085db0b65d77029e0d9f80c304c0dc4bfc9b4ff",
+      "finish": "stop",
+      "ttft": 0.3699032230069861,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262881,
+      "decode_tps": 26.093496232203606
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.190204833052121,
+      "prompt_hash": "40c512c81bcb9b8cc7135a1216b47138350bcf2aa43ea9e85e6e33a2584c63ed",
+      "finish": "stop",
+      "ttft": 0.3636377659859136,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262869,
+      "decode_tps": 25.406286841957996
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1888190100435168,
+      "prompt_hash": "13296f53f11008c379708a21b64bba011aeb8b1eed8796dbc9b62c393dda437c",
+      "finish": "stop",
+      "ttft": 0.3711727550253272,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262890,
+      "decode_tps": 25.683478486100114
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1819582700263709,
+      "prompt_hash": "a668c506c6b699e681a435426b3416098ff9d9f821c989a92fbe0ac64e420099",
+      "finish": "stop",
+      "ttft": 0.3695006659254432,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262889,
+      "decode_tps": 25.847502557673483
+    },
+    {
+      "stage": "chapter",
+      "sample": "The Dormouse explains that three sisters named Elsie, Lacie, and Tillie lived at the bottom of a treacle-well and were learning to draw.\n\nAl",
+      "seconds": 6.693700396921486,
+      "prompt_hash": "cf70ad097b3b265834176bc40248da891f2b77fed86a998eb0502d3d985ff407",
+      "finish": "stop",
+      "ttft": 0.2924081909004599,
+      "generated": 163,
+      "cached": 262272,
+      "n": 262686,
+      "decode_tps": 25.30739025592732
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1553350330796093,
+      "prompt_hash": "ac5bc9708da7e2396c659c43eccaa72875d9efc7112d191be1a55f089406adae",
+      "finish": "stop",
+      "ttft": 0.3343607420101762,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262804,
+      "decode_tps": 25.579363724830632
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1436855560168624,
+      "prompt_hash": "0844f02b5e0452bc2962b0d012236f14222db4902928ebee428fe1dc99f9042e",
+      "finish": "stop",
+      "ttft": 0.32711618300527334,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262791,
+      "decode_tps": 25.717349552983983
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1394202270312235,
+      "prompt_hash": "527b060d0e4ce9c4be0dd3e98d77539e07f7f86b45a140a63d9acaed7158e7cd",
+      "finish": "stop",
+      "ttft": 0.3259881450794637,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262789,
+      "decode_tps": 25.816537687587047
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.142625181004405,
+      "prompt_hash": "3ddc2be83f3da7c855ff3b574915b0587e2273a2d1282bbb65728b9e31792498",
+      "finish": "stop",
+      "ttft": 0.32895766000729054,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262801,
+      "decode_tps": 25.809067534446264
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1468184540281072,
+      "prompt_hash": "80f5416a2aad5c9786cbd39017a14db85e1fd254e864ba70217fbf37aeb6b95f",
+      "finish": "stop",
+      "ttft": 0.3325879480689764,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262806,
+      "decode_tps": 25.791222321328828
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1488920609699562,
+      "prompt_hash": "d1ee17f008c6e2bdfa341126a989cc4fd1f73aa630645e1c15e15c1f0c4438b9",
+      "finish": "stop",
+      "ttft": 0.33105115103535354,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262797,
+      "decode_tps": 25.677365542498027
+    },
+    {
+      "stage": "chapter",
+      "sample": "The Dormouse begins a story about three little sisters named Elsie, Lacie, and Tillie who lived at the bottom of a well. The March Hare and ",
+      "seconds": 5.0851396979996935,
+      "prompt_hash": "79351103862a389db7caf7b259b63e80f37e6aa188d69210d370d5ff3ea1d83f",
+      "finish": "stop",
+      "ttft": 0.22293045104015619,
+      "generated": 124,
+      "cached": 262272,
+      "n": 262655,
+      "decode_tps": 25.297142461919965
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.132067656959407,
+      "prompt_hash": "3bf64060528574b50ffa6ad38c2cb682c4042a1bd28c6bfce2d46d96f6024d3a",
+      "finish": "stop",
+      "ttft": 0.31924100092146546,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262768,
+      "decode_tps": 25.835766880927377
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1309697580290958,
+      "prompt_hash": "ea3638e555bb0a81529bfa007b55afff6d606bd461313f23e977994a70bf76b8",
+      "finish": "stop",
+      "ttft": 0.31591150409076363,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262764,
+      "decode_tps": 25.765029552831045
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1390818089712411,
+      "prompt_hash": "1287876a647f543a068f2de89f2e7bc0bb5fc83b558d592c3e77fa1547a77b5a",
+      "finish": "stop",
+      "ttft": 0.3211330729536712,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262776,
+      "decode_tps": 25.67398062407289
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.147391721024178,
+      "prompt_hash": "c02c73c6c825faade56926b014e78c67e5504d13132525478d449577d9572998",
+      "finish": "stop",
+      "ttft": 0.3146507239434868,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262756,
+      "decode_tps": 25.21792498942518
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1350713609717786,
+      "prompt_hash": "1b1ef355b539ad88226999d3345be3be43453e6718d0ac36fefa81e95318a4f8",
+      "finish": "stop",
+      "ttft": 0.31440011295489967,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262754,
+      "decode_tps": 25.58880922262807
+    },
+    {
+      "stage": "chapter",
+      "sample": "The Dormouse begins a story about three little sisters named Elsie, Lacie, and Tillie who lived at the bottom of a well. Alice asks what the",
+      "seconds": 4.201151735032909,
+      "prompt_hash": "5027755c706f239eb7f8a2404d227b2f11ec38ccbc9c34dde272f1dded3b5ab4",
+      "finish": "stop",
+      "ttft": 0.3672393970191479,
+      "generated": 98,
+      "cached": 262272,
+      "n": 262886,
+      "decode_tps": 25.30052631569894
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1279577349778265,
+      "prompt_hash": "1c56ad394e3800b3a0a4b8f8561d53bb70cd9a37c7993d15eea403cbb96b3094",
+      "finish": "stop",
+      "ttft": 0.3137366909068078,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262753,
+      "decode_tps": 25.791522035591505
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1283609559759498,
+      "prompt_hash": "c617ccaaaf69867acfaae7335af57162c4c6db809ba7b04da2d8cc109f6eebbd",
+      "finish": "stop",
+      "ttft": 0.31268948898650706,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262760,
+      "decode_tps": 25.74565968024943
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2504769180668518,
+      "prompt_hash": "4e674b035c26c7feb7d451d44ebd6844144ff4ef7ad9cdd11f1049463da0b508",
+      "finish": "stop",
+      "ttft": 0.3162889570230618,
+      "generated": 25,
+      "cached": 262272,
+      "n": 262757,
+      "decode_tps": 25.69076138937205
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2690782010322437,
+      "prompt_hash": "a8e20f66bddf43f403b84d72f46126ca553ad8b80306e4fc949433c12d74d98e",
+      "finish": "stop",
+      "ttft": 0.3174622720107436,
+      "generated": 25,
+      "cached": 262272,
+      "n": 262764,
+      "decode_tps": 25.220258791462246
+    },
+    {
+      "stage": "chapter",
+      "sample": "The Dormouse begins a story about three little sisters named Elsie, Lacie, and Tillie who lived at the bottom of a well. Alice asks what the",
+      "seconds": 3.264732234994881,
+      "prompt_hash": "7214dbf7844b264c92b96e1c1d3881d3be10887089a001c75fcd13a0c5945533",
+      "finish": "stop",
+      "ttft": 0.3670004589948803,
+      "generated": 75,
+      "cached": 262272,
+      "n": 262896,
+      "decode_tps": 25.53721521532571
+    },
+    {
+      "stage": "chapter",
+      "sample": "The Dormouse explains that three sisters\u2014Elsie, Lacie, and Tillie\u2014lived at the bottom of a well and subsisted on treacle. Alice questions th",
+      "seconds": 6.017746489029378,
+      "prompt_hash": "859833521f5ef113b9e3b78ddfb647af712cbe7d355cdc146e63e9724b8d45f2",
+      "finish": "stop",
+      "ttft": 0.3845108300447464,
+      "generated": 144,
+      "cached": 262272,
+      "n": 262943,
+      "decode_tps": 25.385055526999768
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1524370739934966,
+      "prompt_hash": "9405a0b984a7583dafb2735841f3bd0afffcb3d6df90b3d11676a12520e49260",
+      "finish": "stop",
+      "ttft": 0.33529080799780786,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262821,
+      "decode_tps": 25.69919349066792
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1432401989586651,
+      "prompt_hash": "5cf81a60a8aefa55020421810c7d38023e2ba99a1f9b1fb6bce857523155d6d9",
+      "finish": "stop",
+      "ttft": 0.3323627089848742,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262810,
+      "decode_tps": 25.89787022041857
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.267855269019492,
+      "prompt_hash": "47c56e5cb3041895d4ba09e590e38c4e334dbe18bbd23ee3c51e5ba327cc54ec",
+      "finish": "stop",
+      "ttft": 0.3350439660716802,
+      "generated": 25,
+      "cached": 262272,
+      "n": 262824,
+      "decode_tps": 25.72867623297092
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2510737780248746,
+      "prompt_hash": "2aea17cbeba23d2ea8813a30b4b8b5299fb9495128e0477f265c03971c8cd5cf",
+      "finish": "stop",
+      "ttft": 0.3182289390824735,
+      "generated": 25,
+      "cached": 262272,
+      "n": 262774,
+      "decode_tps": 25.72775128092003
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1511371339438483,
+      "prompt_hash": "13977e02692e9b2d2cfba036cac28db770ae9edd9ec5b6e602b517544011a30f",
+      "finish": "stop",
+      "ttft": 0.33626553299836814,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262815,
+      "decode_tps": 25.770931243197204
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1437288579763845,
+      "prompt_hash": "1eb930d69cea1a6ec76957e1fecd9469d02f5140c8d9658d27d483ef0f0cb29a",
+      "finish": "stop",
+      "ttft": 0.33084342489019036,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262813,
+      "decode_tps": 25.833898782355558
+    },
+    {
+      "stage": "chapter",
+      "sample": "Alice's croquet game transforms ordinary objects into unreliable participants. The balls are live hedgehogs, the mallets are live flamingoes",
+      "seconds": 5.417564030969515,
+      "prompt_hash": "4bdcd1ed33a6b9978ef96ed15528195a3943f215aac0244200d1c1a16dd77d78",
+      "finish": "stop",
+      "ttft": 0.2939974080072716,
+      "generated": 131,
+      "cached": 262272,
+      "n": 262709,
+      "decode_tps": 25.3729500495573
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1480740630067885,
+      "prompt_hash": "24b39fbce7537cf09c7b7d73c9fa3361723705f16678b64908db9687782d7b8b",
+      "finish": "stop",
+      "ttft": 0.3324694139882922,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262801,
+      "decode_tps": 25.74776887953193
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.162960857967846,
+      "prompt_hash": "f6412a33f7e3247d735d9763c1c081d227134122b149b14d547f60c6e7a46936",
+      "finish": "stop",
+      "ttft": 0.336020644987002,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262827,
+      "decode_tps": 25.394822588566583
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1534332239534706,
+      "prompt_hash": "00e1703f08c156ff9117a36bb7c36202f60b70e34a1f5275c7d53c3e3908e153",
+      "finish": "stop",
+      "ttft": 0.3359938960056752,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262815,
+      "decode_tps": 25.6899800168914
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1682273569749668,
+      "prompt_hash": "79bfebe06489bb9b15cbe34eace9c7ee9235f2754e815aa74da3747c173d9bd8",
+      "finish": "stop",
+      "ttft": 0.3585968529805541,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262851,
+      "decode_tps": 25.937757898688215
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.14603026304394,
+      "prompt_hash": "c4cc3de230b1d88a6f888fa3a41285c058364c6e6321198e9067521dfbe3f4e7",
+      "finish": "stop",
+      "ttft": 0.3337529010605067,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262807,
+      "decode_tps": 25.853238047557827
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1565763059770688,
+      "prompt_hash": "bfd600d61e2dd535630f483f0280f534ebb892c164ab00943f5942979091d63a",
+      "finish": "stop",
+      "ttft": 0.33967483101878315,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262843,
+      "decode_tps": 25.706894458811384
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1673342100111768,
+      "prompt_hash": "a09920eb7fa2a855088c6e5c53797c3a28d3b278a7a55454ac695a7db2877d91",
+      "finish": "stop",
+      "ttft": 0.3338047320721671,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262811,
+      "decode_tps": 25.19406998289339
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.176537274965085,
+      "prompt_hash": "f7b334db31a0cad2784eeec73832a8fa6965b51da8881463696aeef8a8fbc653",
+      "finish": "stop",
+      "ttft": 0.36349349399097264,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262874,
+      "decode_tps": 25.828867388715253
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1468139870557934,
+      "prompt_hash": "59694d00836328025bcefb023b13e8cff89e03e31bb8eb1074661a9e5482f232",
+      "finish": "stop",
+      "ttft": 0.33239581796806306,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262803,
+      "decode_tps": 25.785279352894506
+    },
+    {
+      "stage": "chapter",
+      "sample": "Alice's flamingo mallet becomes unreliable because its neck and head act independently of her control. She tucks the body under her arm with",
+      "seconds": 4.382198689039797,
+      "prompt_hash": "f98b63326ba4e0a4ebeb440753c3d8de52c0761569aacda6edade9555a6bca52",
+      "finish": "stop",
+      "ttft": 0.32050142902880907,
+      "generated": 104,
+      "cached": 262272,
+      "n": 262789,
+      "decode_tps": 25.358857001499263
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.183644643984735,
+      "prompt_hash": "9644763d28e625edfacf83856bd687aef08d511bec0242a75a1ad04c5c7eab05",
+      "finish": "stop",
+      "ttft": 0.36773890000768006,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262885,
+      "decode_tps": 25.73826714056148
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1563042280031368,
+      "prompt_hash": "1272826c1eefb4151cf0d2a8d85593d7edf95173eaebc4dcdeb84ac3e2f1b3fa",
+      "finish": "stop",
+      "ttft": 0.3435766249895096,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262848,
+      "decode_tps": 25.83891567375236
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1973795579979196,
+      "prompt_hash": "95549f5d7cc307a99cc9fdcb438307e5b306780963a7ebf2fbc15e13c6d73a6e",
+      "finish": "stop",
+      "ttft": 0.37395975401159376,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262901,
+      "decode_tps": 25.503394378341593
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1800465829437599,
+      "prompt_hash": "eee0eae50a89680525da4a457162ad3593accb56befb4f30b5b2dc78fc500d6d",
+      "finish": "stop",
+      "ttft": 0.3657419510418549,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262876,
+      "decode_tps": 25.788874552944655
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1847605500370264,
+      "prompt_hash": "350a9d4c93ffdb243773076466d0f4fbb81c5174a12476ed3b5ec78e474cb5a8",
+      "finish": "stop",
+      "ttft": 0.37090120604261756,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262890,
+      "decode_tps": 25.802984452979715
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1756394481053576,
+      "prompt_hash": "2209b060139a44cf7989c3396e072d9db4a60cc27d5d5b88bc33ff6f59bb7575",
+      "finish": "stop",
+      "ttft": 0.3618496130220592,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262863,
+      "decode_tps": 25.80518838484935
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1927375049563125,
+      "prompt_hash": "2e026c31cfd40869e897c9e69fae5faeb2797a0d5e0f0e6e3c8a41848eac75ee",
+      "finish": "stop",
+      "ttft": 0.3706665299832821,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262887,
+      "decode_tps": 25.545239570937223
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1773315640166402,
+      "prompt_hash": "7dca4204ea3ffb64415fd06fa28f0d0898faffae334dc5429083d1111715174f",
+      "finish": "stop",
+      "ttft": 0.3647700899746269,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262865,
+      "decode_tps": 25.84419846480957
+    },
+    {
+      "stage": "chapter",
+      "sample": "Alice's Adventures in Wonderland presents a world where ordinary objects and games become unreliable through three escalating episodes. The ",
+      "seconds": 9.810902309021913,
+      "prompt_hash": "ea48f76f799e8b71796296396f7701b9be87e00236e8e7061cb8a5138dcb80c5",
+      "finish": "stop",
+      "ttft": 0.2942879779729992,
+      "generated": 242,
+      "cached": 262272,
+      "n": 262715,
+      "decode_tps": 25.32413226137716
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1483034669654444,
+      "prompt_hash": "48b7bcf4db47483d15b38478d0e3028f02949401ce67159a5687f3bc6995516c",
+      "finish": "stop",
+      "ttft": 0.33483985997736454,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262821,
+      "decode_tps": 25.8155371913371
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1130173669662327,
+      "prompt_hash": "db5c1317a8f2522d24787519382b23621f88b3d39c19897a5c14f838c1bd1cf5",
+      "finish": "stop",
+      "ttft": 0.299181264010258,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262682,
+      "decode_tps": 25.803721318979157
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1832350360928103,
+      "prompt_hash": "3a2850688d9bf681312cdcfe8963157dacb61ac095275247b15ab1e178d508d9",
+      "finish": "stop",
+      "ttft": 0.3622397120343521,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262853,
+      "decode_tps": 25.57870840992112
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.3074641959974542,
+      "prompt_hash": "fc656e83f2416c92c5a45550d7cc159785bc738b58b5a2c2a07f6d8c88b09706",
+      "finish": "stop",
+      "ttft": 0.3712955869268626,
+      "generated": 25,
+      "cached": 262272,
+      "n": 262896,
+      "decode_tps": 25.636407552509898
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1783739790553227,
+      "prompt_hash": "a22944acf24d2d3db147654ff2bfc2000acfa735daf287c7fe5cf579c761e21d",
+      "finish": "stop",
+      "ttft": 0.3635781930061057,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262860,
+      "decode_tps": 25.773329169784777
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1337857770267874,
+      "prompt_hash": "b3db918f35a4edc571186f5e8e0a9f09e80b4a21070229d6e5c038f0ea380399",
+      "finish": "stop",
+      "ttft": 0.32689047104213387,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262797,
+      "decode_tps": 26.025681205783844
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1872736799996346,
+      "prompt_hash": "d438cf3c276187735c48a78c1ab385162a420092d54f75d235c66fab09e7d7a8",
+      "finish": "stop",
+      "ttft": 0.36256566597148776,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262854,
+      "decode_tps": 25.463557577704442
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1865517519181594,
+      "prompt_hash": "727f08e94a1782b3b2df545957ca83dc466181afbd8cffbc78cb417dfb7bd8ee",
+      "finish": "stop",
+      "ttft": 0.3720789129147306,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262880,
+      "decode_tps": 25.78354856583694
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1568685990059748,
+      "prompt_hash": "20cb7c26672fbd7e45bdfa4ac2e417e18bf8aea5b7524d88149d9cc0ea790b42",
+      "finish": "stop",
+      "ttft": 0.34258360497187823,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262848,
+      "decode_tps": 25.78949649552386
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1369987060315907,
+      "prompt_hash": "32d07a72a3093e82ac355ebf5d0aec29f6f0316749bc5dfe0f39b18812ce2cef",
+      "finish": "stop",
+      "ttft": 0.3210207379888743,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262783,
+      "decode_tps": 25.735988988002493
+    },
+    {
+      "stage": "chapter",
+      "sample": "The Queen's croquet game transforms ordinary sports equipment into living, uncontrollable creatures. The balls are live hedgehogs that unrol",
+      "seconds": 4.338071434991434,
+      "prompt_hash": "38fd590d19ea981fac78f2218f6a4c29fd1e5797a6712e8514e003925ae5ecc6",
+      "finish": "stop",
+      "ttft": 0.3921947800554335,
+      "generated": 101,
+      "cached": 262272,
+      "n": 262987,
+      "decode_tps": 25.342910776216833
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1569071600679308,
+      "prompt_hash": "51050c12d353a07b381693e65f65c0cc868a6d0e4708587a8ce06ed9127b19b8",
+      "finish": "stop",
+      "ttft": 0.34539840009529144,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262844,
+      "decode_tps": 25.877724352239934
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.170342797995545,
+      "prompt_hash": "aa0130be39eb72a58c778a530039f63111a4c48bbc52fa63c10852c19dc1a352",
+      "finish": "stop",
+      "ttft": 0.342122440924868,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262845,
+      "decode_tps": 25.355570918679973
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1776241899933666,
+      "prompt_hash": "62325f362e0ffe8f05e1bc7517c608c2e992e9f1116be3f071ea82881acfd475",
+      "finish": "stop",
+      "ttft": 0.3607091410085559,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262849,
+      "decode_tps": 25.706467307827086
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1552503650309518,
+      "prompt_hash": "8754bacd6e12e8447d3e6601d22561cdfcd3a0214661d45c48bfdbe83e457f89",
+      "finish": "stop",
+      "ttft": 0.34195396304130554,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262844,
+      "decode_tps": 25.82084458830219
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1590639329515398,
+      "prompt_hash": "1f787a4157c9da465ab2a8c657b0a728b847bb5e2a1b71b652bd7be858553d56",
+      "finish": "stop",
+      "ttft": 0.34316330205183476,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262843,
+      "decode_tps": 25.738428436858797
+    }
+  ],
+  "checks": [
+    {
+      "claim": "Alice falls down a rabbit-hole and lands in a deep well.",
+      "path": "alice.txt",
+      "start": 85,
+      "quote": "In another moment down went Alice after it, never once considering how in the world she was to get out again. The rabbit-hole went straight on like a tunnel for some way, and then dipped suddenly down, so suddenly that Alice had not a moment to think about stopping herself before she found herself falling down a very deep well.",
+      "accepted": true
+    },
+    {
+      "claim": "As she falls, she looks at the sides of the well and notices they are filled with cupboards and book-shelves.",
+      "path": "alice.txt",
+      "start": 85,
+      "quote": "looked at the sides of the well, and noticed that they were filled with cupboards and book-shelves; here and there she saw maps and pictures",
+      "accepted": true
+    },
+    {
+      "claim": "She takes down a jar from one of the shelves as she passes.",
+      "path": "alice.txt",
+      "start": 85,
+      "quote": "hung upon pegs. She took down a jar from one of the shelves as she passed; it was labelled \u201cORANGE MARMALADE\u201d, but to her great",
+      "accepted": true
+    },
+    {
+      "claim": "The jar is labelled \"ORANGE MARMALADE\", but to her great disappointment it is empty.",
+      "path": "alice.txt",
+      "start": 85,
+      "quote": "hung upon pegs. She took down a jar from one of the shelves as she passed; it was labelled \u201cORANGE MARMALADE\u201d, but to her great disappointment it was empty: she did not like to drop the jar for fear",
+      "accepted": true
+    },
+    {
+      "claim": "She does not like to drop the jar for fear of killing somebody underneath, so she manages to put it into one of the cupboards as she falls past it.",
+      "path": "alice.txt",
+      "start": 85,
+      "quote": "disappointment it was empty: she did not like to drop the jar for fear of killing somebody underneath, so managed to put it into one of the cupboards as she fell past it.",
+      "accepted": true
+    },
+    {
+      "claim": "Alice is falling down a rabbit-hole and wonders how many miles she has fallen.",
+      "path": "alice.txt",
+      "start": 106,
+      "quote": "Down, down, down. Would the fall _never_ come to an end? \u201cI wonder how many miles I\u2019ve fallen by this time?\u201d she said aloud. \u201cI must be",
+      "accepted": true
+    },
+    {
+      "claim": "She estimates four thousand miles down, which would place her near the centre of the earth.",
+      "path": "alice.txt",
+      "start": 106,
+      "quote": "Down, down, down. Would the fall _never_ come to an end? \u201cI wonder how many miles I\u2019ve fallen by this time?\u201d she said aloud. \u201cI must be getting somewhere near the centre of the earth. Let me see: that would be four thousand miles down, I think\u2014\u201d (for, you see, Alice had learnt",
+      "accepted": true
+    },
+    {
+      "claim": "She recalls learning this in schoolroom lessons, though there is no one to listen to her, so it is good practice to say it over.",
+      "path": "alice.txt",
+      "start": 106,
+      "quote": "be four thousand miles down, I think\u2014\u201d (for, you see, Alice had learnt several things of this sort in her lessons in the schoolroom, and though this was not a _very_ good opportunity for showing off her knowledge, as there was no one to listen to her, still it was good practice to say it over) \u201c\u2014yes, that\u2019s about the right distance\u2014but",
+      "accepted": true
+    },
+    {
+      "claim": "She then wonders what Latitude or Longitude she has reached, admitting she has no idea what either term means but thinking they are nice grand words to say.",
+      "path": "alice.txt",
+      "start": 106,
+      "quote": "then I wonder what Latitude or Longitude I\u2019ve got to?\u201d (Alice had no idea what Latitude was, or Longitude either, but thought they were nice grand words to say.)",
+      "accepted": true
+    },
+    {
+      "claim": "She wonders if she will fall right through the earth and come out among the Antipathies, people who walk with their heads downward.",
+      "path": "alice.txt",
+      "start": 106,
+      "quote": "Presently she began again. \u201cI wonder if I shall fall right _through_ the earth! How funny it\u2019ll seem to come out among the people that walk with their heads downward! The Antipathies, I think\u2014\u201d (she was rather",
+      "accepted": true
+    },
+    {
+      "claim": "She is glad there is no one listening because the word does not sound right.",
+      "path": "alice.txt",
+      "start": 106,
+      "quote": "with their heads downward! The Antipathies, I think\u2014\u201d (she was rather glad there _was_ no one listening, this time, as it didn\u2019t sound at all the right word) \u201c\u2014but I shall have to ask them what the name of the",
+      "accepted": true
+    },
+    {
+      "claim": "She decides she will have to ask them what the name of the country is, such as New Zealand or Australia, and tries to curtsey as she speaks while falling through the air.",
+      "path": "alice.txt",
+      "start": 106,
+      "quote": "Presently she began again. \u201cI wonder if I shall fall right _through_ the earth! How funny it\u2019ll seem to come out among the people that walk with their heads downward! The Antipathies, I think\u2014\u201d (she was rather glad there _was_ no one listening, this time, as it didn\u2019t sound at all the right word) \u201c\u2014but I shall have to ask them what the name of the",
+      "accepted": true
+    },
+    {
+      "claim": "She worries that an ignorant little girl asking such a question will be thought foolish, so she decides it will never do to ask and hopes she will see the answer written up somewhere.",
+      "path": "alice.txt",
+      "start": 106,
+      "quote": "the right word) \u201c\u2014but I shall have to ask them what the name of the",
+      "accepted": true
+    },
+    {
+      "claim": "The Dormouse explains that three sisters named Elsie, Lacie, and Tillie lived at the bottom of a treacle-well and were learning to draw.",
+      "path": "alice.txt",
+      "start": 1842,
+      "quote": "\u201cOne, indeed!\u201d said the Dormouse indignantly. However, he consented to go on. \u201cAnd so these three little sisters\u2014they were learning to draw, you know\u2014\u201d \u201cWhat did they draw?\u201d said Alice, quite forgetting her promise. \u201cTreacle,\u201d said the Dormouse, without considering at all this time.",
+      "accepted": true
+    },
+    {
+      "claim": "Alice asks what they drew, and the Dormouse answers \"Treacle\" without considering the question.",
+      "path": "alice.txt",
+      "start": 1842,
+      "quote": "\u201cWhat did they draw?\u201d said Alice, quite forgetting her promise. \u201cTreacle,\u201d said the Dormouse, without considering at all this time.",
+      "accepted": true
+    },
+    {
+      "claim": "The Hatter interrupts to request a clean cup and proposes that everyone move one place on.",
+      "path": "alice.txt",
+      "start": 1842,
+      "quote": "\u201cI want a clean cup,\u201d interrupted the Hatter: \u201clet\u2019s all move one place on.\u201d",
+      "accepted": true
+    },
+    {
+      "claim": "The Dormouse follows the Hatter, the March Hare moves into the Dormouse's place, and Alice unwillingly takes the March Hare's place.",
+      "path": "alice.txt",
+      "start": 1842,
+      "quote": "\u201cI want a clean cup,\u201d interrupted the Hatter: \u201clet\u2019s all move one place on.\u201d He moved on as he spoke, and the Dormouse followed him: the March Hare moved into the Dormouse\u2019s place, and Alice rather unwillingly took the place of the March Hare. The Hatter was the only one who got any",
+      "accepted": true
+    },
+    {
+      "claim": "The Hatter is the only one who gains an advantage from the change, while Alice is worse off because the March Hare has just upset the milk-jug into his plate.",
+      "path": "alice.txt",
+      "start": 1842,
+      "quote": "He moved on as he spoke, and the Dormouse followed him: the March Hare moved into the Dormouse\u2019s place, and Alice rather unwillingly took the place of the March Hare. The Hatter was the only one who got any advantage from the change: and Alice was a good deal worse off than before, as the March Hare had just upset the milk-jug into his plate.",
+      "accepted": true
+    },
+    {
+      "claim": "Alice does not wish to offend the Dormouse again, so she cautiously asks where the sisters drew the treacle from.",
+      "path": "alice.txt",
+      "start": 1842,
+      "quote": "Alice did not wish to offend the Dormouse again, so she began very cautiously: \u201cBut I don\u2019t understand. Where did they draw the treacle from?\u201d",
+      "accepted": true
+    },
+    {
+      "claim": "The Dormouse begins a story about three little sisters named Elsie, Lacie, and Tillie who lived at the bottom of a well.",
+      "path": "alice.txt",
+      "start": 1779,
+      "quote": "\u201cOnce upon a time there were three little sisters,\u201d the Dormouse began in a great hurry; \u201cand their names were Elsie, Lacie, and Tillie; and they lived at the bottom of a well\u2014\u201d",
+      "accepted": true
+    },
+    {
+      "claim": "The March Hare and the Hatter pinch the Dormouse on both sides to wake it up so it can tell the story.",
+      "path": "alice.txt",
+      "start": 1779,
+      "quote": "\u201cThen the Dormouse shall!\u201d they both cried. \u201cWake up, Dormouse!\u201d And they pinched it on both sides at once.",
+      "accepted": true
+    },
+    {
+      "claim": "Alice pleads for the Dormouse to tell a story, and the Hatter warns that the Dormouse will fall asleep again before the story is finished if it is not quick.",
+      "path": "alice.txt",
+      "start": 1779,
+      "quote": "\u201cYes, please do!\u201d pleaded Alice. \u201cAnd be quick about it,\u201d added the Hatter, \u201cor you\u2019ll be asleep again before it\u2019s done.\u201d",
+      "accepted": true
+    },
+    {
+      "claim": "The Dormouse claims it was not asleep and heard every word the others were saying.",
+      "path": "alice.txt",
+      "start": 1779,
+      "quote": "The Dormouse slowly opened his eyes. \u201cI wasn\u2019t asleep,\u201d he said in a hoarse, feeble voice: \u201cI heard every word you fellows were saying.\u201d",
+      "accepted": true
+    },
+    {
+      "claim": "The excerpt ends as the Dormouse begins the story in a great hurry.",
+      "path": "alice.txt",
+      "start": 1779,
+      "quote": "\u201cOnce upon a time there were three little sisters,\u201d the Dormouse began in a great hurry; \u201cand their names were Elsie, Lacie, and Tillie; and they lived at the bottom of a well\u2014\u201d",
+      "accepted": true
+    },
+    {
+      "claim": "Alice asks what they lived on, and the Dormouse replies that they lived on treacle.",
+      "path": "alice.txt",
+      "start": 1794,
+      "quote": "\u201cWhat did they live on?\u201d said Alice, who always took a great interest in questions of eating and drinking. \u201cThey lived on treacle,\u201d said the Dormouse, after thinking a minute or two.",
+      "accepted": true
+    },
+    {
+      "claim": "Alice remarks that they couldn't have done that and would have been ill, to which the Dormouse agrees they were very ill.",
+      "path": "alice.txt",
+      "start": 1794,
+      "quote": "\u201cThey couldn\u2019t have done that, you know,\u201d Alice gently remarked; \u201cthey\u2019d have been ill.\u201d \u201cSo they were,\u201d said the Dormouse; \u201c_very_ ill.\u201d",
+      "accepted": true
+    },
+    {
+      "claim": "Alice then asks why they lived at the bottom of a well, but the excerpt ends before the Dormouse answers.",
+      "path": "alice.txt",
+      "start": 1794,
+      "quote": "Alice tried to fancy to herself what such an extraordinary way of living would be like, but it puzzled her too much, so she went on: \u201cBut why did they live at the bottom of a well?\u201d",
+      "accepted": false
+    },
+    {
+      "claim": "Alice then asks why they lived at the bottom of a well, but the excerpt ends before the Dormouse answers.",
+      "path": "alice.txt",
+      "start": 1796,
+      "quote": "Alice tried to fancy to herself what such an extraordinary way of living would be like, but it puzzled her too much, so she went on: \u201cBut why did they live at the bottom of a well?\u201d \u201cTake some more tea,\u201d the March Hare said to Alice, very earnestly.",
+      "accepted": false
+    },
+    {
+      "claim": "The Dormouse explains that three sisters\u2014Elsie, Lacie, and Tillie\u2014lived at the bottom of a well and subsisted on treacle.",
+      "path": "alice.txt",
+      "start": 1830,
+      "quote": "\u201cOne, indeed!\u201d said the Dormouse indignantly. However, he consented to go on. \u201cAnd so these three little sisters\u2014they were learning to draw, you know\u2014\u201d \u201cWhat did they draw?\u201d said Alice, quite forgetting her promise. \u201cTreacle,\u201d said the Dormouse, without considering at all this time.",
+      "accepted": true
+    },
+    {
+      "claim": "Alice questions the plausibility of this diet, noting they would have become ill, which the Dormouse confirms.",
+      "path": "alice.txt",
+      "start": 1830,
+      "quote": "some tea and bread-and-butter, and then turned to the Dormouse, and repeated her question. \u201cWhy did they live at the bottom of a well?\u201d",
+      "accepted": true
+    },
+    {
+      "claim": "When Alice asks where they drew the treacle from, the Dormouse replies that they drew it from a treacle-well, a concept Alice rejects as nonexistent.",
+      "path": "alice.txt",
+      "start": 1830,
+      "quote": "\u201cWhat did they draw?\u201d said Alice, quite forgetting her promise. \u201cTreacle,\u201d said the Dormouse, without considering at all this time.",
+      "accepted": false
+    },
+    {
+      "claim": "When Alice asks where they drew the treacle from, the Dormouse replies that they drew it from a treacle-well, a concept Alice rejects as nonexistent.",
+      "path": "alice.txt",
+      "start": 1862,
+      "quote": "cautiously: \u201cBut I don\u2019t understand. Where did they draw the treacle from?\u201d \u201cYou can draw water out of a water-well,\u201d said the Hatter; \u201cso I should think you could draw treacle out of a treacle-well\u2014eh, stupid?\u201d \u201cBut they were _in_ the well,\u201d Alice said to the Dormouse, not choosing to notice this last remark. \u201cOf course they were,\u201d said the Dormouse; \u201c\u2014well in.\u201d",
+      "accepted": false
+    },
+    {
+      "claim": "The Hatter and March Hare interrupt to silence her, and the Dormouse suggests she finish the story herself if she cannot be civil.",
+      "path": "alice.txt",
+      "start": 1830,
+      "quote": "\u201cThere\u2019s no such thing!\u201d Alice was beginning very angrily, but the Hatter and the March Hare went \u201cSh! sh!\u201d and the Dormouse sulkily remarked, \u201cIf you can\u2019t be civil, you\u2019d better finish the story for yourself.\u201d",
+      "accepted": true
+    },
+    {
+      "claim": "Alice apologizes and asks to continue, prompting the Dormouse to begin recounting how the sisters learned to draw treacle.",
+      "path": "alice.txt",
+      "start": 1830,
+      "quote": "\u201cNo, please go on!\u201d Alice said very humbly; \u201cI won\u2019t interrupt again. I dare say there may be _one_.\u201d \u201cOne, indeed!\u201d said the Dormouse indignantly. However, he consented to go on. \u201cAnd so these three little sisters\u2014they were learning to draw, you know\u2014\u201d \u201cWhat did they draw?\u201d said Alice, quite forgetting her promise. \u201cTreacle,\u201d said the Dormouse, without considering at all this time.",
+      "accepted": true
+    },
+    {
+      "claim": "Alice's croquet game transforms ordinary objects into unreliable participants.",
+      "path": "alice.txt",
+      "start": 2070,
+      "quote": "began. Alice thought she had never seen such a curious croquet-ground in her life; it was all ridges and furrows; the balls were live hedgehogs, the mallets live flamingoes, and the soldiers had to double themselves up and to stand on their hands and feet, to make the arches.",
+      "accepted": true
+    },
+    {
+      "claim": "The balls are live hedgehogs, the mallets are live flamingoes, and the soldiers must double themselves up and stand on their hands and feet to make the arches.",
+      "path": "alice.txt",
+      "start": 2070,
+      "quote": "in her life; it was all ridges and furrows; the balls were live hedgehogs, the mallets live flamingoes, and the soldiers had to double themselves up and to stand on their hands and feet, to make the arches.",
+      "accepted": true
+    },
+    {
+      "claim": "Alice struggles to manage her flamingo, which twists itself round and looks up in her face with a puzzled expression.",
+      "path": "alice.txt",
+      "start": 2070,
+      "quote": "The chief difficulty Alice found at first was in managing her flamingo: she succeeded in getting its body tucked away, comfortably enough,",
+      "accepted": false
+    },
+    {
+      "claim": "Alice struggles to manage her flamingo, which twists itself round and looks up in her face with a puzzled expression.",
+      "path": "alice.txt",
+      "start": 2084,
+      "quote": "The chief difficulty Alice found at first was in managing her flamingo: she succeeded in getting its body tucked away, comfortably enough, under her arm, with its legs hanging down, but generally, just as she had got its neck nicely straightened out, and was going to give the hedgehog a blow with its head, it _would_ twist itself round and look up in her face, with such a puzzled expression that she could not help bursting out laughing: and when she had got its head down, and was",
+      "accepted": true
+    },
+    {
+      "claim": "The hedgehog unrolls itself and crawls away when she tries to hit it.",
+      "path": "alice.txt",
+      "start": 2070,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "The hedgehog unrolls itself and crawls away when she tries to hit it.",
+      "path": "alice.txt",
+      "start": 2084,
+      "quote": "going to begin again, it was very provoking to find that the hedgehog had unrolled itself, and was in the act of crawling away: besides all",
+      "accepted": true
+    },
+    {
+      "claim": "The soldiers, doubled up as arches, keep getting up and walking off to other parts of the ground.",
+      "path": "alice.txt",
+      "start": 2070,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "The soldiers, doubled up as arches, keep getting up and walking off to other parts of the ground.",
+      "path": "alice.txt",
+      "start": 2098,
+      "quote": "wanted to send the hedgehog to, and, as the doubled-up soldiers were always getting up and walking off to other parts of the ground, Alice",
+      "accepted": true
+    },
+    {
+      "claim": "These living, mobile objects make the game confusing and difficult to control.",
+      "path": "alice.txt",
+      "start": 2070,
+      "quote": "in her life; it was all ridges and furrows; the balls were live hedgehogs, the mallets live flamingoes, and the soldiers had to double themselves up and to stand on their hands and feet, to make the arches.",
+      "accepted": true
+    },
+    {
+      "claim": "Alice's flamingo mallet becomes unreliable because its neck and head act independently of her control.",
+      "path": "alice.txt",
+      "start": 734,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Alice's flamingo mallet becomes unreliable because its neck and head act independently of her control.",
+      "path": "alice.txt",
+      "start": 2087,
+      "quote": "The chief difficulty Alice found at first was in managing her flamingo: she succeeded in getting its body tucked away, comfortably enough, under her arm, with its legs hanging down, but generally, just as she had got its neck nicely straightened out, and was going to give the hedgehog a blow with its head, it _would_ twist itself round and look up in her face, with such a puzzled expression that she could not help bursting out laughing: and when she had got its head down, and was",
+      "accepted": true
+    },
+    {
+      "claim": "She tucks the body under her arm with legs hanging down, but the neck twists around to look up at her face with a puzzled expression, causing her to laugh.",
+      "path": "alice.txt",
+      "start": 734,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "She tucks the body under her arm with legs hanging down, but the neck twists around to look up at her face with a puzzled expression, causing her to laugh.",
+      "path": "alice.txt",
+      "start": 2089,
+      "quote": "she succeeded in getting its body tucked away, comfortably enough, under her arm, with its legs hanging down, but generally, just as she had got its neck nicely straightened out, and was going to give the hedgehog a blow with its head, it _would_ twist itself round and look up in her face, with such a puzzled expression that she could not help bursting out laughing: and when she had got its head down, and was",
+      "accepted": true
+    },
+    {
+      "claim": "When she finally gets the head down to strike the hedgehog, the hedgehog unrolls and crawls away.",
+      "path": "alice.txt",
+      "start": 734,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "When she finally gets the head down to strike the hedgehog, the hedgehog unrolls and crawls away.",
+      "path": "alice.txt",
+      "start": 2093,
+      "quote": "bursting out laughing: and when she had got its head down, and was going to begin again, it was very provoking to find that the hedgehog had unrolled itself, and was in the act of crawling away: besides all",
+      "accepted": true
+    },
+    {
+      "claim": "The mallet's head and neck do not obey her intentions, making the croquet game difficult to manage.",
+      "path": "alice.txt",
+      "start": 734,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "The mallet's head and neck do not obey her intentions, making the croquet game difficult to manage.",
+      "path": "alice.txt",
+      "start": 240,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Alice's Adventures in Wonderland presents a world where ordinary objects and games become unreliable through three escalating episodes.",
+      "path": "alice.txt",
+      "start": 1254,
+      "quote": "CHAPTER VI. Pig and Pepper For a minute or two she stood looking at the house, and wondering what to do next, when suddenly a footman in livery came running out of the wood\u2014(she considered him to be a footman because he was in livery: otherwise, judging by his face only, she would have called him a fish)\u2014and rapped loudly at the door with his knuckles. It was opened by another footman in livery, with a round face, and large eyes like a frog; and both footmen, Alice noticed, had powdered hair that curled all over their heads. She felt very curious to know what it was all about, and crept a little way out of the wood to listen. The Fish-Footman began by producing from under his arm a great letter, nearly as large as himself, and this he handed over to the other, saying, in a solemn tone, \u201cFor the Duchess. An invitation from the Queen to play croquet.\u201d The Frog-Footman repeated, in the same solemn tone, only changing the order of the words a little, \u201cFrom the Queen. An invitation for the Duchess to play croquet.\u201d Then they both bowed low, and their curls got entangled together.",
+      "accepted": false
+    },
+    {
+      "claim": "Alice's Adventures in Wonderland presents a world where ordinary objects and games become unreliable through three escalating episodes.",
+      "path": "alice.txt",
+      "start": 1,
+      "quote": "The Project Gutenberg eBook of Alice's Adventures in Wonderland This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you will have to check the laws of the country where you are located before using this eBook. Title: Alice's Adventures in Wonderland Author: Lewis Carroll Release date: June 27, 2008 [eBook #11] Most recently updated: June 26, 2025",
+      "accepted": false
+    },
+    {
+      "claim": "The fall down the rabbit-hole transforms Alice's physical reality: she shrinks and grows unpredictably, finding herself in a hall with a tiny golden key that fits no door, then drinking from a bottle labeled \"DRINK ME\" that makes her ten inches high.",
+      "path": "alice.txt",
+      "start": 1254,
+      "quote": "For a minute or two she stood looking at the house, and wondering what to do next, when suddenly a footman in livery came running out of the wood\u2014(she considered him to be a footman because he was in livery: otherwise, judging by his face only, she would have called him a fish)\u2014and rapped loudly at the door with his knuckles. It was opened by another footman in livery, with a round face, and large eyes like a frog; and both footmen, Alice noticed, had powdered hair that curled all over their heads. She felt very curious to know what it was all about, and crept a little way out of the wood to listen. The Fish-Footman began by producing from under his arm a great letter, nearly as large as himself, and this he handed over to the other, saying, in a solemn tone, \u201cFor the Duchess. An invitation from the Queen to play croquet.\u201d The Frog-Footman repeated, in the same solemn tone, only changing the order of the words a little, \u201cFrom the Queen. An invitation for the Duchess to play croquet.\u201d Then they both bowed low, and their curls got entangled together.",
+      "accepted": false
+    },
+    {
+      "claim": "The fall down the rabbit-hole transforms Alice's physical reality: she shrinks and grows unpredictably, finding herself in a hall with a tiny golden key that fits no door, then drinking from a bottle labeled \"DRINK ME\" that makes her ten inches high.",
+      "path": "alice.txt",
+      "start": 161,
+      "quote": "Suddenly she came upon a little three-legged table, all made of solid glass; there was nothing on it except a tiny golden key, and Alice\u2019s first thought was that it might belong to one of the doors of the hall; but, alas! either the locks were too large, or the key was too small, but at any rate it would not open any of them. However, on the second time round, she came upon a low curtain she had not noticed before, and behind it was a little door about fifteen inches high: she tried the little golden key in the lock, and to her great delight it fitted!",
+      "accepted": false
+    },
+    {
+      "claim": "The tea party at the March Hare's house subverts social ritual\u2014the Hatter's watch tells the day of the month but not the time, the Dormouse sleeps through conversations, and the party keeps moving around the table because it is \"always tea-time\" with no time to wash things.",
+      "path": "alice.txt",
+      "start": 1254,
+      "quote": "CHAPTER VI. Pig and Pepper For a minute or two she stood looking at the house, and wondering what to do next, when suddenly a footman in livery came running out of the wood\u2014(she considered him to be a footman because he was in livery: otherwise, judging by his face only, she would have called him a fish)\u2014and rapped loudly at the door with his knuckles. It was opened by another footman in livery, with a round face, and large eyes like a frog; and both footmen, Alice noticed, had powdered hair that curled all over their heads. She felt very curious to know what it was all about, and crept a little way out of the wood to listen. The Fish-Footman began by producing from under his arm a great letter, nearly as large as himself, and this he handed over to the other, saying, in a solemn tone, \u201cFor the Duchess. An invitation from the Queen to play croquet.\u201d The Frog-Footman repeated, in the same solemn tone, only changing the order of the words a little, \u201cFrom the Queen. An invitation for the Duchess to play croquet.\u201d Then they both bowed low, and their curls got entangled together.",
+      "accepted": false
+    },
+    {
+      "claim": "The tea party at the March Hare's house subverts social ritual\u2014the Hatter's watch tells the day of the month but not the time, the Dormouse sleeps through conversations, and the party keeps moving around the table because it is \"always tea-time\" with no time to wash things.",
+      "path": "alice.txt",
+      "start": 1765,
+      "quote": "do a thing I ask! It\u2019s always six o\u2019clock now.\u201d A bright idea came into Alice\u2019s head. \u201cIs that the reason so many tea-things are put out here?\u201d she asked. \u201cYes, that\u2019s it,\u201d said the Hatter with a sigh: \u201cit\u2019s always tea-time, and we\u2019ve no time to wash the things between whiles.\u201d \u201cThen you keep moving round, I suppose?\u201d said Alice. \u201cExactly so,\u201d said the Hatter: \u201cas the things get used up.\u201d",
+      "accepted": true
+    },
+    {
+      "claim": "The croquet game in the Queen's garden makes even the playing equipment unstable: the balls are live hedgehogs that crawl away, the mallets are live flamingoes that twist and look puzzled, and the soldiers must double themselves up to form arches.",
+      "path": "alice.txt",
+      "start": 1254,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "The croquet game in the Queen's garden makes even the playing equipment unstable: the balls are live hedgehogs that crawl away, the mallets are live flamingoes that twist and look puzzled, and the soldiers must double themselves up to form arches.",
+      "path": "alice.txt",
+      "start": 2084,
+      "quote": "in her life; it was all ridges and furrows; the balls were live hedgehogs, the mallets live flamingoes, and the soldiers had to double themselves up and to stand on their hands and feet, to make the arches.",
+      "accepted": true
+    },
+    {
+      "claim": "Each episode follows the same pattern\u2014familiar activities (falling, dining, playing) become sources of confusion and danger, with Alice's attempts to participate in normal life repeatedly thwarted by the Wonderland logic that governs these spaces.",
+      "path": "alice.txt",
+      "start": 1254,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Each episode follows the same pattern\u2014familiar activities (falling, dining, playing) become sources of confusion and danger, with Alice's attempts to participate in normal life repeatedly thwarted by the Wonderland logic that governs these spaces.",
+      "path": "alice.txt",
+      "start": 2047,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "The Queen's croquet game transforms ordinary sports equipment into living, uncontrollable creatures.",
+      "path": "alice.txt",
+      "start": 2084,
+      "quote": "began. Alice thought she had never seen such a curious croquet-ground in her life; it was all ridges and furrows; the balls were live hedgehogs, the mallets live flamingoes, and the soldiers had to double themselves up and to stand on their hands and feet, to make the arches.",
+      "accepted": true
+    },
+    {
+      "claim": "The balls are live hedgehogs that unroll and crawl away when Alice attempts to strike them.",
+      "path": "alice.txt",
+      "start": 2084,
+      "quote": "in her life; it was all ridges and furrows; the balls were live hedgehogs, the mallets live flamingoes, and the soldiers had to double themselves up and to stand on their hands and feet, to make the arches. The chief difficulty Alice found at first was in managing her flamingo: she succeeded in getting its body tucked away, comfortably enough, under her arm, with its legs hanging down, but generally, just as she had got its neck nicely straightened out, and was going to give the hedgehog a blow with its head, it _would_ twist itself round and look up in her face, with such a puzzled expression that she could not help bursting out laughing: and when she had got its head down, and was going to begin again, it was very provoking to find that the hedgehog had unrolled itself, and was in the act of crawling away: besides all",
+      "accepted": true
+    },
+    {
+      "claim": "The mallets are live flamingoes whose necks twist independently, looking up at Alice with puzzled expressions.",
+      "path": "alice.txt",
+      "start": 2084,
+      "quote": "in her life; it was all ridges and furrows; the balls were live hedgehogs, the mallets live flamingoes, and the soldiers had to double themselves up and to stand on their hands and feet, to make the arches. The chief difficulty Alice found at first was in managing her flamingo: she succeeded in getting its body tucked away, comfortably enough, under her arm, with its legs hanging down, but generally, just as she had got its neck nicely straightened out, and was going to give the hedgehog a blow with its head, it _would_ twist itself round and look up in her face, with such a puzzled expression that she could not help bursting out laughing: and when she had got its head down, and was",
+      "accepted": true
+    },
+    {
+      "claim": "The soldiers must double themselves up and stand on their hands and feet to form the arches.",
+      "path": "alice.txt",
+      "start": 2084,
+      "quote": "hedgehogs, the mallets live flamingoes, and the soldiers had to double themselves up and to stand on their hands and feet, to make the arches.",
+      "accepted": true
+    },
+    {
+      "claim": "Alice finds the game extremely difficult because the equipment refuses to remain still or obey her commands.",
+      "path": "alice.txt",
+      "start": 2084,
+      "quote": "The chief difficulty Alice found at first was in managing her flamingo: she succeeded in getting its body tucked away, comfortably enough, under her arm, with its legs hanging down, but generally, just as she had got its neck nicely straightened out, and was going to give the hedgehog a blow with its head, it _would_ twist itself round and look up in her face, with such a puzzled expression that she could not help bursting out laughing: and when she had got its head down, and was going to begin again, it was very provoking to find that the hedgehog had unrolled itself, and was in the act of crawling away: besides all this, there was generally a ridge or furrow in the way wherever she wanted to send the hedgehog to, and, as the doubled-up soldiers were always getting up and walking off to other parts of the ground, Alice",
+      "accepted": true
+    }
+  ],
+  "elapsed": 143.5747369279852,
+  "anchors": [
+    {
+      "file": "alice.txt",
+      "line": 101,
+      "pattern": "marmalade",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "alice.txt",
+      "line": 119,
+      "pattern": "latitude|longitude",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "alice.txt",
+      "line": 1800,
+      "pattern": "Elsie|Lacie|Tillie",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "alice.txt",
+      "line": 1806,
+      "pattern": "treacle",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "alice.txt",
+      "line": 2089,
+      "pattern": "flamingo",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "alice.txt",
+      "line": 2090,
+      "pattern": "arch",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    }
+  ],
+  "rank": 0
+}

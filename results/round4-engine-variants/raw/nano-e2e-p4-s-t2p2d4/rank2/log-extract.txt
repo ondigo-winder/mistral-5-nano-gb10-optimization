@@ -1,0 +1,5 @@
+[2026-12-29 10:00:19] gb10-03:1:56 [0] proxy.cc:1861 (ncclProxyService) NCCL WARN [Service thread] Error encountered progressing operation=Connect, res=3, closing connection
+[rank2]: Traceback (most recent call last):
+[rank2]:     raise RuntimeError(f"NCCL error: {error_str}")
+[rank2]: RuntimeError: NCCL error: unhandled system error (run with NCCL_DEBUG=INFO for details)
+[rank2]: Last error:

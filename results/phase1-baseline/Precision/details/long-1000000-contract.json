@@ -1,0 +1,1124 @@
+{
+  "tag": "long-1000000-contract",
+  "q": "Write a review memo comparing the two contracts. Explain timing, who pays, thresholds, conditions, governing law, and what cannot be known. Distinguish the two forms of notice and the two audit regimes. Describe the assignment exception. Do not supply legal advice.",
+  "text": "Franchisee must give Pretzel Time written notice of its election to obtain a Successor Franchise. [S1]\n\nThe notice must be given not more than twelve months before the expiration of the current Agreement. [S1]\n\nThe notice must also be given not less than six months before the expiration of the current Agreement. [S1]\n\nThe excerpt does not specify the exact form or delivery method for this written notice. [S1]\n\nThe excerpt does not state what happens if Franchisee fails to give this notice within the twelve-to-six-month window. [S1]\n\nThe excerpt does not state whether this notice is required for every renewal or only for a Successor Franchise. [S1]\n\nThe excerpt does not identify the recipients or addresses for this written notice. [S1]\n\nThe excerpt does not specify any consequences for late or missing notice beyond the general release provision. [S1]\n\nThe excerpt does not define the term \"Successor Franchise\" in this passage. [S2]\n\nThe excerpt does not state whether Pretzel Time must acknowledge receipt of this notice. [S1]\n\nTerm shall expire Effective Date twenty years. [S3]\n\nThe term of this Agreement shall commence on the Effective Date of this Agreement. [S3]\n\nThe term of this Agreement shall expire twenty (20) years from the effective date of this Agreement. [S3]\n\nReferences in this Agreement to the term of this Agreement mean the initial term and any renewal term. [S3]\n\nThe excerpt does not supply the actual Effective Date, so the precise calendar expiration date cannot be known from this excerpt alone. [S3]\n\nProposed test: verify that the Agreement states a commencement on the Effective Date and an expiration twenty years from the effective date of this Agreement. [S3]\n\nProposed interpretation: the twenty-year period is the initial term, while references to the term also include any renewal term. [S3]\n\nIf an audit shows Franchisee\u2019s actual net revenues exceed reported net revenues by two percent (2%) or more for any thirty-day period, Franchisee must pay Pretzel Time within fifteen (15) days after receiving the inspection or audit report. [S5]\n\nThe payment equals the royalty of seven percent (7%) plus the Advertising Fund Fee of one percent (1%) of the understated amount, plus interest from the date those payments were originally due. [S5]\n\nThe audit is conducted at Pretzel Time\u2019s expense, except when it discloses an understatement of two percent (2%) or more as described above. [S5]\n\nIn that case, Franchisee bears the audit cost, including attorneys\u2019 charges, independent accountants\u2019 charges, their travel expenses, room and board, and compensation of Pretzel Time\u2019s representatives and independent accountants. [S5]\n\nFranchisee is never obligated to pay more than ten thousand dollars ($10,000) for such inspection or audit costs. [S5]\n\nThe stated remedies are in addition to Pretzel Time\u2019s other remedies and rights under the agreement or applicable law. [S5]\n\nThe excerpt is irrelevant to the requested subsection on Lanham Act conflict laws governed. [S6]\n\nIt contains only a fragment of a franchise agreement concerning applicable law, entire agreement, and amendment requirements, with no discussion of Lanham Act conflict laws or governing-law selection. [S6]\n\nThe audit will be conducted at the expense of Pretzel Time, provided that if an audit disclosed an understatement of two percent (2%), as described above, Franchisee will bear the cost of the audit, including without limitation, the charges of attorneys and any independent accountants, their travel expenses, room and board, and compensation of Pretzel Time's representatives and independent accountants. [S8]\n\nProviding that in no case will Franchisee be obligated to pay more than ten thousand dollars ($10,000) for such inspection or audit costs. [S8]\n\nThe foregoing remedies shall be in addition to Pretzel Time's other remedies and rights under this Agreement or applicable law. [S9]\n\nArray may inspect Ono\u2019s records no more than once each Calendar Year, at reasonable times and on reasonable prior written notice. [S10]\n\nSuch records for any particular calendar quarter are subject to no more than one inspection. [S10]\n\nThe Auditor must execute a reasonable confidentiality agreement before beginning any inspection. [S10]\n\nInspections under Section 7.4 are at Array\u2019s expense unless an underpayment exceeding [ * ] of the amount paid for the inspected period is established. [S10]\n\nIf that threshold is exceeded, Ono must pay all reasonable inspection costs for that period and any unpaid amounts discovered. [S10]\n\nOno must also pay interest on unpaid amounts at the rate in Section 7.1. [S10]\n\nThis Agreement and all questions regarding its validity or interpretation, or the breach or performance of this Agreement, shall be governed by, and construed and enforced in accordance with, the laws of the State of New York, United States, without reference to conflict of law principles. [S11]\n\nThe Parties hereby agree that the provisions of the United Nations Convention on Contracts for the International Sale of Goods shall not apply to this Agreement and are strictly excluded. [S11]\n\nThis passage states that the agreement and all questions about its validity, interpretation, breach, or performance are governed by New York State law in the United States. [S11]\n\nAssigning party may transfer this Agreement to an entity acquiring substantially all of its business or assets, whether through merger, acquisition, or otherwise, without the other party\u2019s written consent. [S12]\n\nThe acquiring party must agree in writing, delivered to the non-assigning party, to assume all rights and obligations of the assigning party under this Agreement. [S12]\n\nThis exception does not apply to assignments to an Affiliate, which require the other party\u2019s prior written consent, not to be unreasonably withheld or delayed. [S12]\n\nFor an Affiliate assignment, the assigning party must guarantee performance by that Affiliate, and the Affiliate must agree in a writing delivered to the non-assigning party to assume all rights and obligations under this Agreement. [S12]\n\nIf the non-assigning party reasonably believes the proposed assignment could result in material adverse tax consequences to it, it has no obligation to consent to the proposed assignment. [S13]",
+  "words": 978,
+  "sources": [
+    {
+      "path": "pretzel.txt",
+      "start": 520,
+      "end": 535,
+      "digest": "ca02d0f9455e83d2cee718324bea3e4604f025a1c8c065a662d4dbbb3b299571"
+    },
+    {
+      "path": "pretzel.txt",
+      "start": 530,
+      "end": 540,
+      "digest": "ca02d0f9455e83d2cee718324bea3e4604f025a1c8c065a662d4dbbb3b299571"
+    },
+    {
+      "path": "pretzel.txt",
+      "start": 370,
+      "end": 384,
+      "digest": "ca02d0f9455e83d2cee718324bea3e4604f025a1c8c065a662d4dbbb3b299571"
+    },
+    {
+      "path": "pretzel.txt",
+      "start": 512,
+      "end": 522,
+      "digest": "ca02d0f9455e83d2cee718324bea3e4604f025a1c8c065a662d4dbbb3b299571"
+    },
+    {
+      "path": "pretzel.txt",
+      "start": 1352,
+      "end": 1359,
+      "digest": "ca02d0f9455e83d2cee718324bea3e4604f025a1c8c065a662d4dbbb3b299571"
+    },
+    {
+      "path": "pretzel.txt",
+      "start": 2036,
+      "end": 2048,
+      "digest": "ca02d0f9455e83d2cee718324bea3e4604f025a1c8c065a662d4dbbb3b299571"
+    },
+    {
+      "path": "pretzel.txt",
+      "start": 517,
+      "end": 528,
+      "digest": "ca02d0f9455e83d2cee718324bea3e4604f025a1c8c065a662d4dbbb3b299571"
+    },
+    {
+      "path": "pretzel.txt",
+      "start": 1349,
+      "end": 1359,
+      "digest": "ca02d0f9455e83d2cee718324bea3e4604f025a1c8c065a662d4dbbb3b299571"
+    },
+    {
+      "path": "pretzel.txt",
+      "start": 1355,
+      "end": 1367,
+      "digest": "ca02d0f9455e83d2cee718324bea3e4604f025a1c8c065a662d4dbbb3b299571"
+    },
+    {
+      "path": "array.txt",
+      "start": 1646,
+      "end": 1652,
+      "digest": "9857584646eb462a0e2b794140d2d80297695b80e6e847074ee543c924d3a307"
+    },
+    {
+      "path": "array.txt",
+      "start": 2800,
+      "end": 2806,
+      "digest": "9857584646eb462a0e2b794140d2d80297695b80e6e847074ee543c924d3a307"
+    },
+    {
+      "path": "array.txt",
+      "start": 2863,
+      "end": 2870,
+      "digest": "9857584646eb462a0e2b794140d2d80297695b80e6e847074ee543c924d3a307"
+    },
+    {
+      "path": "array.txt",
+      "start": 2866,
+      "end": 2872,
+      "digest": "9857584646eb462a0e2b794140d2d80297695b80e6e847074ee543c924d3a307"
+    }
+  ],
+  "chapter_words": [
+    297,
+    315,
+    366
+  ],
+  "gaps": [],
+  "status": "checked",
+  "calls": [
+    {
+      "stage": "chapter",
+      "sample": "Successor Franchise written notice election twelve months expiration\n\nFranchisee must give Pretzel Time written notice of its election to ob",
+      "seconds": 24.993294365005568,
+      "prompt_hash": "b2703482ddfbb32b6744112327452c903004d8691e4eecb9a5af7b08cdbf880b",
+      "finish": "length",
+      "ttft": 0.6493172500049695,
+      "generated": 636,
+      "cached": 1000320,
+      "n": 1000788,
+      "decode_tps": 26.084480649988667
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2088331050472334,
+      "prompt_hash": "e8050b6a5554e29fd596ad162692b3e6968e2c01387c6af7cca5616394fb1177",
+      "finish": "stop",
+      "ttft": 0.7254539170535281,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000848,
+      "decode_tps": 26.894000244316043
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2096135669853538,
+      "prompt_hash": "6640e8ff6e836f3607e5e04ee7f4668f2bc88671df0624400dc6d9c971d40e40",
+      "finish": "stop",
+      "ttft": 0.7249050709651783,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000844,
+      "decode_tps": 26.820243727394637
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2159076608950272,
+      "prompt_hash": "82b42c0252f0b3f94cf8b7cfb183a6e43366f31ab5ea4ffadcc3f7fbf5e28f8c",
+      "finish": "stop",
+      "ttft": 0.7288581159664318,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000845,
+      "decode_tps": 26.691329733006697
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2161815649596974,
+      "prompt_hash": "c5d1404e36fd38ed4dd70587a0a314e22a720289288e92139169a3ce6a1e990a",
+      "finish": "stop",
+      "ttft": 0.7292856989661232,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000842,
+      "decode_tps": 26.69975431701769
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2116295780288056,
+      "prompt_hash": "aaec9bece7bbe71a6edc9b8616672ddd2687aedcb294a8ad75c9bf7319091d44",
+      "finish": "stop",
+      "ttft": 0.7285452530486509,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000850,
+      "decode_tps": 26.91041569302429
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.212135319947265,
+      "prompt_hash": "47b7f25c1e1751ee34a71de75d48e79f6fbe2c4c122770d2c5128fa73f67923d",
+      "finish": "stop",
+      "ttft": 0.7262396429432556,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000848,
+      "decode_tps": 26.754714263269165
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2118559930240735,
+      "prompt_hash": "37dfdb70ab4737d3183ccd01a56fd491e07249ba0240c53d2ba38b52c7ab4a1a",
+      "finish": "stop",
+      "ttft": 0.7271235130028799,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000840,
+      "decode_tps": 26.818916692835625
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2245907420292497,
+      "prompt_hash": "b91959e93efab05e37d2272d40d7ef1a76985c5ed2c967ec97710835912c280c",
+      "finish": "stop",
+      "ttft": 0.7340646299999207,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000844,
+      "decode_tps": 26.502156931500355
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2081320190336555,
+      "prompt_hash": "a7b017b5a09aa3e2f5b32e06a8485cfbfe3c5bf0c2a8fa60025a13cc421f4544",
+      "finish": "stop",
+      "ttft": 0.7232724989298731,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000843,
+      "decode_tps": 26.811889755650043
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1847028540214524,
+      "prompt_hash": "10ac2ee2cecd94c6282fb7ac6deb3d3cb41cb3fe07809b1400c27f5e74f8013b",
+      "finish": "stop",
+      "ttft": 0.7006073789671063,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000818,
+      "decode_tps": 26.854206804020592
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2141331390012056,
+      "prompt_hash": "cda4e5905e930f0ef8812dce80125870ec670bd7c68163a76c290714b1446669",
+      "finish": "stop",
+      "ttft": 0.7270193370059133,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000842,
+      "decode_tps": 26.68780877640917
+    },
+    {
+      "stage": "chapter",
+      "sample": "Term shall expire Effective Date twenty years.\n\nThe term of this Agreement shall commence on the Effective Date of this Agreement.\n\nThe term",
+      "seconds": 5.952972105937079,
+      "prompt_hash": "0c797d327fd3710cdaf9c460d6043bc67e701e6505e5c093b83a87bd69682a40",
+      "finish": "stop",
+      "ttft": 0.6318397970171645,
+      "generated": 139,
+      "cached": 1000320,
+      "n": 1000765,
+      "decode_tps": 25.934329760729312
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1816907819593325,
+      "prompt_hash": "e0ff04a66ec281e32fe722384622e2017d4ec86a221c6a669056c07307c72a20",
+      "finish": "stop",
+      "ttft": 0.6965893909800798,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000810,
+      "decode_tps": 26.79852138489538
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1816480299457908,
+      "prompt_hash": "f2fe4a7d320cbd72c2dd47888f579914659fcf5fa8297b16b47facd8969b3e76",
+      "finish": "stop",
+      "ttft": 0.6978683630004525,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000817,
+      "decode_tps": 26.871737049397026
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.19392356404569,
+      "prompt_hash": "962481193a4159d7665dfa503b6d573e4a91610824a6160d425b7db3634cc0d9",
+      "finish": "stop",
+      "ttft": 0.7052684860536829,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000822,
+      "decode_tps": 26.60363226638287
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1965578129747882,
+      "prompt_hash": "282716b5ceabd599e13d5e2f0ab66f030eb34b8075db2dde9d22bae195f6cac7",
+      "finish": "stop",
+      "ttft": 0.7055911408970132,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000821,
+      "decode_tps": 26.47837570111204
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1907365490915254,
+      "prompt_hash": "b67ea6479a857b35af489ff4839d6001410239da801a6ce4750f6f2f4f958e0d",
+      "finish": "stop",
+      "ttft": 0.7054621180286631,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000826,
+      "decode_tps": 26.78896551694887
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.191651699016802,
+      "prompt_hash": "045ea19fc85017dcbfef0a349159fcc8aad00f0775005bc438c12523a1ea020d",
+      "finish": "stop",
+      "ttft": 0.707650528056547,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000830,
+      "decode_tps": 26.85943915013282
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.5032037689816207,
+      "prompt_hash": "e3261537a900e60a2c4ae8fd8f8e9929db5ccd025353a7c53b0d90a1a575bbf7",
+      "finish": "stop",
+      "ttft": 0.708935483940877,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000826,
+      "decode_tps": 26.439429089029737
+    },
+    {
+      "stage": "chapter",
+      "sample": "UNKNOWN",
+      "seconds": 0.7048992079216987,
+      "prompt_hash": "12391dc73220191f8c585bcbc79e60786c17c57f0939d0413bf99d6b27a9b930",
+      "finish": "stop",
+      "ttft": 0.6248244879534468,
+      "generated": 3,
+      "cached": 1000320,
+      "n": 1000753,
+      "decode_tps": 24.976671798452273
+    },
+    {
+      "stage": "chapter",
+      "sample": "Audit discloses understatement net revenues attorneys\n\nIf an audit shows Franchisee\u2019s actual net revenues exceed reported net revenues by tw",
+      "seconds": 9.102280944003724,
+      "prompt_hash": "3b74c9eb34abe78877763c74a96ec5f52c956fa2685b6ecaf516295922808a4a",
+      "finish": "stop",
+      "ttft": 0.6272205139975995,
+      "generated": 222,
+      "cached": 1000320,
+      "n": 1000764,
+      "decode_tps": 26.076510229655117
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2065655769547448,
+      "prompt_hash": "eeabf24318afd13c36f9656bd676483d5a8f1fb180f85262136bc28cecc957d1",
+      "finish": "stop",
+      "ttft": 0.7084691969212145,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000824,
+      "decode_tps": 26.0993665505557
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1845934310695156,
+      "prompt_hash": "fc1bb01440b2bf1b5f5ca4f1fe1ae9a155e22bb48e4ac91850d57041feef2f23",
+      "finish": "stop",
+      "ttft": 0.6986874650465325,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000812,
+      "decode_tps": 26.754147734389218
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1801591229159385,
+      "prompt_hash": "cbd4c47cc27057d1fb418929c3b513bf6c0623e0f43c5f66cf44bc59f41d65f8",
+      "finish": "stop",
+      "ttft": 0.6950151869095862,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000804,
+      "decode_tps": 26.796171270354254
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1863062100019306,
+      "prompt_hash": "daf841ff4822544855bd9ab17b6c2098443a8570c47fd4ff2f627998000b1af3",
+      "finish": "stop",
+      "ttft": 0.7025993899442255,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000815,
+      "decode_tps": 26.875783968580663
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1490941860247403,
+      "prompt_hash": "e07cc152f06af8a072a09c0cc6db860286d796d039afd9b096cc906a6fc0c825",
+      "finish": "stop",
+      "ttft": 0.662543902057223,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000800,
+      "decode_tps": 26.71871834909441
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1410290569765493,
+      "prompt_hash": "1c586592e20ec05d42f8fb920aaec361088e0ec053828fa76ace13094ef3c20f",
+      "finish": "stop",
+      "ttft": 0.6548680360428989,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000795,
+      "decode_tps": 26.740111691871313
+    },
+    {
+      "stage": "chapter",
+      "sample": "The excerpt is irrelevant to the requested subsection on Lanham Act conflict laws governed. It contains only a fragment of a franchise agree",
+      "seconds": 2.52167059504427,
+      "prompt_hash": "a1088c4139f6c10a83db604f1f5a8e2481cfaf35b59deab19dd965a490a62fae",
+      "finish": "stop",
+      "ttft": 0.6077158009866253,
+      "generated": 51,
+      "cached": 1000320,
+      "n": 1000746,
+      "decode_tps": 26.123918994971877
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1480612140148878,
+      "prompt_hash": "27bbce08ff5ac8710a622c203bac0fabc3872d6ef849bc2335efd585f198c787",
+      "finish": "stop",
+      "ttft": 0.6581205230904743,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000793,
+      "decode_tps": 26.533823870541912
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1834872100735083,
+      "prompt_hash": "0e707ca899814e4b82e954b439c3a2c35f6ff24f24c51e7ef676c90f8a8be85b",
+      "finish": "stop",
+      "ttft": 0.6973940290044993,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000811,
+      "decode_tps": 26.743843580382244
+    },
+    {
+      "stage": "chapter",
+      "sample": "UNKNOWN",
+      "seconds": 0.9194709589937702,
+      "prompt_hash": "0d4e9027c72929a9762976236685572e04e63b53f6df09d9059b9b8c9de157df",
+      "finish": "stop",
+      "ttft": 0.8454449579585344,
+      "generated": 3,
+      "cached": 1000320,
+      "n": 1000965,
+      "decode_tps": 27.017534001978778
+    },
+    {
+      "stage": "chapter",
+      "sample": "The audit will be conducted at the expense of Pretzel Time, provided that if an audit disclosed an understatement of two percent (2%), as de",
+      "seconds": 5.928116407012567,
+      "prompt_hash": "b8d59beaa453a9a8cbf56d6d249caab967816ca6795a95fe3c305ebffadf9320",
+      "finish": "stop",
+      "ttft": 0.8467081220587716,
+      "generated": 133,
+      "cached": 1000320,
+      "n": 1000963,
+      "decode_tps": 25.977050572939792
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2280267979949713,
+      "prompt_hash": "64210be7896d59e871208ab0eaaac2af38d89d348741f1bcba8973831eaa7444",
+      "finish": "stop",
+      "ttft": 0.7430922210915014,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000861,
+      "decode_tps": 26.807739887328665
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.204896094975993,
+      "prompt_hash": "fb72d506ddab2f32fb04f6027b52fdf10b7d8dff65e0ef8fe1a4189dd93a20c3",
+      "finish": "stop",
+      "ttft": 0.7107354959007353,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000817,
+      "decode_tps": 26.3072370082265
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1790842630434781,
+      "prompt_hash": "eba07d206c5f5b35c4d1404549c532fb6eeb6cf5a4f6e18ee20a88eaf66fdd78",
+      "finish": "stop",
+      "ttft": 0.6973845730535686,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000810,
+      "decode_tps": 26.987769081338456
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.192848992999643,
+      "prompt_hash": "2af050857f1d21a91416dcf8ff7e1c9566b87a680576e31257f87d46cb56ee5a",
+      "finish": "stop",
+      "ttft": 0.707871439983137,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000829,
+      "decode_tps": 26.80536432901163
+    },
+    {
+      "stage": "chapter",
+      "sample": "Section 7.4 inspection underpayment Auditor costs\n\nArray may inspect Ono\u2019s records no more than once each Calendar Year, at reasonable times",
+      "seconds": 10.939349852968007,
+      "prompt_hash": "8726a57e7188a732660cd1f7a3445478bc6a72036658cb2d4e0db57441fcb1eb",
+      "finish": "stop",
+      "ttft": 0.613698631990701,
+      "generated": 270,
+      "cached": 1000320,
+      "n": 1000744,
+      "decode_tps": 26.05162563049845
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1344088850310072,
+      "prompt_hash": "bceca4325bf9be38199bcd9f8df532794c73e2e0da577a78c1057dd6ad1d4a61",
+      "finish": "stop",
+      "ttft": 0.6496819070307538,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000772,
+      "decode_tps": 26.819221107997013
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1162331919185817,
+      "prompt_hash": "a90fc5dab40bccfd952b608c2d9d0f278e439d5903cf4480f8976afe61e53658",
+      "finish": "stop",
+      "ttft": 0.6298407309222966,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000763,
+      "decode_tps": 26.727387947937974
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1121282760286704,
+      "prompt_hash": "a4b774ad744e7b297dc20f53dca11e7122c4666ace6a4aa0754fa9706f39420a",
+      "finish": "stop",
+      "ttft": 0.6271501310402527,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000760,
+      "decode_tps": 26.805331609964547
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1346503719687462,
+      "prompt_hash": "32a0d0efa83d4beb4084d486dcc08425a5058b73161ef330c42c635b259db9ac",
+      "finish": "stop",
+      "ttft": 0.650140370009467,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000780,
+      "decode_tps": 26.831231445027196
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1309479990741238,
+      "prompt_hash": "35ee96108a26d6a1bbc8a4d1dd27f68991098c09f6409fc5428e1d807d665c3c",
+      "finish": "stop",
+      "ttft": 0.646773484069854,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000770,
+      "decode_tps": 26.84982294015487
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1224064220441505,
+      "prompt_hash": "472f8aa3f4f69cd4092258661a858b0323bcc6f0b07b71b9df3a96c630f828e8",
+      "finish": "stop",
+      "ttft": 0.6375891249626875,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000766,
+      "decode_tps": 26.814224818830322
+    },
+    {
+      "stage": "chapter",
+      "sample": "18.3 Governing Law. This Agreement and all questions regarding its validity or interpretation, or the breach or performance of this Agreemen",
+      "seconds": 7.077697350992821,
+      "prompt_hash": "513177a82c2f194393f7d7e596fc8db83e3a0dfcee189a6492f41a836f6c3a3c",
+      "finish": "stop",
+      "ttft": 0.519074370036833,
+      "generated": 172,
+      "cached": 1000320,
+      "n": 1000702,
+      "decode_tps": 26.07254609641778
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1194221429759637,
+      "prompt_hash": "3ee39f98c926390446d972690ccb210b59251fb585a10fe638700c760c0d3fd9",
+      "finish": "stop",
+      "ttft": 0.6340841589262709,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000762,
+      "decode_tps": 26.78545761353176
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1006914760218933,
+      "prompt_hash": "9b0b71f4469784569f57b49f8cea1f1460deb37f46b659cd2182c80e9ce75c7c",
+      "finish": "stop",
+      "ttft": 0.606862060027197,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000739,
+      "decode_tps": 26.324879764026893
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0861414360115305,
+      "prompt_hash": "4208eafb8ca77f7d0648cc70b0ed821c6657a01525f6cf347c92f1c3f898ea71",
+      "finish": "stop",
+      "ttft": 0.6045914579881355,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000739,
+      "decode_tps": 26.996159471049598
+    },
+    {
+      "stage": "chapter",
+      "sample": "Assigning party may transfer this Agreement to an entity acquiring substantially all of its business or assets, whether through merger, acqu",
+      "seconds": 9.903843402978964,
+      "prompt_hash": "a51e15626c5b54a28fa03591f7dae0d9aea28c8aa0de80dbb6c33393dd498828",
+      "finish": "stop",
+      "ttft": 0.6060366859892383,
+      "generated": 243,
+      "cached": 1000320,
+      "n": 1000743,
+      "decode_tps": 26.02764365469089
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1388847929192707,
+      "prompt_hash": "59d5acdf256ce0f5ebc80fb53235f5456e2dddd2e79ccda8ca319284429496d8",
+      "finish": "stop",
+      "ttft": 0.6499813150148839,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000787,
+      "decode_tps": 26.59011561080031
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1311047190101817,
+      "prompt_hash": "dbc5dd4b2573ee04394d70593408927742b20a092dac82af48b917eb44514cd0",
+      "finish": "stop",
+      "ttft": 0.6469172600191087,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000782,
+      "decode_tps": 26.849105152555552
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1348359080730006,
+      "prompt_hash": "3793a6cdf09dd9236bf73438927c0223af621ff97f6514c95da70a141ede1bf5",
+      "finish": "stop",
+      "ttft": 0.6487114140763879,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000783,
+      "decode_tps": 26.742120918701502
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1422549919225276,
+      "prompt_hash": "71a71d16fed8c8b89b9a3a19da4430b262f44ed35dc49b77cb3dc16e2ae462cf",
+      "finish": "stop",
+      "ttft": 0.6585719629656523,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000792,
+      "decode_tps": 26.877105917973132
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1328597540268674,
+      "prompt_hash": "857e7bd15c6ef838de0172733de16eed46546949cb79f3cb8b41b9222a7c1412",
+      "finish": "stop",
+      "ttft": 0.6485633349511772,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000784,
+      "decode_tps": 26.843064470332667
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1123916999204084,
+      "prompt_hash": "2095139ca9957f35f778036898b61838f6391321b890d404920699ab76448f58",
+      "finish": "stop",
+      "ttft": 0.6270034909248352,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000764,
+      "decode_tps": 26.782686021362668
+    }
+  ],
+  "checks": [
+    {
+      "claim": "Franchisee must give Pretzel Time written notice of its election to obtain a Successor Franchise.",
+      "path": "pretzel.txt",
+      "start": 520,
+      "quote": "Franchisee shall give Pretzel Time written notice of its election to obtain a Successor Franchise not more than twelve (12) months and not less than six (6) months prior to the",
+      "accepted": true
+    },
+    {
+      "claim": "The notice must be given not more than twelve months before the expiration of the current Agreement.",
+      "path": "pretzel.txt",
+      "start": 520,
+      "quote": "Franchisee shall give Pretzel Time written notice of its election to obtain a Successor Franchise not more than twelve (12) months and not less than six (6) months prior to the",
+      "accepted": true
+    },
+    {
+      "claim": "The notice must also be given not less than six months before the expiration of the current Agreement.",
+      "path": "pretzel.txt",
+      "start": 520,
+      "quote": "Pretzel Time may, at its option, with reasonable cause and upon written notice, elect not to renew the Franchise Agreement. Pretzel Time shall notify Franchisee of the nonrenewal not less than six (6) months prior to the expiration of the term of this Agreement. If applicable law requires that Pretzel Time give longer notice to Franchisee prior to the expiration of the term than is specified in the Franchise Agreement, the Franchise Agreement will remain in effect on a month-to-month basis until the requisite notice has been",
+      "accepted": true
+    },
+    {
+      "claim": "The excerpt does not specify the exact form or delivery method for this written notice.",
+      "path": "pretzel.txt",
+      "start": 520,
+      "quote": "Pretzel Time may, at its option, with reasonable cause and upon written notice, elect not to renew the Franchise Agreement. Pretzel Time shall notify Franchisee of the nonrenewal not less than six (6) months prior to the expiration of the term of this Agreement. If applicable law requires that Pretzel Time give longer notice to Franchisee prior to the expiration of the term than is specified in the Franchise Agreement, the Franchise Agreement will remain in effect on a month-to-month basis until the requisite notice has been given.",
+      "accepted": true
+    },
+    {
+      "claim": "The excerpt does not state what happens if Franchisee fails to give this notice within the twelve-to-six-month window.",
+      "path": "pretzel.txt",
+      "start": 520,
+      "quote": "Franchisee shall give Pretzel Time written notice of its election to obtain a Successor Franchise not more than twelve (12) months and not less than six (6) months prior to the",
+      "accepted": true
+    },
+    {
+      "claim": "The excerpt does not state whether this notice is required for every renewal or only for a Successor Franchise.",
+      "path": "pretzel.txt",
+      "start": 520,
+      "quote": "Franchisee shall give Pretzel Time written notice of its election to obtain a Successor Franchise not more than twelve (12) months and not less than six (6) months prior to the",
+      "accepted": true
+    },
+    {
+      "claim": "The excerpt does not identify the recipients or addresses for this written notice.",
+      "path": "pretzel.txt",
+      "start": 520,
+      "quote": "5.C. NOTICES. Franchisee shall give Pretzel Time written notice of its election to obtain a Successor Franchise not more than twelve (12) months and not less than six (6) months prior to the",
+      "accepted": true
+    },
+    {
+      "claim": "The excerpt does not specify any consequences for late or missing notice beyond the general release provision.",
+      "path": "pretzel.txt",
+      "start": 520,
+      "quote": "Pretzel Time may, at its option, with reasonable cause and upon written notice, elect not to renew the Franchise Agreement. Pretzel Time shall notify Franchisee of the nonrenewal not less than six (6) months prior to the expiration of the term of this Agreement. If applicable law requires that Pretzel Time give longer notice to Franchisee prior to the expiration of the term than is specified in the Franchise Agreement, the Franchise Agreement will remain in effect on a month-to-month basis until the requisite notice has been given.",
+      "accepted": true
+    },
+    {
+      "claim": "The excerpt does not define the term \"Successor Franchise\" in this passage.",
+      "path": "pretzel.txt",
+      "start": 520,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "The excerpt does not define the term \"Successor Franchise\" in this passage.",
+      "path": "pretzel.txt",
+      "start": 530,
+      "quote": "sign and deliver to Pretzel Time, such agreements and releases within thirty (30) days after delivery thereof to Franchisee shall be deemed an election by Franchisee not to obtain a Successor Franchise.",
+      "accepted": true
+    },
+    {
+      "claim": "The excerpt does not state whether Pretzel Time must acknowledge receipt of this notice.",
+      "path": "pretzel.txt",
+      "start": 520,
+      "quote": "5.C. NOTICES. Franchisee shall give Pretzel Time written notice of its election to obtain a Successor Franchise not more than twelve (12) months and not less than six (6) months prior to the",
+      "accepted": true
+    },
+    {
+      "claim": "Term shall expire Effective Date twenty years.",
+      "path": "pretzel.txt",
+      "start": 370,
+      "quote": "The term of this Agreement shall commence on the Effective Date of this Agreement and shall expire twenty (20) years from the effective date of this Agreement. References in this Agreement to the term of this Agreement mean the initial term and any renewal term.",
+      "accepted": true
+    },
+    {
+      "claim": "The term of this Agreement shall commence on the Effective Date of this Agreement.",
+      "path": "pretzel.txt",
+      "start": 370,
+      "quote": "The term of this Agreement shall commence on the Effective Date of this Agreement and shall expire twenty (20) years from the effective date of this Agreement. References in this Agreement to the term of this Agreement mean the initial term and any renewal term.",
+      "accepted": true
+    },
+    {
+      "claim": "The term of this Agreement shall expire twenty (20) years from the effective date of this Agreement.",
+      "path": "pretzel.txt",
+      "start": 370,
+      "quote": "The term of this Agreement shall commence on the Effective Date of this Agreement and shall expire twenty (20) years from the effective date of this Agreement. References in this Agreement to the term of this Agreement mean the initial term and any renewal term.",
+      "accepted": true
+    },
+    {
+      "claim": "References in this Agreement to the term of this Agreement mean the initial term and any renewal term.",
+      "path": "pretzel.txt",
+      "start": 370,
+      "quote": "The term of this Agreement shall commence on the Effective Date of this Agreement and shall expire twenty (20) years from the effective date of this Agreement. References in this Agreement to the term of this Agreement mean the initial term and any renewal term.",
+      "accepted": true
+    },
+    {
+      "claim": "The excerpt does not supply the actual Effective Date, so the precise calendar expiration date cannot be known from this excerpt alone.",
+      "path": "pretzel.txt",
+      "start": 370,
+      "quote": "The term of this Agreement shall commence on the Effective Date of this Agreement and shall expire twenty (20) years from the effective date of this Agreement. References in this Agreement to the term of this Agreement mean the initial term and any renewal term.",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: verify that the Agreement states a commencement on the Effective Date and an expiration twenty years from the effective date of this Agreement.",
+      "path": "pretzel.txt",
+      "start": 370,
+      "quote": "2.F. TERM OF FRANCHISE. The term of this Agreement shall commence on the Effective Date of this Agreement and shall expire twenty (20) years from the effective date of this Agreement. References in this Agreement to the term of this Agreement mean the initial term and any renewal term.",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed interpretation: the twenty-year period is the initial term, while references to the term also include any renewal term.",
+      "path": "pretzel.txt",
+      "start": 370,
+      "quote": "The term of this Agreement shall commence on the Effective Date of this Agreement and shall expire twenty (20) years from the effective date of this Agreement. References in this Agreement to the term of this Agreement mean the initial term and any renewal term.",
+      "accepted": true
+    },
+    {
+      "claim": "If an audit shows Franchisee\u2019s actual net revenues exceed reported net revenues by two percent (2%) or more for any thirty-day period, Franchisee must pay Pretzel Time within fifteen (15) days after receiving the inspection or audit report.",
+      "path": "pretzel.txt",
+      "start": 1352,
+      "quote": "In the event that an audit discloses that Franchisee's actual net revenues exceed Franchisee's reported net revenues by two percent (2%) or more for any thirty day period, Franchisee is obligated to pay to Pretzel Time, within fifteen (15) days after receipt of the inspection or audit report, the royalty of seven percent (7%) and the Advertising Fund",
+      "accepted": true
+    },
+    {
+      "claim": "The payment equals the royalty of seven percent (7%) plus the Advertising Fund Fee of one percent (1%) of the understated amount, plus interest from the date those payments were originally due.",
+      "path": "pretzel.txt",
+      "start": 1352,
+      "quote": "In the event that an audit discloses that Franchisee's actual net revenues exceed Franchisee's reported net revenues by two percent (2%) or more for any thirty day period, Franchisee is obligated to pay to Pretzel Time, within fifteen (15) days after receipt of the inspection or audit report, the royalty of seven percent (7%) and the Advertising Fund Fee of one percent (1%) of the amount of such understatement plus interest from the date such payments were originally due. The audit will be conducted at the expense of Pretzel",
+      "accepted": true
+    },
+    {
+      "claim": "The audit is conducted at Pretzel Time\u2019s expense, except when it discloses an understatement of two percent (2%) or more as described above.",
+      "path": "pretzel.txt",
+      "start": 1352,
+      "quote": "Fee of one percent (1%) of the amount of such understatement plus interest from the date such payments were originally due. The audit will be conducted at the expense of Pretzel Time, provided that if an audit disclosed an understatement of two percent (2%), as described above, Franchisee will bear the cost of the audit, including without limitation, the charges of attorneys and any independent accountants, their travel expenses, room and board, and compensation of Pretzel Time's representatives and independent accountants.",
+      "accepted": true
+    },
+    {
+      "claim": "In that case, Franchisee bears the audit cost, including attorneys\u2019 charges, independent accountants\u2019 charges, their travel expenses, room and board, and compensation of Pretzel Time\u2019s representatives and independent accountants.",
+      "path": "pretzel.txt",
+      "start": 1352,
+      "quote": "Time, provided that if an audit disclosed an understatement of two percent (2%), as described above, Franchisee will bear the cost of the audit, including without limitation, the charges of attorneys and any independent accountants, their travel expenses, room and board, and compensation of Pretzel Time's representatives and independent accountants.",
+      "accepted": true
+    },
+    {
+      "claim": "Franchisee is never obligated to pay more than ten thousand dollars ($10,000) for such inspection or audit costs.",
+      "path": "pretzel.txt",
+      "start": 1352,
+      "quote": "charges of attorneys and any independent accountants, their travel expenses, room and board, and compensation of Pretzel Time's representatives and independent accountants. Providing that in no case will Franchisee be obligated to pay more than ten thousand dollars ($10,000) for such inspection or audit costs. The foregoing remedies shall be in",
+      "accepted": true
+    },
+    {
+      "claim": "The stated remedies are in addition to Pretzel Time\u2019s other remedies and rights under the agreement or applicable law.",
+      "path": "pretzel.txt",
+      "start": 1352,
+      "quote": "Providing that in no case will Franchisee be obligated to pay more than ten thousand dollars ($10,000) for such inspection or audit costs. The foregoing remedies shall be in",
+      "accepted": true
+    },
+    {
+      "claim": "The excerpt is irrelevant to the requested subsection on Lanham Act conflict laws governed.",
+      "path": "pretzel.txt",
+      "start": 2036,
+      "quote": "23.G. APPLICABLE LAW. Except to the extent governed by the U.S. Trademark Act of 1946 (Lanham Act, 15 U.S.C. \"1051 et seq.), this Agreement, the other agreements referred herein, and the offer and the sale of the franchise shall be governed in all respects and aspects by the laws of the Commonwealth of Pennsylvania and expressly excluding the laws pertaining to the choice of law and conflict of laws.",
+      "accepted": true
+    },
+    {
+      "claim": "It contains only a fragment of a franchise agreement concerning applicable law, entire agreement, and amendment requirements, with no discussion of Lanham Act conflict laws or governing-law selection.",
+      "path": "pretzel.txt",
+      "start": 2036,
+      "quote": "23.G. APPLICABLE LAW. Except to the extent governed by the U.S. Trademark Act of 1946 (Lanham Act, 15 U.S.C. \"1051 et seq.), this Agreement, the other agreements referred herein, and the offer and the sale of the franchise shall be governed in all respects and aspects by the laws of the Commonwealth of Pennsylvania and expressly excluding the laws pertaining to the choice of law and conflict of laws. 23.H. ENTIRE STATUS OF AGREEMENT. This Agreement contains the entire agreement of the parties and there are no other oral or written understandings or agreements between Pretzel Time and Franchisee relating to the subject matter of this agreement, except as set forth in Pretzel Time's Offering Circular required by Rule under the Federal Trade Commission Act, a copy of which has been provided to Franchisee and of which Franchisee acknowledges receipt, there are no representations, inducements, promises, agreements arrangements or undertakings, oral or written, between the parties hereto other than those set forth and duly executed in writing. No agreement of any kind shall be binding upon either party unless and until the same has been made in writing and duly executed by both parties.",
+      "accepted": true
+    },
+    {
+      "claim": "The audit will be conducted at the expense of Pretzel Time, provided that if an audit disclosed an understatement of two percent (2%), as described above, Franchisee will bear the cost of the audit, including without limitation, the charges of attorneys and any independent accountants, their travel expenses, room and board, and compensation of Pretzel Time's representatives and independent accountants.",
+      "path": "pretzel.txt",
+      "start": 1349,
+      "quote": "Fee of one percent (1%) of the amount of such understatement plus interest from the date such payments were originally due. The audit will be conducted at the expense of Pretzel Time, provided that if an audit disclosed an understatement of two percent (2%), as described above, Franchisee will bear the cost of the audit, including without limitation, the charges of attorneys and any independent accountants, their travel expenses, room and board, and compensation of Pretzel Time's representatives and independent accountants.",
+      "accepted": true
+    },
+    {
+      "claim": "Providing that in no case will Franchisee be obligated to pay more than ten thousand dollars ($10,000) for such inspection or audit costs.",
+      "path": "pretzel.txt",
+      "start": 1349,
+      "quote": "Providing that in no case will Franchisee be obligated to pay more than ten thousand dollars ($10,000) for such inspection or audit costs. The foregoing remedies shall be in",
+      "accepted": true
+    },
+    {
+      "claim": "The foregoing remedies shall be in addition to Pretzel Time's other remedies and rights under this Agreement or applicable law.",
+      "path": "pretzel.txt",
+      "start": 1349,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "The foregoing remedies shall be in addition to Pretzel Time's other remedies and rights under this Agreement or applicable law.",
+      "path": "pretzel.txt",
+      "start": 1355,
+      "quote": "Providing that in no case will Franchisee be obligated to pay more than ten thousand dollars ($10,000) for such inspection or audit costs. The foregoing remedies shall be in addition to Pretzel Time's other remedies and rights under this Agreement or applicable law.",
+      "accepted": true
+    },
+    {
+      "claim": "Array may inspect Ono\u2019s records no more than once each Calendar Year, at reasonable times and on reasonable prior written notice.",
+      "path": "array.txt",
+      "start": 1646,
+      "quote": "made no more than once each Calendar Year, at reasonable times and on reasonable prior written notice. Such records for any particular calendar quarter shall be subject to no more",
+      "accepted": true
+    },
+    {
+      "claim": "Such records for any particular calendar quarter are subject to no more than one inspection.",
+      "path": "array.txt",
+      "start": 1646,
+      "quote": "made no more than once each Calendar Year, at reasonable times and on reasonable prior written notice. Such records for any particular calendar quarter shall be subject to no more than one inspection. The Auditor shall be obligated to execute a reasonable confidentiality agreement prior to commencing any such inspection. Inspections conducted under this",
+      "accepted": true
+    },
+    {
+      "claim": "The Auditor must execute a reasonable confidentiality agreement before beginning any inspection.",
+      "path": "array.txt",
+      "start": 1646,
+      "quote": "made no more than once each Calendar Year, at reasonable times and on reasonable prior written notice. Such records for any particular calendar quarter shall be subject to no more than one inspection. The Auditor shall be obligated to execute a reasonable confidentiality agreement prior to commencing any such inspection. Inspections conducted under this",
+      "accepted": true
+    },
+    {
+      "claim": "Inspections under Section 7.4 are at Array\u2019s expense unless an underpayment exceeding [ * ] of the amount paid for the inspected period is established.",
+      "path": "array.txt",
+      "start": 1646,
+      "quote": "Section 7.4 shall be at the expense of Array, unless a variation or error producing an underpayment in amounts payable exceeding [ * ] of the amount paid for a period covered by the inspection is established, in which case all reasonable costs relating to the inspection for such period and any unpaid amounts that are discovered shall be paid by Ono,",
+      "accepted": true
+    },
+    {
+      "claim": "If that threshold is exceeded, Ono must pay all reasonable inspection costs for that period and any unpaid amounts discovered.",
+      "path": "array.txt",
+      "start": 1646,
+      "quote": "Section 7.4 shall be at the expense of Array, unless a variation or error producing an underpayment in amounts payable exceeding [ * ] of the amount paid for a period covered by the inspection is established, in which case all reasonable costs relating to the inspection for such period and any unpaid amounts that are discovered shall be paid by Ono,",
+      "accepted": true
+    },
+    {
+      "claim": "Ono must also pay interest on unpaid amounts at the rate in Section 7.1.",
+      "path": "array.txt",
+      "start": 1646,
+      "quote": "the inspection is established, in which case all reasonable costs relating to the inspection for such period and any unpaid amounts that are discovered shall be paid by Ono, together with interest on such unpaid amounts at the rate set forth in Section 7.1 above. The Parties will endeavor in such inspection to minimize disruption of Ono's normal",
+      "accepted": true
+    },
+    {
+      "claim": "This Agreement and all questions regarding its validity or interpretation, or the breach or performance of this Agreement, shall be governed by, and construed and enforced in accordance with, the laws of the State of New York, United States, without reference to conflict of law principles.",
+      "path": "array.txt",
+      "start": 2800,
+      "quote": "18.3 Governing Law. This Agreement and all questions regarding its validity or interpretation, or the breach or performance of this Agreement, shall be governed by, and construed and enforced in accordance with, the laws of the State of New York, United States, without reference to conflict of law principles. The Parties hereby agree that the provisions of the United Nations Convention on Contracts for the International Sale of Goods shall not apply to this Agreement and are strictly excluded.",
+      "accepted": true
+    },
+    {
+      "claim": "The Parties hereby agree that the provisions of the United Nations Convention on Contracts for the International Sale of Goods shall not apply to this Agreement and are strictly excluded.",
+      "path": "array.txt",
+      "start": 2800,
+      "quote": "18.3 Governing Law. This Agreement and all questions regarding its validity or interpretation, or the breach or performance of this Agreement, shall be governed by, and construed and enforced in accordance with, the laws of the State of New York, United States, without reference to conflict of law principles. The Parties hereby agree that the provisions of the United Nations Convention on Contracts for the International Sale of Goods shall not apply to this Agreement and are strictly excluded.",
+      "accepted": true
+    },
+    {
+      "claim": "This passage states that the agreement and all questions about its validity, interpretation, breach, or performance are governed by New York State law in the United States.",
+      "path": "array.txt",
+      "start": 2800,
+      "quote": "18.3 Governing Law. This Agreement and all questions regarding its validity or interpretation, or the breach or performance of this Agreement, shall be governed by, and construed and enforced in accordance with, the laws of the State of New York, United States, without reference to conflict of law principles. The Parties hereby agree that the provisions of the United Nations Convention on Contracts for the International Sale of Goods shall not apply to this Agreement and are strictly excluded.",
+      "accepted": true
+    },
+    {
+      "claim": "Assigning party may transfer this Agreement to an entity acquiring substantially all of its business or assets, whether through merger, acquisition, or otherwise, without the other party\u2019s written consent.",
+      "path": "array.txt",
+      "start": 2863,
+      "quote": "18.9 Assignment. This Agreement may not be assigned by either Party to any Third Party without the written consent of the other Party hereto; except either Party may assign this Agreement without the other Party's consent to an entity that acquires substantially all of the business or assets of the assigning Party, whether by merger, acquisition or otherwise; provided that the acquiring party agrees in a writing delivered to the non-assigning Party to assume all of the rights and obligations of the assigning Party under this",
+      "accepted": true
+    },
+    {
+      "claim": "The acquiring party must agree in writing, delivered to the non-assigning party, to assume all rights and obligations of the assigning party under this Agreement.",
+      "path": "array.txt",
+      "start": 2863,
+      "quote": "18.9 Assignment. This Agreement may not be assigned by either Party to any Third Party without the written consent of the other Party hereto; except either Party may assign this Agreement without the other Party's consent to an entity that acquires substantially all of the business or assets of the assigning Party, whether by merger, acquisition or otherwise; provided that the acquiring party agrees in a writing delivered to the non-assigning Party to assume all of the rights and obligations of the assigning Party under this Agreement. In addition, either Party shall have the right to assign this Agreement to an Affiliate, with the prior written consent of the other Party (which shall not be",
+      "accepted": true
+    },
+    {
+      "claim": "This exception does not apply to assignments to an Affiliate, which require the other party\u2019s prior written consent, not to be unreasonably withheld or delayed.",
+      "path": "array.txt",
+      "start": 2863,
+      "quote": "Agreement. In addition, either Party shall have the right to assign this Agreement to an Affiliate, with the prior written consent of the other Party (which shall not be unreasonably withheld or delayed); provided that the assigning Party guarantees the performance of this Agreement by such Affiliate and such Affiliate agrees in a writing delivered",
+      "accepted": true
+    },
+    {
+      "claim": "For an Affiliate assignment, the assigning party must guarantee performance by that Affiliate, and the Affiliate must agree in a writing delivered to the non-assigning party to assume all rights and obligations under this Agreement.",
+      "path": "array.txt",
+      "start": 2863,
+      "quote": "Agreement. In addition, either Party shall have the right to assign this Agreement to an Affiliate, with the prior written consent of the other Party (which shall not be unreasonably withheld or delayed); provided that the assigning Party guarantees the performance of this Agreement by such Affiliate and such Affiliate agrees in a writing delivered to the non-assigning Party to assume all of the rights and obligations of the assigning Party under this Agreement; and further provided that if the non- assigning Party reasonably",
+      "accepted": true
+    },
+    {
+      "claim": "If the non-assigning party reasonably believes the proposed assignment could result in material adverse tax consequences to it, it has no obligation to consent to the proposed assignment.",
+      "path": "array.txt",
+      "start": 2863,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "If the non-assigning party reasonably believes the proposed assignment could result in material adverse tax consequences to it, it has no obligation to consent to the proposed assignment.",
+      "path": "array.txt",
+      "start": 2866,
+      "quote": "to the non-assigning Party to assume all of the rights and obligations of the assigning Party under this Agreement; and further provided that if the non- assigning Party reasonably believes such assignment could result in material adverse tax consequences to the non-assigning Party, the non-assigning Party shall have no obligation to consent to the proposed assignment. For clarity, any assignment of this Agreement shall be without prejudice to any required review by the relevant competition law authorities. Subject to the foregoing,",
+      "accepted": true
+    }
+  ],
+  "elapsed": 135.6197926630266,
+  "anchors": [
+    {
+      "file": "pretzel.txt",
+      "line": 377,
+      "pattern": "twenty|20 year",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "pretzel.txt",
+      "line": 535,
+      "pattern": "twelve|12 months",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "pretzel.txt",
+      "line": 1357,
+      "pattern": "two percent|2%",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "array.txt",
+      "line": 2805,
+      "pattern": "New York",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "array.txt",
+      "line": 1647,
+      "pattern": "redact|omitt|undisclos|\\[\\s*\\*\\s*\\]",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "array.txt",
+      "line": 2866,
+      "pattern": "substantially all",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    }
+  ],
+  "rank": 0
+}

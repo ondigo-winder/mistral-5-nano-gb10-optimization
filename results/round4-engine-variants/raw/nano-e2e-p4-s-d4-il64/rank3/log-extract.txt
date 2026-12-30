@@ -1,0 +1,7 @@
+(MainProcess pid=1) INFO 12-29 11:41:33 [kv_cache_utils.py:1200] GPU KV cache size: 8,376,742 tokens, Maximum concurrency for 1,048,576 tokens per request: 7.99x
+[rank3]: Traceback (most recent call last):
+[rank3]: AssertionError: MTP with cp_kv_cache_interleave_size > 1 is not supported in SparseMQAImpl.
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xc8 (0xf4446e36d558 in /usr/local/lib/python3.14/dist-packages/torch/lib/libc10.so)
+frame #1: c10::DistError::DistError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x78 (0xf4446e36e148 in /usr/local/lib/python3.14/dist-packages/torch/lib/libc10.so)
+frame #2: c10::DistNetworkError::DistNetworkError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x78 (0xf4446e36e4c8 in /usr/local/lib/python3.14/dist-packages/torch/lib/libc10.so)
+[rank3]:[W1229 11:41:36.427845879 ProcessGroupNCCL.cpp:1893] [PG ID 0 PG GUID 0 Rank 3] TCPStore check for dump key "exception_dump" failed (store unavailable, not absent key). Cannot detect remote dump signals. A rank exiting outside NCCL without broadcasting is a separate case. Error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?

@@ -1,0 +1,55 @@
+{
+  "tag": "short-262144-08",
+  "q": "In array.txt, What is the Effective Date of the LICENSE, DEVELOPMENT AND COMMERCIALIZATION AGREEMENT? Give month day, year.",
+  "expected": "May 31, 2017",
+  "path": "array.txt",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "May 31, 2017",
+        "path": "array.txt",
+        "line": 9,
+        "quote": "THIS LICENSE, DEVELOPMENT AND COMMERCIALIZATION AGREEMENT (this \"Agreement\") dated as of May 31, 2017 (the \"Effective Date\"), is made and entered into by and between Array",
+        "sha256": "9857584646eb462a0e2b794140d2d80297695b80e6e847074ee543c924d3a307"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 1.1857162900269032,
+      "prompt_hash": "7efc24c5235c862feb4a736655d4d3b4c0217b4edc26c620308c75df065e9a80",
+      "finish": "stop",
+      "ttft": 0.8160549859749153,
+      "generated": 11,
+      "cached": 262272,
+      "n": 264233,
+      "decode_tps": 27.05179008564455
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1309422350022942,
+      "prompt_hash": "85f75bc2b14389707743b87bfc52613ff5732be80953696347aca336cbc1d289",
+      "finish": "stop",
+      "ttft": 0.3427411710144952,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262844,
+      "decode_tps": 26.642948049008307
+    }
+  ],
+  "checks": [
+    {
+      "claim": "May 31, 2017",
+      "path": "array.txt",
+      "start": 1,
+      "quote": "THIS LICENSE, DEVELOPMENT AND COMMERCIALIZATION AGREEMENT (this \"Agreement\") dated as of May 31, 2017 (the \"Effective Date\"), is made and entered into by and between Array",
+      "accepted": true
+    }
+  ],
+  "elapsed": 2.4210802180459723,
+  "rank": 0
+}

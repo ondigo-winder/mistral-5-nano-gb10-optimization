@@ -1,0 +1,144 @@
+Write an engineering review explaining how the thread pool chooses its default, handles invalid arguments and initializer failure. Then trace cache defaults, ordering on reads, insertion, eviction and the zero frequency edge case across Django files. Include test scenarios that distinguish paths. Separate proposed tests from implemented behavior.
+
+The `ThreadPoolExecutor.__init__` method accepts `max_workers` as an optional parameter. [S1]
+
+If `max_workers` is `None`, the default is calculated as `min(32, (os.cpu_count() or 1) + 4)`. [S1]
+
+This formula uses the CPU count plus four, capped at a maximum of 32 threads. [S1]
+
+If `max_workers` is provided but is less than or equal to zero, a `ValueError` is raised with the message "max_workers must be greater than 0". [S1]
+
+The excerpt also shows that `initializer` must be callable if provided, otherwise a `TypeError` is raised. [S1]
+
+The `_initializer_failed` method acquires `self._shutdown_lock` before modifying state. [S2]
+
+It sets `self._broken` to the string `'A thread initializer failed, the thread pool is not usable anymore'`. [S2]
+
+The method then enters a `while True` loop to drain the work queue. [S2]
+
+Inside the loop, it calls `self._work_queue.get_nowait()` to retrieve items. [S3]
+
+If `queue.Empty` is raised, the loop breaks and exits. [S3]
+
+If a `work_item` is retrieved and is not `None`, the method calls `work_item.future.set_exception(BrokenThreadPool(self._broken))`. [S4]
+
+This marks the pending future as failed with a `BrokenThreadPool` exception containing the error message. [S2]
+
+Proposed test: Verify that after calling `_initializer_failed`, all pending futures in the queue have their exceptions set to `BrokenThreadPool` with the specific error message. [S2]
+
+Proposed test: Verify that the `_broken` attribute is set to the exact string `'A thread initializer failed, the thread pool is not usable anymore'` after the method completes. [S2]
+
+Proposed test: Verify that the method acquires `self._shutdown_lock` and releases it upon completion. [S3]
+
+The limit of 32 is applied to avoid consuming surprisingly large resources on many-core machines. [S5]
+
+The method `_initializer_failed` acquires `self._shutdown_lock` and sets `self._broken` to the string `'A thread initializer failed, the thread pool is not usable anymore'`. [S3]
+
+It then drains the work queue by repeatedly calling `get_nowait()` until `queue.Empty` is raised, breaking the loop. [S3]
+
+For each retrieved `work_item` that is not `None`, it calls `work_item.future.set_exception(BrokenThreadPool(self._broken))`, marking the pending future as failed with a `BrokenThreadPool` exception containing the error message. [S3]
+
+submit checks self._broken first and raises BrokenThreadPool(self._broken) if set. [S6]
+
+submit then checks self._shutdown and raises RuntimeError('cannot schedule new futures after shutdown') if true. [S6]
+
+Both checks occur inside the with self._shutdown_lock, _global_shutdown_lock block. [S6]
+
+The excerpt shows max_workers must be greater than 0 or ValueError is raised. [S6]
+
+The excerpt shows initializer must be callable or TypeError is raised. [S6]
+
+Proposed test: set _broken to a string and call submit, expecting BrokenThreadPool with that string as the message. [S6]
+
+Proposed test: set _shutdown to True and call submit, expecting RuntimeError with the exact shutdown message. [S6]
+
+Proposed test: pass max_workers=0, expecting ValueError("max_workers must be greater than 0"). [S6]
+
+Proposed test: pass a non-callable initializer, expecting TypeError("initializer must be a callable"). [S6]
+
+The excerpt shows Django's BaseCache initialization logic for cache configuration parameters. [S7]
+
+The `max_entries` parameter is retrieved from `params` or `options` with a default of 300, converted to `int`, and falls back to 300 on `ValueError` or `TypeError`. [S7]
+
+The `key_prefix` is set from `params` with a default of empty string. [S7]
+
+The `version` is set from `params` with a default of 1. [S7]
+
+The `key_func` is obtained via `get_key_func` from `params`. [S7]
+
+Proposed test: Verify that passing `max_entries="invalid"` results in `_max_entries` being set to 300. [S7]
+
+Proposed test: Verify that passing `cull_frequency="invalid"` results in `_cull_frequency` being set to 3. [S7]
+
+Proposed test: Verify that `max_entries` can be set via `options` dictionary with key `MAX_ENTRIES`. [S7]
+
+Proposed interpretation: The fallback values (300 for `max_entries`, 3 for `cull_frequency`) are applied when type conversion fails, ensuring the cache always has valid numeric configuration. [S7]
+
+The `submit` method acquires `self._shutdown_lock` and `_global_shutdown_lock` before checking state. [S8]
+
+If `self._broken` is true, it raises `BrokenThreadPool(self._broken)`. [S8]
+
+If `self._shutdown` is true, it raises `RuntimeError('cannot schedule new futures after shutdown')`. [S8]
+
+If the global `_shutdown` flag is true, it raises `RuntimeError('cannot schedule new futures after interpreter shutdown')`. [S8]
+
+Otherwise, it creates a `_base.Future` and a `_WorkItem`, places the work item in `self._work_queue`, calls `self._adjust_thread_count()`, and returns the future. [S8]
+
+The `_cull` method clears both `self._cache` and `self._expire_info` when `self._cull_frequency` equals 0. [S9]
+
+Otherwise, it calculates `count` as `len(self._cache) // self._cull_frequency`. [S9]
+
+It then iterates `count` times, removing the most recently inserted item from `self._cache` via `popitem()`. [S9]
+
+For each removed key, it deletes the corresponding entry from `self._expire_info`. [S9]
+
+Proposed test: verify that setting `_cull_frequency` to 0 results in both `_cache` and `_expire_info` being empty after `_cull()` is called. [S9]
+
+The `get` method acquires `self._lock` before accessing the cache. [S10]
+
+It checks `self._has_expired(key)` and if expired, calls `self._delete(key)` and returns `default`. [S10]
+
+Otherwise, it retrieves `pickled = self._cache[key]` and calls `self._cache.move_to_end(key, last=False)` to move the accessed key to the front of the OrderedDict. [S10]
+
+The method then exits the lock context and returns `pickle.loads(pickled)`. [S10]
+
+self._cache.move_to_end(key, last=False) moves the accessed key to the front of the OrderedDict. [S12]
+
+Proposed test: verify that get() moves the accessed key to the front of the OrderedDict when last=False. [S12]
+
+Proposed test: verify that get() returns default and deletes the key when self._has_expired(key) is True. [S13]
+
+The `_set` method checks if `len(self._cache) >= self._max_entries` and calls `self._cull()` if the cache is full. [S14]
+
+After culling, it assigns the new value to `self._cache[key]`. [S14]
+
+It then calls `self._cache.move_to_end(key, last=False)` to move the newly inserted key to the front of the OrderedDict. [S14]
+
+Finally, it updates `self._expire_info[key]` with the backend timeout calculated by `self.get_backend_timeout(timeout)`. [S14]
+
+Proposed test: verify that `_set` calls `_cull()` when the cache size reaches `_max_entries`. [S14]
+
+Proposed test: verify that `_set` moves the new key to the front of the OrderedDict using `move_to_end(key, last=False)`. [S14]
+
+The `_cull` method removes entries from the cache when it reaches capacity. [S11]
+
+If `self._cull_frequency` is 0, it clears both `self._cache` and `self._expire_info` entirely. [S15]
+
+Otherwise, it calculates `count = len(self._cache) // self._cull_frequency` and removes that many items using `self._cache.popitem()`. [S16]
+
+[S1] Lib/concurrent/futures/thread.py L127-150
+[S2] Lib/concurrent/futures/thread.py L190-213
+[S3] Lib/concurrent/futures/thread.py L202-225
+[S4] Lib/concurrent/futures/thread.py L213-236
+[S5] Lib/concurrent/futures/thread.py L141-164
+[S6] Lib/concurrent/futures/thread.py L148-171
+[S7] django/core/cache/backends/base.py L64-87
+[S8] Lib/concurrent/futures/thread.py L160-183
+[S9] django/core/cache/backends/locmem.py L85-108
+[S10] django/core/cache/backends/locmem.py L22-45
+[S11] django/core/cache/backends/locmem.py L86-109
+[S12] django/core/cache/backends/locmem.py L43-66
+[S13] django/core/cache/backends/locmem.py L82-105
+[S14] django/core/cache/backends/locmem.py L39-62
+[S15] django/core/cache/backends/locmem.py L112-117
+[S16] django/core/cache/backends/locmem.py L91-114

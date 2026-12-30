@@ -1,0 +1,7 @@
+variant,profile,cuda_graphs,mtp,batched_tokens,ready_s,prefill_262k_tps,prime_262k_s,prime_1m_s,decode_forced_tps,decode_natural_tps,natural_tokens,natural_finish,chapter_decode_median_tps,judge_p50_s,judge_p95_s,shorts_correct,shorts,short_median_s,long_median_s,long_p95_s,long_words,long_in_range,links,anchors,repetition_median,torch_allocated_gib,min_mem_available_gib
+speedeager,Speed,False,3,16384,47.9,3938,66.6,,51.0,57.4,3469,stop,58.8,0.656,0.912,20,21,1.58,78.0,86.479,915/866/816/885,3,22,24,0.128,30.0,81.0
+speedgraph,Speed,True,3,16384,55.2,3948,66.4,602.5,53.4,70.1,3423,stop,64.9,0.595,0.713,20,21,1.6,67.6,90.74,855/899/861/913,4,23,24,0.091,30.21,80.6
+speedgraphm2,Speed,True,2,16384,47.7,3962,66.2,,59.9,70.3,4096,length,65.1,0.595,0.698,20,21,1.52,75.3,77.97,997/835/865/896,3,23,24,0.125,30.21,80.6
+speedgraphm4,Speed,True,4,16384,46.7,3950,66.4,,45.3,60.4,4096,length,54.2,0.631,1.164,20,21,1.67,78.5,79.774,888/826/844/871,2,22,24,0.104,30.21,80.5
+speedgraphb32,Speed,True,3,32768,49.8,3944,66.5,602.8,53.3,71.2,4096,length,66.6,0.6,0.836,20,21,1.6,70.7,76.268,757/740/864/883,2,22,24,0.088,32.11,78.6
+precgraph,Precision,True,none,16384,42.7,4242,61.8,,39.8,39.9,3467,stop,39.9,0.822,0.933,20,21,1.68,105.0,115.474,789/680/966/901,2,22,24,0.115,29.54,81.5

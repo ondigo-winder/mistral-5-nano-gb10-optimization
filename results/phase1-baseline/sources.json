@@ -1,0 +1,42 @@
+{
+  "cuad.zip": {
+    "url": "https://raw.githubusercontent.com/TheAtticusProject/cuad/main/data.zip",
+    "sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a"
+  },
+  "django.zip": {
+    "url": "https://codeload.github.com/django/django/zip/refs/tags/5.1.4",
+    "sha256": "1693cfeb3737d9aade5513868e75ddfbcbdd7d7e75a10671bd99b6645aa70f84"
+  },
+  "python.zip": {
+    "url": "https://codeload.github.com/python/cpython/zip/refs/tags/v3.12.8",
+    "sha256": "ec537de206a68e25cb9c951029b729b9cbc02f5ab0dd6aac38d4e75afd51f36a"
+  },
+  "alice.txt": {
+    "url": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+    "sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e"
+  },
+  "federalist.txt": {
+    "url": "https://www.gutenberg.org/cache/epub/1404/pg1404.txt",
+    "sha256": "0b92fadc9d7afd767eefd27805a20e44417ff26d1fb2f964229f39dcc7b2a65d"
+  },
+  "rfc9110.txt": {
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+    "sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a"
+  },
+  "rfc9111.txt": {
+    "url": "https://www.rfc-editor.org/rfc/rfc9111.txt",
+    "sha256": "aeb52adb3279d5f23dae34f68af11bd5cef0a0aff7ffcd014c9ca93c5302cf3e"
+  },
+  "rfc9112.txt": {
+    "url": "https://www.rfc-editor.org/rfc/rfc9112.txt",
+    "sha256": "e4f426bac6206b67fdf9e0da826154f70588db2133a0a86b15cde4ff725d8937"
+  },
+  "rfc8259.txt": {
+    "url": "https://www.rfc-editor.org/rfc/rfc8259.txt",
+    "sha256": "61a5378f4255c720beb2a4b4a63b29540147c140f36988bf086291989b4cd2d7"
+  },
+  "rfc9000.txt": {
+    "url": "https://www.rfc-editor.org/rfc/rfc9000.txt",
+    "sha256": "f88aae47f8b18e102024916e975e919201d8dde689cba79b01079eaedd402e22"
+  }
+}

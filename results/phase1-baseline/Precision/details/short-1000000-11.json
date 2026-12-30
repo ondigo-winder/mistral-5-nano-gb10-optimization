@@ -1,0 +1,55 @@
+{
+  "tag": "short-1000000-11",
+  "q": "In Lib/concurrent/futures/thread.py, What numeric cap applies to default max_workers when ThreadPoolExecutor uses os.cpu_count()?",
+  "expected": "32",
+  "path": "Lib/concurrent/futures/thread.py",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "32",
+        "path": "Lib/concurrent/futures/thread.py",
+        "line": 144,
+        "quote": "            # But we limit it to 32 to avoid consuming surprisingly large resource",
+        "sha256": "f3d22b2712ef11ca556935252253338ddf15245e37d743ad7ebda0b8fafc6799"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.2835913810413331,
+      "prompt_hash": "6e522a38cb6811daeb9f6460e3eab2141473701e8a985063bcb5aa3c44b0c34d",
+      "finish": "stop",
+      "ttft": 0.1397836480755359,
+      "generated": 5,
+      "cached": 1001856,
+      "n": 1001861,
+      "decode_tps": 27.814915912424183
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.756508335005492,
+      "prompt_hash": "2874e6c69f0c6e86821e6b47e6f7800d909db209289c5e72fa79a541faf4c6ac",
+      "finish": "stop",
+      "ttft": 0.274287345004268,
+      "generated": 14,
+      "cached": 1000704,
+      "n": 1000848,
+      "decode_tps": 26.958594232837115
+    }
+  ],
+  "checks": [
+    {
+      "claim": "32",
+      "path": "Lib/concurrent/futures/thread.py",
+      "start": 127,
+      "quote": "# We use cpu_count + 4 for both types of tasks. # But we limit it to 32 to avoid consuming surprisingly large resource # on many core machine. max_workers = min(32, (os.cpu_count() or 1) + 4)",
+      "accepted": true
+    }
+  ],
+  "elapsed": 1.2202783370157704,
+  "rank": 0
+}

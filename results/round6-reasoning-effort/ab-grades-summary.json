@@ -1,0 +1,47 @@
+{
+ "low": {
+  "wall_s": 428,
+  "gen_mean": 441,
+  "truncated": 2,
+  "overall": "373/404",
+  "bugfix": "46/60",
+  "bugfix_gen_mean": 1013,
+  "humaneval": "154/164",
+  "humaneval_gen_mean": 447,
+  "mbpp": "95/100",
+  "mbpp_gen_mean": 329,
+  "predict": "78/80",
+  "predict_gen_mean": 141,
+  "bugfix_line_only": "50/60"
+ },
+ "high": {
+  "wall_s": 983,
+  "gen_mean": 1082,
+  "truncated": 4,
+  "overall": "389/404",
+  "bugfix": "54/60",
+  "bugfix_gen_mean": 2551,
+  "humaneval": "158/164",
+  "humaneval_gen_mean": 1170,
+  "mbpp": "97/100",
+  "mbpp_gen_mean": 677,
+  "predict": "80/80",
+  "predict_gen_mean": 307,
+  "bugfix_line_only": "55/60"
+ },
+ "max": {
+  "wall_s": 2050,
+  "gen_mean": 2325,
+  "truncated": 7,
+  "overall": "389/404",
+  "bugfix": "53/60",
+  "bugfix_gen_mean": 5365,
+  "humaneval": "160/164",
+  "humaneval_gen_mean": 2280,
+  "mbpp": "96/100",
+  "mbpp_gen_mean": 2029,
+  "predict": "80/80",
+  "predict_gen_mean": 505,
+  "bugfix_line_only": "53/60"
+ }
+}

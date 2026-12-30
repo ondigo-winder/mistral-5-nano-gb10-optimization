@@ -1,0 +1,40 @@
+{
+  "tag": "short-262144-04",
+  "q": "In alice.txt, What is the mobile telephone number of the Queen of Hearts?",
+  "expected": "UNKNOWN",
+  "path": "alice.txt",
+  "review": {
+    "status": "abstain",
+    "reason": "UNKNOWN",
+    "citations": []
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.8441951629938558,
+      "prompt_hash": "eb3fe616d5e095c11744bce4f4bc1dc393e56a1fea66111487371f1457b2c323",
+      "finish": "stop",
+      "ttft": 0.7730338099645451,
+      "generated": 3,
+      "cached": 262272,
+      "n": 264179,
+      "decode_tps": 28.10514295837262
+    },
+    {
+      "stage": "short",
+      "sample": "UNKNOWN | S1",
+      "seconds": 0.9983387649990618,
+      "prompt_hash": "8c6b80283df4c3e98c5a3d6a39b718c14beb3541314f050b7baf227373a01ecc",
+      "finish": "stop",
+      "ttft": 0.8199291679775342,
+      "generated": 6,
+      "cached": 262272,
+      "n": 264266,
+      "decode_tps": 28.025398204316783
+    }
+  ],
+  "checks": [],
+  "elapsed": 1.9534301159437746,
+  "rank": 0
+}

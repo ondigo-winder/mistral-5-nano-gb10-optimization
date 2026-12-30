@@ -1,0 +1,12 @@
+profile,case,old_seconds,seconds,old_calls,calls,old_judge_calls,judge_calls,old_judge_tokens,judge_tokens,old_judge_seconds,judge_seconds,batch_calls,batch_items,fallbacks,gate_rejects,cache_hits,accepted,rejected,old_accepted,old_words,words,old_in_range,in_range,old_all_chapters,all_chapters,chapter_words,old_chapter_words,status,old_links,links,old_found,found,old_repetition,repetition,recovery_calls,dedup_drops
+Precision,deep-1000000-django,283.16,406.64,91,242,67,206,1066,3188,79.6,854.7,0,0,0,38,0,137,107,48,799,1990,False,False,False,False,308/286/466/104/363/463,25/270/289/0/0/215,review,4,5,6,6,0.062,0.086,8,0
+Precision,long-1000000-code,216.86,152.45,86,101,65,84,934,1193,76.2,287.4,0,0,0,26,3,66,47,40,673,944,False,True,False,False,341/345/258,156/239/278,review,6,6,6,6,0.2,0.136,0,0
+Precision,long-1000000-contract,135.62,116.39,55,66,45,54,638,767,53.0,170.1,0,0,0,0,0,48,6,42,978,1021,True,True,True,True,363/306/352,297/315/366,checked,6,6,6,6,0.143,0.1,0,0
+Precision,long-1000000-cpython,228.67,258.4,81,120,63,97,1042,1609,84.3,461.7,0,0,0,26,0,70,53,45,790,1011,False,True,False,True,338/365/308,310/120/360,checked,4,4,6,6,0.111,0.104,1,0
+Precision,long-1000000-django,254.97,148.44,96,102,74,85,1140,1342,88.0,303.7,0,0,0,1,0,69,17,49,614,966,False,True,False,True,305/310/351,158/299/157,checked,4,5,6,6,0.082,0.043,0,0
+Precision,long-1000000-general,188.55,145.65,68,136,51,129,714,1820,63.9,1052.2,0,0,0,1,0,64,66,37,688,1016,False,True,False,True,341/315/360,341/216/131,checked,4,5,6,6,0.054,0.0,0,0
+Precision,long-1000000-tech,144.84,131.75,65,92,52,74,728,1055,59.0,304.7,0,0,0,2,0,59,17,51,898,928,True,True,False,False,360/298/270,269/318/311,review,5,5,6,5,0.078,0.073,2,0
+Precision,long-262144-code,178.47,67.43,86,86,72,72,1472,1486,76.4,117.5,0,0,0,3,1,65,11,63,965,1003,True,True,True,True,316/327/360,327/334/304,checked,6,5,6,6,0.206,0.123,0,0
+Precision,long-262144-contract,104.84,50.44,50,48,36,36,725,652,38.0,43.8,0,0,0,1,0,36,1,31,821,1014,False,True,False,True,310/338/366,198/289/334,checked,5,5,6,6,0.194,0.059,0,0
+Precision,long-262144-general,143.57,115.08,77,104,66,82,1467,1720,77.1,127.9,0,0,0,0,0,67,15,46,991,773,True,False,True,False,207/209/357,289/358/344,review,6,6,6,6,0.065,0.05,5,0
+Precision,long-262144-tech,150.86,52.13,74,80,60,70,1144,1292,59.8,129.9,0,0,0,0,0,65,5,56,935,956,True,True,False,True,355/317/284,263/330/342,checked,6,6,6,6,0.143,0.0,0,0

@@ -1,0 +1,40 @@
+{
+  "tag": "short-262144-10",
+  "q": "In array.txt, What exact numeric percentage of underpayment shifts inspection expenses under Section 7.4? If redacted answer UNKNOWN.",
+  "expected": "UNKNOWN",
+  "path": "array.txt",
+  "review": {
+    "status": "abstain",
+    "reason": "UNKNOWN",
+    "citations": []
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.8390786820091307,
+      "prompt_hash": "dc87fc94da5138a0fa525b2ccf1ee685f70cacf7fa18c9ed6560b1b63e2f735b",
+      "finish": "stop",
+      "ttft": 0.7679414569865912,
+      "generated": 3,
+      "cached": 262272,
+      "n": 264157,
+      "decode_tps": 28.114675535436046
+    },
+    {
+      "stage": "short",
+      "sample": "UNKNOWN | S1",
+      "seconds": 0.9975669588893652,
+      "prompt_hash": "83348999708c48aa8db9fe02d337b0abc02684188ab1dfad900394de95d95744",
+      "finish": "stop",
+      "ttft": 0.8156832589302212,
+      "generated": 6,
+      "cached": 262272,
+      "n": 264211,
+      "decode_tps": 27.490093950822065
+    }
+  ],
+  "checks": [],
+  "elapsed": 1.95936288300436,
+  "rank": 0
+}

@@ -1,0 +1,4 @@
+(MainProcess pid=1) INFO 12-29 10:27:58 [kv_cache_utils.py:1200] GPU KV cache size: 8,376,742 tokens, Maximum concurrency for 1,048,576 tokens per request: 7.99x
+[rank0]: Traceback (most recent call last):
+[rank0]:     raise RuntimeError(
+[rank0]: RuntimeError: sparse_indexer_topk_backend='cooperative' was requested, but: requires SM90+ and is not supported on the SM11x/SM12x families

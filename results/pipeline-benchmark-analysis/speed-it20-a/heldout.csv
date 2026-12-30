@@ -1,0 +1,13 @@
+profile,case,kind,words,status,seconds,calls,judge_calls,links,found,anchors,chapter_words,repetition,correct,expected
+Speed,held-long-p1-encoder,long,923,checked,174.33,118,110,4,4,5,344/291/288,0.065,,
+Speed,held-long-p2-encoder,long,1033,checked,48.34,86,78,4,4,5,333/334/366,0.161,,
+Speed,held-short-00,short,,literal_match,3.76,2,,,,,,,True,nan
+Speed,held-short-01,short,,literal_match,3.82,2,,,,,,,True,Expecting property name enclosed in double quotes
+Speed,held-short-02,short,,literal_match,3.91,2,,,,,,,True,JSONDecoder
+Speed,held-short-03,short,,literal_match,3.41,2,,,,,,,True,9000
+Speed,held-short-04,short,,literal_match,2.54,2,,,,,,,True,TransactionManagementError
+Speed,held-short-05,short,,literal_match,4.0,2,,,,,,,True,Invalid control character at
+Speed,held-short-06,short,,literal_match,3.49,2,,,,,,,True,False
+Speed,held-short-07,short,,literal_match,2.35,2,,,,,,,True,False
+Speed,held-short-08,short,,literal_match,3.57,2,,,,,,,True,NUMBER_RE
+Speed,held-short-09,short,,abstain,4.39,2,,,,,,,True,UNKNOWN

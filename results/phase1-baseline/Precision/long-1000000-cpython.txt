@@ -1,0 +1,116 @@
+Review JSON parsing in CPython across Python and C implementations. Trace decode versus raw_decode, starting whitespace, invalid input and trailing data, non-finite constants, the role of strict, and how to reject nonstandard values. Include a matrix of at least six proposed tests. Distinguish tests you propose from existing tests. No claims of executing code.
+
+raw_decode decodes a JSON document from s, a str beginning with a JSON document, and returns a 2-tuple containing the Python representation and the index in s where the document ended. [S1]
+
+This can be used to decode a JSON document from a string that may have extraneous data at the end. decode calls raw_decode with idx set to _w(s, 0).end(), then applies _w(s, end).end() to the returned end. [S1]
+
+If that final end differs from len(s), decode raises JSONDecodeError("Extra data", s, end). raw_decode calls self.scan_once(s, idx) and returns obj, end. [S1]
+
+If scan_once raises StopIteration, raw_decode raises JSONDecodeError("Expecting value", s, err.value) from None. [S1]
+
+Proposed test: verify that raw_decode returns the Python representation and the ending index for a JSON document followed by extraneous data. [S1]
+
+Proposed test: verify that decode raises JSONDecodeError("Extra data", s, end) when the final end differs from len(s). [S1]
+
+Proposed test: verify that raw_decode raises JSONDecodeError("Expecting value", s, err.value) from None when scan_once raises StopIteration. [S1]
+
+The `strict` parameter controls whether control characters are allowed inside JSON strings during decoding. [S2]
+
+When `strict` is false, control characters are permitted within strings. [S2]
+
+When `strict` is true, which is the default, control characters are not allowed. [S2]
+
+Control characters in this context are those with character codes in the 0-31 range. [S2]
+
+This range includes tab, newline, carriage return, and null characters, represented as ``'\\t'``, ``'\\n'``, ``'\\r'``, and ``'\\0'`` respectively. [S2]
+
+The `parse_constant` parameter, if specified, will be called with one of the following strings: -Infinity, Infinity, or NaN. [S2]
+
+This can be used to raise an exception if invalid JSON numbers are encountered. [S2]
+
+If `strict` is false, control characters will be allowed inside strings. [S6]
+
+If `strict` is true (the default), control characters are not allowed inside strings. [S6]
+
+This range includes ``'\\t'`` (tab), ``'\\n'`` (newline), ``'\\r'`` (carriage return), and ``'\\0'`` (null). [S6]
+
+_parse_constant receives a scanner object, a constant string, an index, and a pointer for the next index. [S8]
+
+The constant is one of "NaN", "Infinity", or "-Infinity". [S8]
+
+It interns the constant with PyUnicode_InternFromString and returns NULL if that fails. [S8]
+
+It then calls s->parse_constant with the interned string. [S8]
+
+After the call, it advances idx by PyUnicode_GET_LENGTH(cstr), decrements cstr's reference count, and stores idx through next_idx_ptr. [S8]
+
+The function returns rval, which is the result of parse_constant. [S8]
+
+A proposed test should verify that parsing "Infinity" invokes parse_constant with "Infinity" and sets next_idx_ptr to the index immediately after the constant. [S8]
+
+An interpretation is that next_idx_ptr reports the position after the constant, not after any surrounding JSON text. [S8]
+
+The excerpt shows `test_negative_index`, which calls `d.raw_decode` with `'a'*42` and `-50000` and expects `ValueError`. [S16]
+
+The excerpt also shows `test_limit_int`, which uses `support.adjust_int_max_str_digits(maxdigits)` with `maxdigits = 5000`, successfully calls `self.loads('1' * maxdigits)`, and expects `ValueError` for `self.loads('1' * (maxdigits + 1))`. [S17]
+
+Proposed test: verify that a negative starting index raises `ValueError`. [S16]
+
+Proposed test: verify that exceeding the configured integer-string digit limit raises `ValueError`. [S16]
+
+Proposed interpretation: `raw_decode` permits trailing data, unlike a whole-document decode that rejects it. [S18]
+
+The `loads` function deserializes a JSON string, bytes, or bytearray into a Python object. [S20]
+
+It accepts a `cls` keyword argument to specify a custom `JSONDecoder` subclass; otherwise, the standard `JSONDecoder` is used. [S19]
+
+The `parse_constant` parameter, if provided, is called with one of the strings `-Infinity`, `Infinity`, or `NaN`. [S21]
+
+This allows the function to raise an exception when invalid JSON numbers are encountered. [S22]
+
+The function also supports `object_hook`, `parse_float`, `parse_int`, and `object_pairs_hook` parameters for customizing the decoding process. [S19]
+
+The keyword argument `encoding` was removed in Python 3.9. [S19]
+
+The input `s` can be of type `bytes` or `bytearray` as of Python 3.6, and the input encoding should be UTF-8, UTF-16, or UTF-32. [S23]
+
+The excerpt describes JSON parsing behavior for non-finite numeric constants. [S24]
+
+By default, the module accepts and outputs `Infinity`, `-Infinity`, and `NaN` as if they were valid JSON number literal values, even though the RFC does not permit their representation. [S24]
+
+This behavior applies both when serializing and deserializing, as shown by examples where `json.dumps` produces `'-Infinity'` and `'NaN'`, and `json.loads` returns `-inf` and `nan`. [S24]
+
+The serializer’s `allow_nan` parameter can alter this behavior, while the deserializer’s `parse_constant` parameter can be used to change how these values are handled. [S24]
+
+The excerpt does not provide specific limits, conditions, or proposed tests beyond these parameter descriptions. [S24]
+
+Proposed test: Verify that `json.dumps(float('-inf'))` returns `'-Infinity'` and `json.dumps(float('nan'))` returns `'NaN'` by default. [S24]
+
+Proposed interpretation: The `allow_nan` parameter in the serializer can be used to change the default acceptance and output of non-finite values. [S24]
+
+Proposed interpretation: The `parse_constant` parameter in the deserializer can be used to alter the handling of `Infinity`, `-Infinity`, and `NaN`. [S24]
+
+[S1] Lib/json/decoder.py L337-357
+[S2] Lib/json/decoder.py L295-318
+[S3] Lib/json/decoder.py L339-357
+[S4] Lib/json/decoder.py L281-304
+[S5] Lib/json/decoder.py L333-356
+[S6] Lib/json/decoder.py L318-341
+[S7] Lib/json/scanner.py L43-66
+[S8] Modules/_json.c L862-885
+[S9] Modules/_json.c L358-381
+[S10] Lib/json/scanner.py L52-73
+[S11] Modules/_json.c L1092-1115
+[S12] Modules/_json.c L558-581
+[S13] Lib/json/scanner.py L23-46
+[S14] Modules/_json.c L859-882
+[S15] Modules/_json.c L700-723
+[S16] Lib/test/test_json/test_decode.py L106-129
+[S17] Lib/test/test_json/test_decode.py L121-135
+[S18] Lib/test/test_json/test_decode.py L87-110
+[S19] Lib/json/__init__.py L274-297
+[S20] Lib/json/__init__.py L295-318
+[S21] Lib/json/__init__.py L320-343
+[S22] Lib/json/__init__.py L322-345
+[S23] Lib/json/__init__.py L294-317
+[S24] Doc/library/json.rst L589-612

@@ -1,0 +1,5 @@
+nano-e2e-p4-s-c1 speed 40 2
+nano-e2e-p4-s-c2 speed 40 2
+nano-e2e-p4-p-c1 precision 40 2
+nano-e2e-p4-p-c2 precision 40 2
+nano-e2e-p4-s-dcp4r speed 40 2

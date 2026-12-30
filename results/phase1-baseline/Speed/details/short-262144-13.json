@@ -1,0 +1,55 @@
+{
+  "tag": "short-262144-13",
+  "q": "In Lib/functools.py, What is the default numeric maxsize in the lru_cache function definition?",
+  "expected": "128",
+  "path": "Lib/functools.py",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "128",
+        "path": "Lib/functools.py",
+        "line": 479,
+        "quote": "def lru_cache(maxsize=128, typed=False):",
+        "sha256": "a720c5220d7dedf6c252c229f99883e646e689e15e182608486eacf08fd442ec"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.8165318729588762,
+      "prompt_hash": "59d43a8c016cc306333f2637adb4f57a34fff25f44baad5f48747be1bab00c5a",
+      "finish": "stop",
+      "ttft": 0.7200384410098195,
+      "generated": 5,
+      "cached": 262272,
+      "n": 263810,
+      "decode_tps": 41.453598646090065
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.6127461460418999,
+      "prompt_hash": "7c37fe030f975c95998dfaae601905305984ae4fd1d8265ab7c21e4347518333",
+      "finish": "stop",
+      "ttft": 0.37521299405489117,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262804,
+      "decode_tps": 54.72920260288973
+    }
+  ],
+  "checks": [
+    {
+      "claim": "128",
+      "path": "Lib/functools.py",
+      "start": 463,
+      "quote": "def lru_cache(maxsize=128, typed=False):",
+      "accepted": true
+    }
+  ],
+  "elapsed": 1.4784339129691944,
+  "rank": 0
+}

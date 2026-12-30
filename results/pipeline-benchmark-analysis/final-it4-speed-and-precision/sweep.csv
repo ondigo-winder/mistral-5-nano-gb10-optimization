@@ -1,0 +1,4 @@
+profile,n,used_tokens,files,cold_ttft,cold_prefill_tps,warm_ttft,warm_cached,decode_tps,decode_generated,torch_allocated_gib,min_mem_available_gib,shorts_correct,shorts
+Precision,16384,16244,6,2.55,6477.9,0.094,16512,26.37,256,27.82,81.35,3,3
+Precision,524288,524224,45,179.11,2929.1,0.126,524544,25.77,256,27.85,81.33,3,3
+Precision,65536,65298,6,10.76,6104.5,0.099,65664,26.18,256,27.82,81.39,3,3

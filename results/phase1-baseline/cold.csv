@@ -1,0 +1,7 @@
+profile,name,old,new,tokens,files
+Precision,codeprime1000000.json,543.38,546.14,999303,81
+Precision,prime1000000.json,546.26,543.21,999856,137
+Precision,prime262144.json,61.61,61.82,261959,31
+Speed,codeprime1000000.json,602.98,603.23,999303,81
+Speed,prime1000000.json,602.23,602.73,999856,137
+Speed,prime262144.json,66.51,66.53,261959,31

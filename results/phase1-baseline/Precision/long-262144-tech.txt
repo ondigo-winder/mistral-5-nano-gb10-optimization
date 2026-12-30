@@ -1,0 +1,128 @@
+Produce an interoperability review for a JSON parser and generator. Distinguish normative strength, potential behavior differences, machine limits, and design at least six concrete positive or negative tests. Cover duplicate names, ordering, numbers, encoding, byte order marks and parser extensions.
+
+An object whose names are all unique is interoperable in the sense that all software implementations receiving that object will agree on the name-value mappings. [S1]
+
+When the names within an object are not unique, the behavior of software that receives such an object is unpredictable. [S1]
+
+Many implementations report the last name/value pair only. [S1]
+
+Other implementations report an error or fail to parse the object. [S1]
+
+Some implementations report all of the name/value pairs, including duplicates. [S1]
+
+JSON parsing libraries have been observed to differ as to whether or not they make the ordering of object members visible to calling software. [S1]
+
+Implementations whose behavior does not depend on member ordering will be interoperable in the sense that they will not be affected by these differences. [S1]
+
+Proposed test: Create a JSON object with duplicate names and verify that different parsers produce different results (last pair only, error, or all pairs). [S1]
+
+Proposed test: Create a JSON object with unique names and verify that all parsers produce identical name-value mappings. [S1]
+
+JSON parsing libraries differ on whether they expose object member ordering to calling software. [S1]
+
+Implementations whose behavior does not depend on member ordering will be interoperable. [S1]
+
+This means parsers that ignore ordering differences will produce consistent results across different implementations. [S1]
+
+Many implementations report the last name/value pair only when duplicate names are present. [S4]
+
+Other implementations report an error or fail to parse the object when duplicate names are present. [S4]
+
+Some implementations report all of the name/value pairs, including duplicates, when names are not unique. [S4]
+
+Infinity and NaN are not permitted as numeric values in JSON. [S6]
+
+The grammar defines `number = [ minus ] int [ frac ] [ exp ]`, which does not include representations for Infinity or NaN. [S6]
+
+The excerpt explicitly states: "Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted." [S6]
+
+A JSON parser must reject any input containing the literal tokens `Infinity` or `NaN` because they fall outside the defined grammar. [S6]
+
+A JSON generator must not produce `Infinity` or `NaN` as output values. [S6]
+
+Proposed test: Attempt to parse the string `Infinity` and verify that the parser raises an error. [S6]
+
+Proposed test: Attempt to generate a JSON text containing the value `Infinity` and verify that the generator refuses or raises an error. [S6]
+
+Interpretation: The prohibition on Infinity and NaN is normative, as indicated by the word "not permitted" in the excerpt. [S6]
+
+IEEE 754 binary64 (double precision) is generally available and widely used, enabling good interoperability when implementations expect no more precision or range than it provides. [S7]
+
+Implementations will approximate JSON numbers within the expected precision of binary64. [S7]
+
+A JSON number such as 1E400 or 3.141592653589793238462643383279 may indicate potential interoperability problems. [S7]
+
+Such numbers suggest the software that created them expects receiving software to have greater capabilities for numeric magnitude and precision than is widely available. [S7]
+
+When binary64 software is used, numbers that are integers and are in the range [-(2**53)+1, (2**53)-1] are interoperable. [S7]
+
+In this range, implementations will agree exactly on their numeric values. [S7]
+
+This prohibition is normative, as indicated by the word "not permitted" in the excerpt. [S8]
+
+Proposed test: Verify that a JSON parser rejects the literal tokens "Infinity" and "NaN" as invalid JSON values. [S8]
+
+Proposed test: Verify that a JSON generator does not produce "Infinity" or "NaN" as output values. [S8]
+
+Interpretation: The excerpt explicitly forbids these values because they fall outside the defined numeric grammar. [S8]
+
+JSON text exchanged between systems that are not part of a closed ecosystem MUST be encoded using UTF-8. [S12]
+
+Implementations MUST NOT add a byte order mark (U+FEFF) to the beginning of a networked-transmitted JSON text. [S11]
+
+In the interests of interoperability, implementations that parse JSON texts MAY ignore the presence of a byte order mark rather than treating it as an error. [S11]
+
+Proposed test: A generator that adds U+FEFF to the start of a networked JSON text violates the MUST NOT requirement. [S11]
+
+Proposed test: A parser that ignores a leading U+FEFF byte order mark instead of raising an error is permitted by the MAY clause. [S11]
+
+A JSON parser MUST accept all texts that conform to the JSON grammar. [S13]
+
+A JSON parser MAY accept non-JSON forms or extensions. [S13]
+
+An implementation may set limits on the size of texts that it accepts. [S13]
+
+An implementation may set limits on the maximum depth of nesting. [S13]
+
+An implementation may set limits on the range and precision of numbers. [S13]
+
+An implementation may set limits on the length and character contents of strings. [S13]
+
+Proposed test: Verify that a parser rejects a text exceeding its configured size limit. [S13]
+
+Proposed test: Verify that a parser rejects a number exceeding its configured range or precision limit. [S13]
+
+Interpretation: Accepting non-JSON extensions is optional, not required. [S13]
+
+A JSON generator produces JSON text. [S14]
+
+The resulting text MUST strictly conform to the JSON grammar. [S14]
+
+The word "MUST" indicates a normative requirement, not a suggestion. [S14]
+
+The generator's output must match the JSON grammar defined in the specification. [S14]
+
+This requirement ensures that generated JSON is valid and interoperable. [S14]
+
+The excerpt does not specify particular limits, figures, or conditions for this requirement. [S14]
+
+Proposed test: Generate a JSON text and verify it conforms to the JSON grammar. [S14]
+
+Proposed test: Attempt to generate JSON that violates the grammar and confirm the generator rejects it. [S14]
+
+Proposed interpretation: The generator must not produce output that parsers would reject as invalid JSON. [S14]
+
+[S1] rfc8259.txt L331-354
+[S2] rfc8259.txt L330-353
+[S3] rfc8259.txt L345-368
+[S4] rfc8259.txt L319-342
+[S5] rfc8259.txt L321-344
+[S6] rfc8259.txt L373-396
+[S7] rfc8259.txt L415-438
+[S8] rfc8259.txt L376-399
+[S9] rfc8259.txt L408-431
+[S10] rfc8259.txt L470-493
+[S11] rfc8259.txt L499-522
+[S12] rfc8259.txt L485-508
+[S13] rfc8259.txt L541-564
+[S14] rfc8259.txt L562-585

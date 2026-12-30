@@ -1,0 +1,1150 @@
+{
+  "tag": "long-1000000-code",
+  "q": "Write an engineering review explaining how the thread pool chooses its default, handles invalid arguments and initializer failure. Then trace cache defaults, ordering on reads, insertion, eviction and the zero frequency edge case across Django files. Include test scenarios that distinguish paths. Separate proposed tests from implemented behavior.",
+  "text": "max_workers defaults to min(32, (os.cpu_count() or 1) + 4) when omitted. [S1]\n\nA value of max_workers <= 0 raises ValueError(\"max_workers must be greater than 0\"). [S1]\n\nThe initializer must be callable or a TypeError is raised. [S1]\n\nProposed test: verify the default cap and the ValueError for zero or negative max_workers. [S1]\n\nself._broken = ('A thread initializer failed, the thread pool is not usable anymore') [S4]\n\nraise RuntimeError('cannot schedule new futures after shutdown') [S7]\n\nThe `BaseCache` constructor reads `max_entries` from `params.get(\"max_entries\", options.get(\"MAX_ENTRIES\", 300))`, so the default is 300 when neither key is supplied. [S8]\n\nIt converts that value with `int(max_entries)` and falls back to `self._max_entries = 300` if conversion raises `ValueError` or `TypeError`. [S8]\n\nThe constructor similarly reads `cull_frequency` from `params.get(\"cull_frequency\", options.get(\"CULL_FREQUENCY\", 3))`, defaulting to 3. [S8]\n\nIt converts that value with `int(cull_frequency)` and falls back to `self._cull_frequency = 3` on `ValueError` or `TypeError`. [S8]\n\nThe excerpt does not show how `LocMemCache._cull()` uses these values, so any claim about eviction behavior or the zero-frequency edge case is not supported here. [S8]\n\nProposed test: instantiate `BaseCache` with `params={}` and assert `self._max_entries == 300` and `self._cull_frequency == 3`. [S8]\n\nProposed test: pass `params={\"max_entries\": \"bad\", \"cull_frequency\": \"bad\"}` and assert both attributes fall back to 300 and 3. [S8]\n\nProposed test: pass `params={\"max_entries\": 10, \"cull_frequency\": 0}` and assert the attributes become 10 and 0, without inferring eviction behavior. [S8]\n\nThe constructor reads `max_entries` from `params.get(\"max_entries\", options.get(\"MAX_ENTRIES\", 300))`. [S11]\n\nIt converts that value with `int(max_entries)`. [S10]\n\nIf conversion raises `ValueError` or `TypeError`, it sets `self._max_entries = 300`. [S10]\n\nIt reads `cull_frequency` from `params.get(\"cull_frequency\", options.get(\"CULL_FREQUENCY\", 3))`. [S10]\n\nIt converts that value with `int(cull_frequency)`. [S10]\n\nIf conversion raises `ValueError` or `TypeError`, it sets `self._cull_frequency = 3`. [S10]\n\nIt also sets `self.key_prefix = params.get(\"KEY_PREFIX\", \"\")`. [S10]\n\nIt sets `self.version = params.get(\"VERSION\", 1)`. [S10]\n\nIt sets `self.key_func = get_key_func(params.get(\"KEY_FUNCTION\"))`. [S10]\n\nmax_entries = params.get(\"max_entries\", options.get(\"MAX_ENTRIES\", 300)) [S11]\n\ncull_frequency = params.get(\"cull_frequency\", options.get(\"CULL_FREQUENCY\", 3)) [S11]\n\n_cull() clears both the cache and expiration metadata when the cull frequency is zero. [S13]\n\nOtherwise, it removes a number of entries equal to the cache length divided by the cull frequency. [S13]\n\nEach removal uses popitem() and deletes the corresponding expiration entry. [S13]\n\nThe `get` method validates the key and acquires `self._lock`. [S14]\n\nIt checks `_has_expired(key)` and deletes expired entries, returning `default` when expired. [S14]\n\nOtherwise, it retrieves `pickled = self._cache[key]` and calls `self._cache.move_to_end(key, last=False)`. [S14]\n\nThe method then returns `pickle.loads(pickled)` after releasing the lock. [S14]\n\nProposed test: verify that `get` moves a retrieved key to the front and returns the unpickled value. [S14]\n\nget acquires self._lock, checks _has_expired(key), deletes expired entries and returns default when expired. [S19]",
+  "words": 432,
+  "sources": [
+    {
+      "path": "Lib/concurrent/futures/thread.py",
+      "start": 127,
+      "end": 150,
+      "digest": "f3d22b2712ef11ca556935252253338ddf15245e37d743ad7ebda0b8fafc6799"
+    },
+    {
+      "path": "Lib/concurrent/futures/thread.py",
+      "start": 190,
+      "end": 213,
+      "digest": "f3d22b2712ef11ca556935252253338ddf15245e37d743ad7ebda0b8fafc6799"
+    },
+    {
+      "path": "Lib/concurrent/futures/thread.py",
+      "start": 141,
+      "end": 164,
+      "digest": "f3d22b2712ef11ca556935252253338ddf15245e37d743ad7ebda0b8fafc6799"
+    },
+    {
+      "path": "Lib/concurrent/futures/thread.py",
+      "start": 202,
+      "end": 225,
+      "digest": "f3d22b2712ef11ca556935252253338ddf15245e37d743ad7ebda0b8fafc6799"
+    },
+    {
+      "path": "Lib/concurrent/futures/thread.py",
+      "start": 122,
+      "end": 145,
+      "digest": "f3d22b2712ef11ca556935252253338ddf15245e37d743ad7ebda0b8fafc6799"
+    },
+    {
+      "path": "Lib/concurrent/futures/thread.py",
+      "start": 78,
+      "end": 101,
+      "digest": "f3d22b2712ef11ca556935252253338ddf15245e37d743ad7ebda0b8fafc6799"
+    },
+    {
+      "path": "Lib/concurrent/futures/thread.py",
+      "start": 148,
+      "end": 171,
+      "digest": "f3d22b2712ef11ca556935252253338ddf15245e37d743ad7ebda0b8fafc6799"
+    },
+    {
+      "path": "django/core/cache/backends/base.py",
+      "start": 64,
+      "end": 87,
+      "digest": "cd015c4c2448cf79f38af2490eeaeb6dac35de00abff6727132253ebb3eee272"
+    },
+    {
+      "path": "Lib/concurrent/futures/thread.py",
+      "start": 160,
+      "end": 183,
+      "digest": "f3d22b2712ef11ca556935252253338ddf15245e37d743ad7ebda0b8fafc6799"
+    },
+    {
+      "path": "django/core/cache/backends/base.py",
+      "start": 71,
+      "end": 94,
+      "digest": "cd015c4c2448cf79f38af2490eeaeb6dac35de00abff6727132253ebb3eee272"
+    },
+    {
+      "path": "django/core/cache/backends/base.py",
+      "start": 65,
+      "end": 88,
+      "digest": "cd015c4c2448cf79f38af2490eeaeb6dac35de00abff6727132253ebb3eee272"
+    },
+    {
+      "path": "Lib/concurrent/futures/thread.py",
+      "start": 111,
+      "end": 134,
+      "digest": "f3d22b2712ef11ca556935252253338ddf15245e37d743ad7ebda0b8fafc6799"
+    },
+    {
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 85,
+      "end": 108,
+      "digest": "be215e4ae5fc4043386b9c2234372b5e87b4cf993208f5d0f3823bb715ad8587"
+    },
+    {
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 22,
+      "end": 45,
+      "digest": "be215e4ae5fc4043386b9c2234372b5e87b4cf993208f5d0f3823bb715ad8587"
+    },
+    {
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 86,
+      "end": 109,
+      "digest": "be215e4ae5fc4043386b9c2234372b5e87b4cf993208f5d0f3823bb715ad8587"
+    },
+    {
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 43,
+      "end": 66,
+      "digest": "be215e4ae5fc4043386b9c2234372b5e87b4cf993208f5d0f3823bb715ad8587"
+    },
+    {
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 39,
+      "end": 62,
+      "digest": "be215e4ae5fc4043386b9c2234372b5e87b4cf993208f5d0f3823bb715ad8587"
+    },
+    {
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 112,
+      "end": 117,
+      "digest": "be215e4ae5fc4043386b9c2234372b5e87b4cf993208f5d0f3823bb715ad8587"
+    },
+    {
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 36,
+      "end": 59,
+      "digest": "be215e4ae5fc4043386b9c2234372b5e87b4cf993208f5d0f3823bb715ad8587"
+    },
+    {
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 71,
+      "end": 94,
+      "digest": "be215e4ae5fc4043386b9c2234372b5e87b4cf993208f5d0f3823bb715ad8587"
+    }
+  ],
+  "chapter_words": [
+    66,
+    247,
+    119
+  ],
+  "gaps": [
+    1,
+    2,
+    3
+  ],
+  "status": "review",
+  "calls": [
+    {
+      "stage": "chapter",
+      "sample": "max_workers defaults to min(32, (os.cpu_count() or 1) + 4) when omitted. A value of max_workers <= 0 raises ValueError(\"max_workers must be ",
+      "seconds": 2.197202466079034,
+      "prompt_hash": "5bac0b4a103ef43a1691cf2d65088727470f6bbc164a21d5435064c691131c82",
+      "finish": "stop",
+      "ttft": 0.686732724076137,
+      "generated": 76,
+      "cached": 1000320,
+      "n": 1000742,
+      "decode_tps": 49.653427615537204
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0555698180105537,
+      "prompt_hash": "d652e6471d4161e331e621aadeec1109b5290af9d44bccd16df4fe7612cd094c",
+      "finish": "stop",
+      "ttft": 0.8151324740611017,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000842,
+      "decode_tps": 54.06814010860573
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1012477120384574,
+      "prompt_hash": "4354aa0d5271e03db935e3672c11309be28fcb2571625d3890f849d49eb246d8",
+      "finish": "stop",
+      "ttft": 0.8123745269840583,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000840,
+      "decode_tps": 45.00244630719846
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1810330610023811,
+      "prompt_hash": "b356c28c5cb4bbafad1eae3fbcd86859aa1dad954e401ede474e341d627f23dc",
+      "finish": "stop",
+      "ttft": 0.7989870751043782,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000830,
+      "decode_tps": 34.02731733836535
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1511780439177528,
+      "prompt_hash": "66d57454d64cac8b6380895a95819353b7cddc2c6487a1db09781e24fbab0517",
+      "finish": "stop",
+      "ttft": 0.8129432239802554,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000837,
+      "decode_tps": 62.08704356305067
+    },
+    {
+      "stage": "chapter",
+      "sample": "UNKNOWN",
+      "seconds": 0.6410818970762193,
+      "prompt_hash": "fb6dd5cb6aaac634d3b4fece4fa2d712eee67d89e4bfd1cecb0d272cbe85780a",
+      "finish": "stop",
+      "ttft": 0.5888637200696394,
+      "generated": 3,
+      "cached": 1000320,
+      "n": 1000695,
+      "decode_tps": 38.300839183795766
+    },
+    {
+      "stage": "chapter",
+      "sample": "max_workers defaults to min(32, (os.cpu_count() or 1) + 4) when omitted. [S1] A value of max_workers <= 0 raises ValueError(\"max_workers mus",
+      "seconds": 2.002320569008589,
+      "prompt_hash": "ff0d6b07e8d952bd0d4c1cf4e0228f69fb4a4d85ddfee53088ef138e920c5c13",
+      "finish": "stop",
+      "ttft": 0.8001139980042353,
+      "generated": 92,
+      "cached": 1000320,
+      "n": 1000833,
+      "decode_tps": 75.69414624308394
+    },
+    {
+      "stage": "chapter",
+      "sample": "self._broken = ('A thread initializer failed, the thread pool is not usable anymore')\nDrain work queue and mark pending futures failed\nwhile",
+      "seconds": 2.0969062709482387,
+      "prompt_hash": "f6f233acf0cb7ce18821897b69bff21d2e4d297c662aaa6d6527623c2439f758",
+      "finish": "stop",
+      "ttft": 0.7362868039635941,
+      "generated": 78,
+      "cached": 1000320,
+      "n": 1000792,
+      "decode_tps": 56.59187000362754
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0685581200523302,
+      "prompt_hash": "4adaefa4887447e513001820bfa80bdbe879df3269df16a9b62dab1e47e17927",
+      "finish": "stop",
+      "ttft": 0.7324259470915422,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000785,
+      "decode_tps": 38.67526242873673
+    },
+    {
+      "stage": "chapter",
+      "sample": "max_workers defaults to min(32, (os.cpu_count() or 1) + 4) when omitted. [S1] A value of max_workers <= 0 raises ValueError(\"max_workers mus",
+      "seconds": 2.6064378309529275,
+      "prompt_hash": "95a3143a613b3797be7377fdbc1a2475367b583376e67776110de37552f1c64f",
+      "finish": "stop",
+      "ttft": 0.8168757458915934,
+      "generated": 114,
+      "cached": 1000320,
+      "n": 1000842,
+      "decode_tps": 63.14393948289708
+    },
+    {
+      "stage": "chapter",
+      "sample": "The initializer must be callable or a TypeError is raised. [S1]\nProposed test: verify the default cap and the ValueError for zero or negativ",
+      "seconds": 1.798013875959441,
+      "prompt_hash": "4e135ce090c095e2c00dce4bba19c18ed88963ba1ba78c079d10dca41904747a",
+      "finish": "stop",
+      "ttft": 0.7401088080368936,
+      "generated": 62,
+      "cached": 1000320,
+      "n": 1000780,
+      "decode_tps": 57.661128441125875
+    },
+    {
+      "stage": "chapter",
+      "sample": "def submit(self, fn, /, *args, **kwargs):\n    with self._shutdown_lock, _global_shutdown_lock:\n        if self._broken:\n            raise Br",
+      "seconds": 1.5757796200923622,
+      "prompt_hash": "ef713132bc2c96d8ef7aa6edffb5ce2dde52320d0be254bcb09476585ac76148",
+      "finish": "stop",
+      "ttft": 0.6583638490410522,
+      "generated": 63,
+      "cached": 1000320,
+      "n": 1000708,
+      "decode_tps": 67.58113600876
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0265837190672755,
+      "prompt_hash": "2491c0b77fb9dc6cf6f94bc82d3b1c7f6cf568029b0ac1255d8a064ee00923ae",
+      "finish": "stop",
+      "ttft": 0.737759361974895,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000798,
+      "decode_tps": 45.010054314227894
+    },
+    {
+      "stage": "chapter",
+      "sample": "### MAX_ENTRIES CULL_FREQUENCY options\n\nThe `BaseCache` constructor reads `max_entries` from `params.get(\"max_entries\", options.get(\"MAX_ENT",
+      "seconds": 5.989194252062589,
+      "prompt_hash": "d2dd4629ed52c6b6feddc2341577a3b669c178c7c830df8f3637ab88351e11de",
+      "finish": "stop",
+      "ttft": 0.659487072029151,
+      "generated": 312,
+      "cached": 1000320,
+      "n": 1000708,
+      "decode_tps": 58.352173861463214
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.139601505943574,
+      "prompt_hash": "af30c44603df4edc95945bfbafbedbe52b09cd132bad27f3cf3fb774abe2eb4e",
+      "finish": "stop",
+      "ttft": 0.8037695519160479,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000827,
+      "decode_tps": 38.709836405068444
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1220507909310982,
+      "prompt_hash": "ba96fd5c6f8c3719dc9ea4b2507e2705520895b5a384935a62d214ef4474dcd0",
+      "finish": "stop",
+      "ttft": 0.78589291498065,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000819,
+      "decode_tps": 38.672305276929706
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0325474899727851,
+      "prompt_hash": "b479470abec69e860d0d7698cbe59a1b65821b5e1f3eed528b790d5eb005e949",
+      "finish": "stop",
+      "ttft": 0.7897348389960825,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000821,
+      "decode_tps": 53.53922024947261
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0769601400243118,
+      "prompt_hash": "b31c9525892e89acef275012ed445f6c85f42c541a91fd36a0c8b1c2f9b1bda4",
+      "finish": "stop",
+      "ttft": 0.7862293700454757,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000819,
+      "decode_tps": 44.714909264493535
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.087461683084257,
+      "prompt_hash": "b8b26c4002bc65df2d16458792c46b45aa2bf01e58ec3ba7af1790f91bc682d4",
+      "finish": "stop",
+      "ttft": 0.7967154870275408,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000819,
+      "decode_tps": 44.71253683217261
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1265062210150063,
+      "prompt_hash": "a9d8933461b73486e7a46b81770d094a0ae2f0eb5c34df33c8aad7807307e9e7",
+      "finish": "stop",
+      "ttft": 0.7878496820339933,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000820,
+      "decode_tps": 38.386974718149034
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1755080559523776,
+      "prompt_hash": "de3f02a4a1c1cc7302bc15169c9f80b6b2985e5da9d514f95cb9b92235ee2a3a",
+      "finish": "stop",
+      "ttft": 0.7889559579780325,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000820,
+      "decode_tps": 33.63065436230744
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.12599312805105,
+      "prompt_hash": "ca2fa67797b31834e01c37a36dab389d4a7da80c859ecbdefa002abb8f4d5f3a",
+      "finish": "stop",
+      "ttft": 0.7910659309709445,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000824,
+      "decode_tps": 38.814405379240526
+    },
+    {
+      "stage": "chapter",
+      "sample": "[S1] `ThreadPoolExecutor.__init__` sets `self._max_workers = max_workers` after validating that `max_workers` is greater than 0. [S1] It als",
+      "seconds": 7.687158333952539,
+      "prompt_hash": "42279980cdb5cc54b8efbebd88d1df62d7df594b7c679d460043740b38df4cda",
+      "finish": "length",
+      "ttft": 0.9452634759945795,
+      "generated": 399,
+      "cached": 1000320,
+      "n": 1000947,
+      "decode_tps": 59.03384855226733
+    },
+    {
+      "stage": "chapter",
+      "sample": "MAX_ENTRIES CULL_FREQUENCY options\n\nThe constructor reads `max_entries` from `params.get(\"max_entries\", options.get(\"MAX_ENTRIES\", 300))`. [",
+      "seconds": 6.171065335976891,
+      "prompt_hash": "3a34bb525ffe7a799df1157b957c0881547a4d11c923fc12efb0f5fd021fc028",
+      "finish": "stop",
+      "ttft": 0.9555068999761716,
+      "generated": 347,
+      "cached": 1000320,
+      "n": 1000968,
+      "decode_tps": 66.33997188330079
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.9766956489766017,
+      "prompt_hash": "de09626e9dab4c0cc160202d88461962f1c029e98c5d9864355e69f5a5e6d3b8",
+      "finish": "stop",
+      "ttft": 0.7800087300129235,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000807,
+      "decode_tps": 66.09488861026232
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1263543399982154,
+      "prompt_hash": "0fd1b295bc7a86414883b74fdf7cb3a8b3db2408144792da10d74555dd5e9537",
+      "finish": "stop",
+      "ttft": 0.7863221099833027,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000820,
+      "decode_tps": 38.23166997854838
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.993276844965294,
+      "prompt_hash": "957a529eb93159f94df381d137e80522442c2a7d66d8e7c332307a74b941f320",
+      "finish": "stop",
+      "ttft": 0.7442977209575474,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000789,
+      "decode_tps": 52.213212861956755
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0726256190100685,
+      "prompt_hash": "e8159819fe49a7ccf8639cdc69797508e6f119a00fb58c06d4586dbeb1a29973",
+      "finish": "stop",
+      "ttft": 0.7796733799623325,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000802,
+      "decode_tps": 44.37583423925181
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0257087489590049,
+      "prompt_hash": "52297e16ad36ef2fd0a798b0c459f9161d4db05db1656c62c783e33eb09108dc",
+      "finish": "stop",
+      "ttft": 0.7804206479340792,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000809,
+      "decode_tps": 52.998901885905035
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0285051859682426,
+      "prompt_hash": "7c2259ea517f93815853d8e78d9e4cd4273438064c3cb2c4d65d9a8718f80f13",
+      "finish": "stop",
+      "ttft": 0.7361366730183363,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000790,
+      "decode_tps": 44.46443246857909
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.123697196948342,
+      "prompt_hash": "225995ea8dd86c0a033f8c2545e1a4c3ee4b5930d2cab3186b6ed690a53fc65e",
+      "finish": "stop",
+      "ttft": 0.779631518991664,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000803,
+      "decode_tps": 37.783483889482454
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.9917380509432405,
+      "prompt_hash": "4addd0cf7fb4f5e9bb7b9a9d48699760ce6be1769f36fcfe30237fbd9abd3aad",
+      "finish": "stop",
+      "ttft": 0.7454732579644769,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000795,
+      "decode_tps": 52.78870699605462
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.9855478779645637,
+      "prompt_hash": "fedf27b796a07f037f2ad2a1aa7dccef8846a4ce7cf2946025f44a840250e35c",
+      "finish": "stop",
+      "ttft": 0.7383051159558818,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000793,
+      "decode_tps": 52.57990120472569
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.983379001962021,
+      "prompt_hash": "5835113a7d1d290537bc1e6604f07cf7cdbacba24cf127899f03b413f50e1c4b",
+      "finish": "stop",
+      "ttft": 0.739229918923229,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000796,
+      "decode_tps": 53.24615533343811
+    },
+    {
+      "stage": "chapter",
+      "sample": "The constructor defaults `max_workers` to `min(32, (os.cpu_count() or 1) + 4)` when it is `None`. [S1] It raises `ValueError` if `max_worker",
+      "seconds": 6.284827776951715,
+      "prompt_hash": "25cf3d1145baeffe10435a55dc587796615b6902813e809d42922754683939ce",
+      "finish": "length",
+      "ttft": 0.9356501300353557,
+      "generated": 306,
+      "cached": 1000320,
+      "n": 1000935,
+      "decode_tps": 57.01811009694609
+    },
+    {
+      "stage": "chapter",
+      "sample": "options = params.get(\"OPTIONS\", {})\nmax_entries = params.get(\"max_entries\", options.get(\"MAX_ENTRIES\", 300))\ntry:\n    self._max_entries = in",
+      "seconds": 3.5181671320460737,
+      "prompt_hash": "3027c55701091923e87e9d11603333137e7ea55db0342bbf0cd2c9f8cac050c2",
+      "finish": "stop",
+      "ttft": 0.9815910609904677,
+      "generated": 150,
+      "cached": 1000320,
+      "n": 1000990,
+      "decode_tps": 58.74059985829365
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0292693929513916,
+      "prompt_hash": "0eab0087529e46f31fa19884f7dc1413403535158acfdbe7eac85f858f981ba1",
+      "finish": "stop",
+      "ttft": 0.7826462039956823,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000813,
+      "decode_tps": 52.71199377092901
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0274858130142093,
+      "prompt_hash": "d59c7a241139ead76392ab9a85dd5f5f0032755dce75309bd731fe8145fbb67c",
+      "finish": "stop",
+      "ttft": 0.7839279990876094,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000816,
+      "decode_tps": 53.375417484728125
+    },
+    {
+      "stage": "chapter",
+      "sample": "_cull() clears both the cache and expiration metadata when the cull frequency is zero. Otherwise, it removes a number of entries equal to th",
+      "seconds": 2.2673527429578826,
+      "prompt_hash": "10f8f81af8c1d1e3e0f0b69ca468a7f13fd0ca06b29280eff58a40c68c8cc580",
+      "finish": "stop",
+      "ttft": 0.539822859922424,
+      "generated": 74,
+      "cached": 1000320,
+      "n": 1000662,
+      "decode_tps": 42.25686670712233
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.9817900529596955,
+      "prompt_hash": "28a9e42bbefb4f55a327989679c68ace2b302ef19667c3cdde22401b6d34b8cc",
+      "finish": "stop",
+      "ttft": 0.690084605012089,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000752,
+      "decode_tps": 44.56550294643433
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0909900260157883,
+      "prompt_hash": "30b963a67f38b163f53cfbfd8df859b2124324c760b97dba8549fa6145f4659a",
+      "finish": "stop",
+      "ttft": 0.7027456839568913,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000755,
+      "decode_tps": 33.48406812848773
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.094979168032296,
+      "prompt_hash": "135ae531d1b9bf2d1acce082705b1b0ad3cd877255c716fa0c7e3625e096a843",
+      "finish": "stop",
+      "ttft": 0.6977515739854425,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000747,
+      "decode_tps": 32.726830146816624
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.9023683130508289,
+      "prompt_hash": "9c93d2453642717489ea5d05f08fa68da132e7970f748f96d17a5c0a1cf32ef7",
+      "finish": "stop",
+      "ttft": 0.7032704430166632,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000757,
+      "decode_tps": 65.29452071872576
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.902474251925014,
+      "prompt_hash": "bab16ef4d9b5a29df6c8c55dff64826f9904f4805bc18b2f4a8a6817e9b81e6d",
+      "finish": "stop",
+      "ttft": 0.70349455694668,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000759,
+      "decode_tps": 65.33329946764422
+    },
+    {
+      "stage": "chapter",
+      "sample": "get move_to_end last lock\n\nThe `get` method validates the key and acquires `self._lock`. It checks `_has_expired(key)` and deletes expired e",
+      "seconds": 3.0601924769580364,
+      "prompt_hash": "d9f3d65e6465480b38fe3242b1e6f47b0ae46db992f7bdda0f5b88b23a7ed158",
+      "finish": "stop",
+      "ttft": 0.664626676007174,
+      "generated": 111,
+      "cached": 1000320,
+      "n": 1000719,
+      "decode_tps": 45.91817096250837
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0349263749085367,
+      "prompt_hash": "42194e494c8d70698a0d71575fb57d3591e4482aa6e463865c6d39d726c36d59",
+      "finish": "stop",
+      "ttft": 0.7861372519982979,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000813,
+      "decode_tps": 52.25308826982078
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0310384089825675,
+      "prompt_hash": "44c6f7805bf1cd41bcc3a94d45a0b1c018425ff2b9ba696d4054d80fc8b74833",
+      "finish": "stop",
+      "ttft": 0.7871490149991587,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000816,
+      "decode_tps": 53.30285088528433
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1351323060225695,
+      "prompt_hash": "a05d4b4ff7918c25a80b3561dd60e30ed2847378f8b711e8546d2ca5ff44a51d",
+      "finish": "stop",
+      "ttft": 0.7911011639516801,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000825,
+      "decode_tps": 37.7872768196121
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0786747230449691,
+      "prompt_hash": "74d01efdba075965c910a60215b7a9667ebd93c0ccc0ce2ce21a3394c6e76e7e",
+      "finish": "stop",
+      "ttft": 0.7852019970305264,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000813,
+      "decode_tps": 44.29713171833293
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0477878840174526,
+      "prompt_hash": "e7e4be0d7faf0675d2a9a10c401b31bc9b2d873a87d9114056b382d9de5aabc0",
+      "finish": "stop",
+      "ttft": 0.8016543099656701,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000820,
+      "decode_tps": 52.816849753561094
+    },
+    {
+      "stage": "chapter",
+      "sample": "UNKNOWN",
+      "seconds": 0.7671979339793324,
+      "prompt_hash": "df2c91212e27897d471cd76282d1170530ee61e0587597ea8e882f66f256e4eb",
+      "finish": "stop",
+      "ttft": 0.6655558659695089,
+      "generated": 3,
+      "cached": 1000320,
+      "n": 1000720,
+      "decode_tps": 19.676892050314272
+    },
+    {
+      "stage": "chapter",
+      "sample": "_cull() clears both the cache and expiration metadata when the cull frequency is zero. [S13] Otherwise, it removes a number of entries equal",
+      "seconds": 3.469563169986941,
+      "prompt_hash": "b498c7a5c351f73ef451de760af0e2496937d5265b5d60f788fba36ff1ddaf2b",
+      "finish": "stop",
+      "ttft": 0.8301951269386336,
+      "generated": 187,
+      "cached": 1000320,
+      "n": 1000862,
+      "decode_tps": 70.47141473501416
+    },
+    {
+      "stage": "chapter",
+      "sample": "_cull() clears both the cache and expiration metadata when the cull frequency is zero. [S13] Otherwise, it removes a number of entries equal",
+      "seconds": 3.588023339980282,
+      "prompt_hash": "2bfa89c9d4f1cd092ff64ab519527e59be0c7e2e775a612e1e2c8a92bf72a87a",
+      "finish": "stop",
+      "ttft": 0.9021549249300733,
+      "generated": 187,
+      "cached": 1000320,
+      "n": 1000923,
+      "decode_tps": 69.25134491241373
+    },
+    {
+      "stage": "chapter",
+      "sample": "_cull() clears both the cache and expiration metadata when the cull frequency is zero. [S13] Otherwise, it removes a number of entries equal",
+      "seconds": 3.494036471005529,
+      "prompt_hash": "1ea30aafed70a0633df6e1b69d3e3340f142657b09c91e8c8da14e8fea7f2861",
+      "finish": "stop",
+      "ttft": 0.8900794760556892,
+      "generated": 187,
+      "cached": 1000320,
+      "n": 1000925,
+      "decode_tps": 71.42975109064078
+    },
+    {
+      "stage": "chapter",
+      "sample": "_cull() clears both the cache and expiration metadata when the cull frequency is zero. [S13] Otherwise, it removes a number of entries equal",
+      "seconds": 3.310291500063613,
+      "prompt_hash": "d0c9bb3e276d2aa326a1a0fe497e5ea68bfebc0d256f74c40d93765f2d1560c5",
+      "finish": "stop",
+      "ttft": 0.6760970680043101,
+      "generated": 187,
+      "cached": 1000320,
+      "n": 1000731,
+      "decode_tps": 70.6098220147679
+    },
+    {
+      "stage": "chapter",
+      "sample": "get acquires self._lock, checks _has_expired(key), deletes expired entries and returns default when expired. [S14] Otherwise, it retrieves p",
+      "seconds": 2.7119381699012592,
+      "prompt_hash": "c0072712f9fd21dc7fd7f58e91cafa205c8b18ba856b81e04fbe3627b853cdea",
+      "finish": "stop",
+      "ttft": 0.8915539789013565,
+      "generated": 101,
+      "cached": 1000320,
+      "n": 1000917,
+      "decode_tps": 54.93345882391556
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0826886770082638,
+      "prompt_hash": "eb466b64b1a3263416b1edb850c2f72b5f2e7ef6ea57d586061546a3c407e52b",
+      "finish": "stop",
+      "ttft": 0.790101145976223,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000820,
+      "decode_tps": 44.43114836146724
+    },
+    {
+      "stage": "chapter",
+      "sample": "_cull() clears both the cache and expiration metadata when the cull frequency is zero. [S13] Otherwise, it removes a number of entries equal",
+      "seconds": 4.057344519998878,
+      "prompt_hash": "6835e7ebdd637905998c5030f1eca5d458dd74193be4972910053933fdd776df",
+      "finish": "stop",
+      "ttft": 0.8927744569955394,
+      "generated": 214,
+      "cached": 1000320,
+      "n": 1000914,
+      "decode_tps": 67.3077213521549
+    }
+  ],
+  "checks": [
+    {
+      "claim": "max_workers defaults to min(32, (os.cpu_count() or 1) + 4) when omitted.",
+      "path": "Lib/concurrent/futures/thread.py",
+      "start": 127,
+      "quote": "if max_workers is None: # ThreadPoolExecutor is often used to: # * CPU bound task which releases GIL # * I/O bound task (which releases GIL, of course) # # We use cpu_count + 4 for both types of tasks. # But we limit it to 32 to avoid consuming surprisingly large resource # on many core machine. max_workers = min(32, (os.cpu_count() or 1) + 4)",
+      "accepted": true
+    },
+    {
+      "claim": "A value of max_workers <= 0 raises ValueError(\"max_workers must be greater than 0\").",
+      "path": "Lib/concurrent/futures/thread.py",
+      "start": 127,
+      "quote": "if max_workers <= 0: raise ValueError(\"max_workers must be greater than 0\")",
+      "accepted": true
+    },
+    {
+      "claim": "The initializer must be callable or a TypeError is raised.",
+      "path": "Lib/concurrent/futures/thread.py",
+      "start": 127,
+      "quote": "if initializer is not None and not callable(initializer):",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: verify the default cap and the ValueError for zero or negative max_workers.",
+      "path": "Lib/concurrent/futures/thread.py",
+      "start": 127,
+      "quote": "if max_workers is None: # ThreadPoolExecutor is often used to: # * CPU bound task which releases GIL # * I/O bound task (which releases GIL, of course) # # We use cpu_count + 4 for both types of tasks. # But we limit it to 32 to avoid consuming surprisingly large resource # on many core machine. max_workers = min(32, (os.cpu_count() or 1) + 4) if max_workers <= 0: raise ValueError(\"max_workers must be greater than 0\")",
+      "accepted": true
+    },
+    {
+      "claim": "self._broken = ('A thread initializer failed, the thread pool is not usable anymore')",
+      "path": "Lib/concurrent/futures/thread.py",
+      "start": 202,
+      "quote": "self._broken = ('A thread initializer failed, the thread pool ' 'is not usable anymore')",
+      "accepted": true
+    },
+    {
+      "claim": "raise RuntimeError('cannot schedule new futures after shutdown')",
+      "path": "Lib/concurrent/futures/thread.py",
+      "start": 148,
+      "quote": "if self._shutdown: raise RuntimeError('cannot schedule new futures after shutdown')",
+      "accepted": true
+    },
+    {
+      "claim": "The `BaseCache` constructor reads `max_entries` from `params.get(\"max_entries\", options.get(\"MAX_ENTRIES\", 300))`, so the default is 300 when neither key is supplied.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 64,
+      "quote": "options = params.get(\"OPTIONS\", {}) max_entries = params.get(\"max_entries\", options.get(\"MAX_ENTRIES\", 300))",
+      "accepted": true
+    },
+    {
+      "claim": "It converts that value with `int(max_entries)` and falls back to `self._max_entries = 300` if conversion raises `ValueError` or `TypeError`.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 64,
+      "quote": "max_entries = params.get(\"max_entries\", options.get(\"MAX_ENTRIES\", 300)) try: self._max_entries = int(max_entries) except (ValueError, TypeError): self._max_entries = 300",
+      "accepted": true
+    },
+    {
+      "claim": "The constructor similarly reads `cull_frequency` from `params.get(\"cull_frequency\", options.get(\"CULL_FREQUENCY\", 3))`, defaulting to 3.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 64,
+      "quote": "cull_frequency = params.get(\"cull_frequency\", options.get(\"CULL_FREQUENCY\", 3)) try: self._cull_frequency = int(cull_frequency) except (ValueError, TypeError): self._cull_frequency = 3",
+      "accepted": true
+    },
+    {
+      "claim": "It converts that value with `int(cull_frequency)` and falls back to `self._cull_frequency = 3` on `ValueError` or `TypeError`.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 64,
+      "quote": "cull_frequency = params.get(\"cull_frequency\", options.get(\"CULL_FREQUENCY\", 3)) try: self._cull_frequency = int(cull_frequency) except (ValueError, TypeError): self._cull_frequency = 3",
+      "accepted": true
+    },
+    {
+      "claim": "The excerpt does not show how `LocMemCache._cull()` uses these values, so any claim about eviction behavior or the zero-frequency edge case is not supported here.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 64,
+      "quote": "options = params.get(\"OPTIONS\", {}) max_entries = params.get(\"max_entries\", options.get(\"MAX_ENTRIES\", 300)) try: self._max_entries = int(max_entries) except (ValueError, TypeError): self._max_entries = 300 cull_frequency = params.get(\"cull_frequency\", options.get(\"CULL_FREQUENCY\", 3)) try: self._cull_frequency = int(cull_frequency) except (ValueError, TypeError): self._cull_frequency = 3",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: instantiate `BaseCache` with `params={}` and assert `self._max_entries == 300` and `self._cull_frequency == 3`.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 64,
+      "quote": "options = params.get(\"OPTIONS\", {}) max_entries = params.get(\"max_entries\", options.get(\"MAX_ENTRIES\", 300)) try: self._max_entries = int(max_entries) except (ValueError, TypeError): self._max_entries = 300 cull_frequency = params.get(\"cull_frequency\", options.get(\"CULL_FREQUENCY\", 3)) try: self._cull_frequency = int(cull_frequency) except (ValueError, TypeError): self._cull_frequency = 3",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: pass `params={\"max_entries\": \"bad\", \"cull_frequency\": \"bad\"}` and assert both attributes fall back to 300 and 3.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 64,
+      "quote": "max_entries = params.get(\"max_entries\", options.get(\"MAX_ENTRIES\", 300)) try: self._max_entries = int(max_entries) except (ValueError, TypeError): self._max_entries = 300 cull_frequency = params.get(\"cull_frequency\", options.get(\"CULL_FREQUENCY\", 3)) try: self._cull_frequency = int(cull_frequency) except (ValueError, TypeError): self._cull_frequency = 3",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: pass `params={\"max_entries\": 10, \"cull_frequency\": 0}` and assert the attributes become 10 and 0, without inferring eviction behavior.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 64,
+      "quote": "options = params.get(\"OPTIONS\", {}) max_entries = params.get(\"max_entries\", options.get(\"MAX_ENTRIES\", 300)) try: self._max_entries = int(max_entries) except (ValueError, TypeError): self._max_entries = 300 cull_frequency = params.get(\"cull_frequency\", options.get(\"CULL_FREQUENCY\", 3)) try: self._cull_frequency = int(cull_frequency) except (ValueError, TypeError): self._cull_frequency = 3",
+      "accepted": true
+    },
+    {
+      "claim": "The constructor reads `max_entries` from `params.get(\"max_entries\", options.get(\"MAX_ENTRIES\", 300))`.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 71,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "The constructor reads `max_entries` from `params.get(\"max_entries\", options.get(\"MAX_ENTRIES\", 300))`.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 65,
+      "quote": "options = params.get(\"OPTIONS\", {}) max_entries = params.get(\"max_entries\", options.get(\"MAX_ENTRIES\", 300))",
+      "accepted": true
+    },
+    {
+      "claim": "It converts that value with `int(max_entries)`.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 71,
+      "quote": "self._max_entries = int(max_entries)",
+      "accepted": true
+    },
+    {
+      "claim": "If conversion raises `ValueError` or `TypeError`, it sets `self._max_entries = 300`.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 71,
+      "quote": "except (ValueError, TypeError): self._max_entries = 300",
+      "accepted": true
+    },
+    {
+      "claim": "It reads `cull_frequency` from `params.get(\"cull_frequency\", options.get(\"CULL_FREQUENCY\", 3))`.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 71,
+      "quote": "cull_frequency = params.get(\"cull_frequency\", options.get(\"CULL_FREQUENCY\", 3))",
+      "accepted": true
+    },
+    {
+      "claim": "It converts that value with `int(cull_frequency)`.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 71,
+      "quote": "try: self._cull_frequency = int(cull_frequency)",
+      "accepted": true
+    },
+    {
+      "claim": "If conversion raises `ValueError` or `TypeError`, it sets `self._cull_frequency = 3`.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 71,
+      "quote": "try: self._cull_frequency = int(cull_frequency) except (ValueError, TypeError): self._cull_frequency = 3",
+      "accepted": true
+    },
+    {
+      "claim": "It also sets `self.key_prefix = params.get(\"KEY_PREFIX\", \"\")`.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 71,
+      "quote": "self.key_prefix = params.get(\"KEY_PREFIX\", \"\")",
+      "accepted": true
+    },
+    {
+      "claim": "It sets `self.version = params.get(\"VERSION\", 1)`.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 71,
+      "quote": "self.version = params.get(\"VERSION\", 1)",
+      "accepted": true
+    },
+    {
+      "claim": "It sets `self.key_func = get_key_func(params.get(\"KEY_FUNCTION\"))`.",
+      "path": "django/core/cache/backends/base.py",
+      "start": 71,
+      "quote": "self.key_func = get_key_func(params.get(\"KEY_FUNCTION\"))",
+      "accepted": true
+    },
+    {
+      "claim": "max_entries = params.get(\"max_entries\", options.get(\"MAX_ENTRIES\", 300))",
+      "path": "django/core/cache/backends/base.py",
+      "start": 65,
+      "quote": "max_entries = params.get(\"max_entries\", options.get(\"MAX_ENTRIES\", 300))",
+      "accepted": true
+    },
+    {
+      "claim": "cull_frequency = params.get(\"cull_frequency\", options.get(\"CULL_FREQUENCY\", 3))",
+      "path": "django/core/cache/backends/base.py",
+      "start": 65,
+      "quote": "cull_frequency = params.get(\"cull_frequency\", options.get(\"CULL_FREQUENCY\", 3))",
+      "accepted": true
+    },
+    {
+      "claim": "_cull() clears both the cache and expiration metadata when the cull frequency is zero.",
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 85,
+      "quote": "def _cull(self): if self._cull_frequency == 0: self._cache.clear() self._expire_info.clear()",
+      "accepted": true
+    },
+    {
+      "claim": "Otherwise, it removes a number of entries equal to the cache length divided by the cull frequency.",
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 85,
+      "quote": "else: count = len(self._cache) // self._cull_frequency for i in range(count): key, _ = self._cache.popitem() del self._expire_info[key]",
+      "accepted": true
+    },
+    {
+      "claim": "Each removal uses popitem() and deletes the corresponding expiration entry.",
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 85,
+      "quote": "count = len(self._cache) // self._cull_frequency for i in range(count): key, _ = self._cache.popitem() del self._expire_info[key]",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: verify that a zero frequency empties both structures, while a nonzero frequency removes the calculated count.",
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 85,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Proposed test: verify that a zero frequency empties both structures, while a nonzero frequency removes the calculated count.",
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 91,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "The `get` method validates the key and acquires `self._lock`.",
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 22,
+      "quote": "def get(self, key, default=None, version=None): key = self.make_and_validate_key(key, version=version) with self._lock:",
+      "accepted": true
+    },
+    {
+      "claim": "It checks `_has_expired(key)` and deletes expired entries, returning `default` when expired.",
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 22,
+      "quote": "if self._has_expired(key): self._delete(key) return default",
+      "accepted": true
+    },
+    {
+      "claim": "Otherwise, it retrieves `pickled = self._cache[key]` and calls `self._cache.move_to_end(key, last=False)`.",
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 22,
+      "quote": "pickled = self._cache[key] self._cache.move_to_end(key, last=False)",
+      "accepted": true
+    },
+    {
+      "claim": "The method then returns `pickle.loads(pickled)` after releasing the lock.",
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 22,
+      "quote": "self._cache.move_to_end(key, last=False) return pickle.loads(pickled)",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: verify that `get` moves a retrieved key to the front and returns the unpickled value.",
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 22,
+      "quote": "def get(self, key, default=None, version=None): key = self.make_and_validate_key(key, version=version) with self._lock: if self._has_expired(key): self._delete(key) return default pickled = self._cache[key] self._cache.move_to_end(key, last=False) return pickle.loads(pickled)",
+      "accepted": true
+    },
+    {
+      "claim": "get acquires self._lock, checks _has_expired(key), deletes expired entries and returns default when expired.",
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 36,
+      "quote": "with self._lock: if self._has_expired(key): self._delete(key) return default",
+      "accepted": true
+    }
+  ],
+  "elapsed": 112.26324068999384,
+  "anchors": [
+    {
+      "file": "thread.py",
+      "line": 146,
+      "pattern": "32",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "thread.py",
+      "line": 218,
+      "pattern": "BrokenThreadPool",
+      "retrieved": true,
+      "mentioned": false,
+      "linked": false
+    },
+    {
+      "file": "base.py",
+      "line": 70,
+      "pattern": "300",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "locmem.py",
+      "line": 41,
+      "pattern": "move_to_end",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "locmem.py",
+      "line": 92,
+      "pattern": "zero|== 0|\\b0\\b",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "locmem.py",
+      "line": 98,
+      "pattern": "popitem",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    }
+  ],
+  "rank": 0
+}

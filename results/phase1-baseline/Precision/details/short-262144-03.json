@@ -1,0 +1,55 @@
+{
+  "tag": "short-262144-03",
+  "q": "In alice.txt, What are the names of the three little sisters in the Dormouse story? Give the exact comma-separated phrase with and.",
+  "expected": "Elsie, Lacie, and Tillie",
+  "path": "alice.txt",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "Elsie, Lacie, and Tillie",
+        "path": "alice.txt",
+        "line": 1800,
+        "quote": "in a great hurry; \u201cand their names were Elsie, Lacie, and Tillie; and",
+        "sha256": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 1.1724319109926,
+      "prompt_hash": "b415f05d41f956db4a932c9c490b05f7fa4f9dc8ef393cc90859034737ed15cf",
+      "finish": "stop",
+      "ttft": 0.7286911660339683,
+      "generated": 13,
+      "cached": 262272,
+      "n": 264011,
+      "decode_tps": 27.042817537791613
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1146996240131557,
+      "prompt_hash": "7bafa4b004704b1655b00fb5e6d03b958b15dcef9e7db5a221903358554f1480",
+      "finish": "stop",
+      "ttft": 0.3211370710050687,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262777,
+      "decode_tps": 26.462942234858698
+    }
+  ],
+  "checks": [
+    {
+      "claim": "Elsie, Lacie, and Tillie",
+      "path": "alice.txt",
+      "start": 1779,
+      "quote": "\u201cOnce upon a time there were three little sisters,\u201d the Dormouse began in a great hurry; \u201cand their names were Elsie, Lacie, and Tillie; and they lived at the bottom of a well\u2014\u201d",
+      "accepted": true
+    }
+  ],
+  "elapsed": 2.3883518769871444,
+  "rank": 0
+}

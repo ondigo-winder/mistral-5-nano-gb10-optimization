@@ -1,0 +1,4 @@
+profile,name,fingerprint_match,tokens,old_ttft,ttft,prefill_tps,torch_allocated_gib,torch_reserved_gib,min_mem_available_gib
+Precision,prime1000000,True,1000335,543.21,549.19,1821.6,29.97,30.52,80.98
+Precision,prime262144,True,262287,61.82,62.15,4220.8,29.55,30.52,80.21
+Precision,codeprime1000000,True,1000335,546.14,548.56,1823.7,29.97,30.52,80.15

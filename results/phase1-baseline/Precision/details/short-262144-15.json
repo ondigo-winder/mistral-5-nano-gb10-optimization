@@ -1,0 +1,55 @@
+{
+  "tag": "short-262144-15",
+  "q": "In django/core/cache/backends/locmem.py, Which collection class is instantiated by _caches.setdefault(name, ...) in LocMemCache?",
+  "expected": "OrderedDict",
+  "path": "django/core/cache/backends/locmem.py",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "OrderedDict",
+        "path": "django/core/cache/backends/locmem.py",
+        "line": 4,
+        "quote": "from collections import OrderedDict",
+        "sha256": "be215e4ae5fc4043386b9c2234372b5e87b4cf993208f5d0f3823bb715ad8587"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.8059201180003583,
+      "prompt_hash": "816314134be76a59a1da06c4734280d49e03d6836ae9ece057224e1653950c9a",
+      "finish": "stop",
+      "ttft": 0.6269834979902953,
+      "generated": 6,
+      "cached": 262272,
+      "n": 263704,
+      "decode_tps": 27.942854848374857
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1176538560539484,
+      "prompt_hash": "7e9e98117bda034d382682910a398a9a816ccf216b396aeb0daf13b1f8c04a0b",
+      "finish": "stop",
+      "ttft": 0.29142049804795533,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262715,
+      "decode_tps": 25.416548238479226
+    }
+  ],
+  "checks": [
+    {
+      "claim": "OrderedDict",
+      "path": "django/core/cache/backends/locmem.py",
+      "start": 1,
+      "quote": "self._cache = _caches.setdefault(name, OrderedDict())",
+      "accepted": true
+    }
+  ],
+  "elapsed": 2.0226346580311656,
+  "rank": 0
+}

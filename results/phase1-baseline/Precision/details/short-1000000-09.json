@@ -1,0 +1,55 @@
+{
+  "tag": "short-1000000-09",
+  "q": "In array.txt, Under 18.3 Governing Law, which US state governs? State name only.",
+  "expected": "New York",
+  "path": "array.txt",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "New York",
+        "path": "array.txt",
+        "line": 2805,
+        "quote": "18.3 Governing Law. This Agreement and all questions regarding its validity or interpretation, or the breach or performance of this Agreement, shall be governed by, and construed and enforced in accordance with, the laws of the State of New York, United States, without reference to conflict of law principles. The Parties hereby agree that the provisions of the United Nations Convention on Contracts for the International Sale of Goods shall not apply to this Agreement and are strictly excluded.",
+        "sha256": "9857584646eb462a0e2b794140d2d80297695b80e6e847074ee543c924d3a307"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.6085563889937475,
+      "prompt_hash": "51cd2df09a718ea09d20900a4da0c52b3bd2d7878c037f5c9a6567730ecee123",
+      "finish": "stop",
+      "ttft": 0.4315677749691531,
+      "generated": 6,
+      "cached": 1001856,
+      "n": 1002159,
+      "decode_tps": 28.250404849801228
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.6411010000156239,
+      "prompt_hash": "e5e2463aaaa3881df7cde5c7b1a3c8f026ef8dd85ebce72a06fc93bac1fd19cc",
+      "finish": "stop",
+      "ttft": 0.15764612599741668,
+      "generated": 14,
+      "cached": 1000704,
+      "n": 1000746,
+      "decode_tps": 26.889789923827333
+    }
+  ],
+  "checks": [
+    {
+      "claim": "New York",
+      "path": "array.txt",
+      "start": 2802,
+      "quote": "18.3 Governing Law. This Agreement and all questions regarding its validity or interpretation, or the breach or performance of this Agreement, shall be governed by, and construed and enforced in accordance with, the laws of the State of New York, United States, without reference to conflict of law principles. The Parties hereby agree that the provisions of the United Nations Convention on Contracts for the International Sale of Goods shall not apply to this Agreement and are strictly excluded.",
+      "accepted": true
+    }
+  ],
+  "elapsed": 1.4272708650678396,
+  "rank": 0
+}

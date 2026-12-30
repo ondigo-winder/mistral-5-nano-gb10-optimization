@@ -1,0 +1,98 @@
+[
+ {
+  "set": "mixed-1M",
+  "finder": "baseline",
+  "report": "contract",
+  "first_option": 6,
+  "any_option": 6,
+  "of": 6
+ },
+ {
+  "set": "mixed-1M",
+  "finder": "baseline",
+  "report": "code",
+  "first_option": 5,
+  "any_option": 6,
+  "of": 6
+ },
+ {
+  "set": "mixed-1M",
+  "finder": "baseline",
+  "report": "tech",
+  "first_option": 5,
+  "any_option": 6,
+  "of": 6
+ },
+ {
+  "set": "mixed-1M",
+  "finder": "baseline",
+  "report": "general",
+  "first_option": 5,
+  "any_option": 6,
+  "of": 6
+ },
+ {
+  "set": "mixed-1M",
+  "finder": "code-aware",
+  "report": "contract",
+  "first_option": 6,
+  "any_option": 6,
+  "of": 6
+ },
+ {
+  "set": "mixed-1M",
+  "finder": "code-aware",
+  "report": "code",
+  "first_option": 5,
+  "any_option": 6,
+  "of": 6
+ },
+ {
+  "set": "mixed-1M",
+  "finder": "code-aware",
+  "report": "tech",
+  "first_option": 5,
+  "any_option": 6,
+  "of": 6
+ },
+ {
+  "set": "mixed-1M",
+  "finder": "code-aware",
+  "report": "general",
+  "first_option": 5,
+  "any_option": 6,
+  "of": 6
+ },
+ {
+  "set": "repo-1M",
+  "finder": "baseline",
+  "report": "cpython",
+  "first_option": 6,
+  "any_option": 6,
+  "of": 6
+ },
+ {
+  "set": "repo-1M",
+  "finder": "baseline",
+  "report": "django",
+  "first_option": 5,
+  "any_option": 6,
+  "of": 6
+ },
+ {
+  "set": "repo-1M",
+  "finder": "code-aware",
+  "report": "cpython",
+  "first_option": 6,
+  "any_option": 6,
+  "of": 6
+ },
+ {
+  "set": "repo-1M",
+  "finder": "code-aware",
+  "report": "django",
+  "first_option": 5,
+  "any_option": 6,
+  "of": 6
+ }
+]

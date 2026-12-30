@@ -1,0 +1,105 @@
+Write an engineering review explaining how the thread pool chooses its default, handles invalid arguments and initializer failure. Then trace cache defaults, ordering on reads, insertion, eviction and the zero frequency edge case across Django files. Include test scenarios that distinguish paths. Separate proposed tests from implemented behavior.
+
+max_workers defaults to min(32, (os.cpu_count() or 1) + 4) when omitted. [S1]
+
+The ThreadPoolExecutor constructor raises ValueError("max_workers must be greater than 0") when max_workers <= 0. [S1]
+
+The initializer must be callable or a TypeError is raised. [S2]
+
+Proposed test: verify that omitting max_workers produces the documented default and that zero or negative values raise ValueError. [S1]
+
+self._broken = ('A thread initializer failed, the thread pool is not usable anymore') [S5]
+
+The _initializer_failed method acquires self._shutdown_lock before modifying executor state. [S5]
+
+The _initializer_failed method sets self._broken to a string explaining that a thread initializer failed and the thread pool is not usable anymore. [S5]
+
+The _initializer_failed method drains the work queue by repeatedly calling self._work_queue.get_nowait() until queue.Empty is raised. [S5]
+
+The _initializer_failed method checks each retrieved item with if work_item is not None. [S5]
+
+The _initializer_failed method calls work_item.future.set_exception(BrokenThreadPool(self._broken)) for each non-None work item. [S7]
+
+The BrokenThreadPool exception is constructed with self._broken as its argument. [S5]
+
+`ThreadPoolExecutor.__init__` defaults `max_workers` to `min(32, (os.cpu_count() or 1) + 4)` when it is `None`, and raises `ValueError("max_workers must be greater than 0")` for nonpositive values. [S4]
+
+It raises `TypeError("initializer must be a callable")` when `initializer` is non-`None` and not callable. [S8]
+
+The constructor initializes `_work_queue` as `queue.SimpleQueue()`, `_idle_semaphore` as `threading.Semaphore(0)`, `_threads` as a set, and `_broken`, `_shutdown`, and `_shutdown_lock` as `False`, `False`, and a lock respectively. `submit` acquires `_shutdown_lock` and `_global_shutdown_lock`, raises `BrokenThreadPool(self._broken)` if `_broken` is true, and raises `RuntimeError('cannot schedule new futures after shutdown')` if `_shutdown` is true. [S8]
+
+Proposed test: construct with `max_workers=0` and assert the exact `ValueError`; construct with a non-callable initializer and assert the exact `TypeError`; set `_broken` and call `submit` to assert `BrokenThreadPool`; set `_shutdown` and call `submit` to assert the exact `RuntimeError`. [S8]
+
+`BaseCache.__init__` reads `max_entries` from `params["max_entries"]` or `params["OPTIONS"]["MAX_ENTRIES"]`, defaulting to `300`, and converts it with `int()`; conversion failures fall back to `300`. [S9]
+
+Proposed test: pass non-integer `max_entries` and `cull_frequency` values and verify that each falls back to its documented default of `300` and `3`, respectively. [S9]
+
+MAX_ENTRIES and CULL_FREQUENCY are read from `params` or `params["OPTIONS"]`, defaulting to `300` and `3` respectively. [S13]
+
+Both values are converted with `int()`, and conversion failures fall back to those defaults. [S13]
+
+The cache uses `_max_entries` to trigger `_cull()` when the cache length reaches the limit. `_cull()` clears the cache and expiry info if `_cull_frequency` is `0`; otherwise, it removes `len(self._cache) // self._cull_frequency` items. [S13]
+
+_cull() clears both _cache and _expire_info when _cull_frequency is 0. [S14]
+
+Otherwise, it computes count as len(self._cache) // self._cull_frequency. [S14]
+
+It then loops count times, calling self._cache.popitem() and deleting the returned key from self._expire_info. [S14]
+
+Proposed test: set _cull_frequency to 0, populate _cache and _expire_info, call _cull(), and verify both mappings are empty. [S14]
+
+Proposed test: set a nonzero _cull_frequency, populate _cache with more entries than count, call _cull(), and verify exactly count keys were removed from both mappings. [S14]
+
+The get method acquires self._lock before checking expiration or reading the cache. [S15]
+
+It calls self._has_expired(key) and, if expired, invokes self._delete(key) and returns default. [S15]
+
+Otherwise, it retrieves pickled = self._cache[key] and calls self._cache.move_to_end(key, last=False). [S15]
+
+After releasing the lock, it returns pickle.loads(pickled). [S15]
+
+The excerpt does not specify the default value of last, the lock type, or any proposed test. [S15]
+
+The `_cull` method clears both `self._cache` and `self._expire_info` when `self._cull_frequency` is 0. [S16]
+
+The `_set` method stores a value in the cache after checking the maximum entry limit. [S18]
+
+If the cache length reaches `self._max_entries`, it calls `self._cull()` before insertion. [S18]
+
+The method then assigns the value to `self._cache[key]` and calls `self._cache.move_to_end(key, last=False)`. [S18]
+
+Finally, it records the expiration time in `self._expire_info[key]` using `self.get_backend_timeout(timeout)`. [S19]
+
+Otherwise, it computes count = len(self._cache) // self._cull_frequency and removes count entries using self._cache.popitem(). [S21]
+
+The excerpt does not specify the popitem ordering, the default value of last, or any proposed test. [S20]
+
+The `get` method acquires `self._lock` before checking expiration and retrieving the cached value. [S22]
+
+If the key has expired, it deletes the key and returns the default. [S22]
+
+The method then releases the lock and returns `pickle.loads(pickled)`. [S22]
+
+[S1] Lib/concurrent/futures/thread.py L127-150
+[S2] Lib/concurrent/futures/thread.py L143-166
+[S3] Lib/concurrent/futures/thread.py L190-213
+[S4] Lib/concurrent/futures/thread.py L141-164
+[S5] Lib/concurrent/futures/thread.py L202-225
+[S6] Lib/concurrent/futures/thread.py L122-145
+[S7] Lib/concurrent/futures/thread.py L78-101
+[S8] Lib/concurrent/futures/thread.py L148-171
+[S9] django/core/cache/backends/base.py L64-87
+[S10] Lib/concurrent/futures/thread.py L160-183
+[S11] django/core/cache/backends/base.py L71-94
+[S12] Lib/concurrent/futures/thread.py L111-134
+[S13] django/core/cache/backends/base.py L65-88
+[S14] django/core/cache/backends/locmem.py L85-108
+[S15] django/core/cache/backends/locmem.py L22-45
+[S16] django/core/cache/backends/locmem.py L86-109
+[S17] django/core/cache/backends/locmem.py L43-66
+[S18] django/core/cache/backends/locmem.py L39-62
+[S19] django/core/cache/backends/locmem.py L44-67
+[S20] django/core/cache/backends/locmem.py L112-117
+[S21] django/core/cache/backends/locmem.py L91-114
+[S22] django/core/cache/backends/locmem.py L36-59
+[S23] django/core/cache/backends/locmem.py L71-94

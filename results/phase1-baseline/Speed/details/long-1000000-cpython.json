@@ -1,0 +1,1362 @@
+{
+  "tag": "long-1000000-cpython",
+  "q": "Review JSON parsing in CPython across Python and C implementations. Trace decode versus raw_decode, starting whitespace, invalid input and trailing data, non-finite constants, the role of strict, and how to reject nonstandard values. Include a matrix of at least six proposed tests. Distinguish tests you propose from existing tests. No claims of executing code.",
+  "text": "raw_decode decodes a JSON document from a string beginning with a JSON document and returns a 2-tuple containing the Python representation and the index in the string where the document ended. [S1]\n\nThis can be used to decode a JSON document from a string that may have extraneous data at the end. [S1]\n\nThe decode method calls raw_decode with the index after leading whitespace, then checks whether the end index equals the string length. [S1]\n\nIf the end index differs from the string length, decode raises JSONDecodeError with the message \"Extra data\", the original string, and the end index. [S1]\n\nThe raw_decode method calls scan_once on the string and starting index, and returns the scanned object together with the end index. [S1]\n\nIf scan_once raises StopIteration, raw_decode raises JSONDecodeError with the message \"Expecting value\", the string, and the value carried by the exception. [S1]\n\nProposed test: verify that raw_decode returns the decoded object and the index where the document ended. [S1]\n\nProposed test: verify that raw_decode raises JSONDecodeError with \"Expecting value\" when scan_once raises StopIteration. [S1]\n\nThe JSONDecoder constructor accepts a strict keyword argument. [S2]\n\nWhen strict is false, control characters are allowed inside strings. [S2]\n\nControl characters in this context have character codes in the 0-31 range. [S2]\n\nExamples include tab, newline, carriage return, and null. [S2]\n\nThe constructor also accepts a parse_constant keyword argument. [S2]\n\nIf specified, it is called with one of these strings: -Infinity, Infinity, or NaN. [S2]\n\nThis can be used to raise an exception if invalid JSON numbers are encountered. [S2]\n\nA proposed test could verify that strict=false permits control characters inside strings. [S2]\n\nA proposed test could verify that parse_constant can raise an exception for invalid JSON numbers. [S2]\n\nraw_decode is the lower-level JSON decoding method. [S12]\n\nIt takes a string and an optional starting index, then returns a tuple containing the decoded Python object and the index where decoding ended. [S13]\n\nThe excerpt shows a test for negative indices, where raw_decode is called with a string of 42 'a' characters and a starting index of -50000, expecting a ValueError. [S12]\n\nAnother test checks the integer string conversion length limitation, where a string of 5000 '1' characters is successfully parsed, but a string of 5001 characters raises a ValueError. [S12]\n\nProposed tests include verifying that raw_decode handles negative indices correctly and that it enforces the integer string conversion length limit. [S12]\n\nThe `loads` function deserializes a JSON string, bytes, or bytearray into a Python object. [S15]\n\nIt accepts a `cls` keyword argument to specify a custom `JSONDecoder` subclass; otherwise, the standard `JSONDecoder` is used. [S14]\n\nThe `parse_constant` parameter is an optional function called with one of the strings `-Infinity`, `Infinity`, or `NaN`. [S16]\n\nThis allows raising an exception if invalid JSON numbers are encountered. [S17]\n\nThe function also supports `object_hook`, `parse_float`, `parse_int`, and `object_pairs_hook` for custom decoding behavior. [S14]\n\nIf `cls` is `None` and no other custom hooks are provided, a default decoder is used. [S14]\n\nThe excerpt describes JSON handling of non-finite numbers. [S18]\n\nThe RFC does not permit infinite or NaN values, but by default the module accepts and outputs Infinity, -Infinity, and NaN as if they were valid JSON number literals. [S18]\n\nFor example, json.dumps(float('-inf')) returns '-Infinity', json.dumps(float('nan')) returns 'NaN', and json.loads('-Infinity') and json.loads('NaN') return -inf and nan respectively. [S18]\n\nIn the serializer, the allow_nan parameter can alter this behavior. [S18]\n\nIn the deserializer, the parse_constant parameter can be used to alter this behavior. [S18]\n\nThe excerpt does not provide details on how parse_constant should be implemented or what specific values it should return. [S18]\n\nA proposed test would be to verify that parse_constant can be used to reject nonstandard values such as Infinity, -Infinity, and NaN during deserialization. [S18]\n\nAnother proposed test would be to check that allow_nan=False in the serializer raises a ValueError when attempting to serialize non-finite floats. [S19]",
+  "words": 642,
+  "sources": [
+    {
+      "path": "Lib/json/decoder.py",
+      "start": 337,
+      "end": 357,
+      "digest": "df1173dd17a649421b68e1604dc01a2584a9f7c235fd7d4c72b37bc1246b031b"
+    },
+    {
+      "path": "Lib/json/decoder.py",
+      "start": 295,
+      "end": 318,
+      "digest": "df1173dd17a649421b68e1604dc01a2584a9f7c235fd7d4c72b37bc1246b031b"
+    },
+    {
+      "path": "Lib/json/scanner.py",
+      "start": 43,
+      "end": 66,
+      "digest": "7fecc5c67e8e4a40b903e249739156dbbe223383fa505a44319f4448db116c84"
+    },
+    {
+      "path": "Modules/_json.c",
+      "start": 862,
+      "end": 885,
+      "digest": "0e2beb89091006569465f9a753bda585e063c43192a7e02c3f71fd91ed6547b9"
+    },
+    {
+      "path": "Modules/_json.c",
+      "start": 358,
+      "end": 381,
+      "digest": "0e2beb89091006569465f9a753bda585e063c43192a7e02c3f71fd91ed6547b9"
+    },
+    {
+      "path": "Lib/json/scanner.py",
+      "start": 52,
+      "end": 73,
+      "digest": "7fecc5c67e8e4a40b903e249739156dbbe223383fa505a44319f4448db116c84"
+    },
+    {
+      "path": "Modules/_json.c",
+      "start": 1092,
+      "end": 1115,
+      "digest": "0e2beb89091006569465f9a753bda585e063c43192a7e02c3f71fd91ed6547b9"
+    },
+    {
+      "path": "Modules/_json.c",
+      "start": 558,
+      "end": 581,
+      "digest": "0e2beb89091006569465f9a753bda585e063c43192a7e02c3f71fd91ed6547b9"
+    },
+    {
+      "path": "Lib/json/scanner.py",
+      "start": 23,
+      "end": 46,
+      "digest": "7fecc5c67e8e4a40b903e249739156dbbe223383fa505a44319f4448db116c84"
+    },
+    {
+      "path": "Modules/_json.c",
+      "start": 859,
+      "end": 882,
+      "digest": "0e2beb89091006569465f9a753bda585e063c43192a7e02c3f71fd91ed6547b9"
+    },
+    {
+      "path": "Modules/_json.c",
+      "start": 700,
+      "end": 723,
+      "digest": "0e2beb89091006569465f9a753bda585e063c43192a7e02c3f71fd91ed6547b9"
+    },
+    {
+      "path": "Lib/test/test_json/test_decode.py",
+      "start": 106,
+      "end": 129,
+      "digest": "04508c99dfbdc4331f23decdc2889cab4812430b546bbea4334a0f42e97b36da"
+    },
+    {
+      "path": "Lib/test/test_json/test_decode.py",
+      "start": 117,
+      "end": 135,
+      "digest": "04508c99dfbdc4331f23decdc2889cab4812430b546bbea4334a0f42e97b36da"
+    },
+    {
+      "path": "Lib/json/__init__.py",
+      "start": 274,
+      "end": 297,
+      "digest": "98fe3f02ffa23470039dd3da20852913f33543cf4d2b1ddf4dbde11015571eeb"
+    },
+    {
+      "path": "Lib/json/__init__.py",
+      "start": 295,
+      "end": 318,
+      "digest": "98fe3f02ffa23470039dd3da20852913f33543cf4d2b1ddf4dbde11015571eeb"
+    },
+    {
+      "path": "Lib/json/__init__.py",
+      "start": 320,
+      "end": 343,
+      "digest": "98fe3f02ffa23470039dd3da20852913f33543cf4d2b1ddf4dbde11015571eeb"
+    },
+    {
+      "path": "Lib/json/__init__.py",
+      "start": 322,
+      "end": 345,
+      "digest": "98fe3f02ffa23470039dd3da20852913f33543cf4d2b1ddf4dbde11015571eeb"
+    },
+    {
+      "path": "Doc/library/json.rst",
+      "start": 589,
+      "end": 612,
+      "digest": "f678be6b793a1095fa8beb3efd3fdbe60c6d0904c603c2bbff566957982bb668"
+    },
+    {
+      "path": "Doc/library/json.rst",
+      "start": 160,
+      "end": 183,
+      "digest": "f678be6b793a1095fa8beb3efd3fdbe60c6d0904c603c2bbff566957982bb668"
+    }
+  ],
+  "chapter_words": [
+    286,
+    0,
+    356
+  ],
+  "gaps": [
+    2
+  ],
+  "status": "review",
+  "calls": [
+    {
+      "stage": "chapter",
+      "sample": "raw_decode decodes a JSON document from a string beginning with a JSON document and returns a 2-tuple containing the Python representation a",
+      "seconds": 5.498508537071757,
+      "prompt_hash": "fcc851d012dd5a84f5d161394c10be631821f270bd8cc15deb3bb7d4a7b36faa",
+      "finish": "stop",
+      "ttft": 0.595700268051587,
+      "generated": 265,
+      "cached": 1000320,
+      "n": 1000704,
+      "decode_tps": 53.846690613655305
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0850832549622282,
+      "prompt_hash": "9bf67b511a793af6d405230d613b3f74bf97bbfb4c280da48d9ba4fd32e579b0",
+      "finish": "stop",
+      "ttft": 0.7427828890504315,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000791,
+      "decode_tps": 37.97834093858321
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0120182180544361,
+      "prompt_hash": "6baeff725feb16d7646d4cb62d9dfabb4f8f07843982e7b66273c604ef943748",
+      "finish": "stop",
+      "ttft": 0.7273689520079643,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000776,
+      "decode_tps": 45.67023895953984
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0120816910639405,
+      "prompt_hash": "cc2854ba5de4b170f1acd438d84b20a277ecf4949f725495c986544fde943f1a",
+      "finish": "stop",
+      "ttft": 0.7293977080844343,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000778,
+      "decode_tps": 45.987748803378295
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1135560530237854,
+      "prompt_hash": "5556c8c0dd866e4294d1cfc247224689275ac38ecca25f9c3edc4d2687593068",
+      "finish": "stop",
+      "ttft": 0.7324669640511274,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000785,
+      "decode_tps": 55.105225018674545
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0222971859620884,
+      "prompt_hash": "d3fbb4cfd42c9f3e41da5341c0d6194c0a75b6d14d67a219d12674e7f6477590",
+      "finish": "stop",
+      "ttft": 0.7315524499863386,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000779,
+      "decode_tps": 44.71276137251989
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0708282010164112,
+      "prompt_hash": "12a8832b84d0faf31b1b759668285d516262324b2a1f0ad7368633648b537d63",
+      "finish": "stop",
+      "ttft": 0.7385876650223508,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000786,
+      "decode_tps": 39.12827783372107
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1048629310680553,
+      "prompt_hash": "6f0f8ccadf44cfc1c1c361d6afc5fd9db60888e661d7de790a340f640722e65c",
+      "finish": "stop",
+      "ttft": 0.7268128549912944,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000774,
+      "decode_tps": 34.386978928580945
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0591858580010012,
+      "prompt_hash": "4c891196b9d3844ad5f5dde7828866d5429d431ed1d34280e851312b4597d7ff",
+      "finish": "stop",
+      "ttft": 0.7278869230067357,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000779,
+      "decode_tps": 39.23948623687855
+    },
+    {
+      "stage": "chapter",
+      "sample": "The JSONDecoder constructor accepts a strict keyword argument. Its default value is true. When strict is false, control characters are allow",
+      "seconds": 3.4762173040071502,
+      "prompt_hash": "0cbeac3cf3219908af259c6469374e351438cd2bbfba5ad1734224d367b997b0",
+      "finish": "stop",
+      "ttft": 0.7436167799169198,
+      "generated": 134,
+      "cached": 1000320,
+      "n": 1000799,
+      "decode_tps": 48.671585483311695
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.168956991052255,
+      "prompt_hash": "10f4bd544e22ff61af1309cb97c8ff1e7ca7ab28be54757f958886defcfcb755",
+      "finish": "stop",
+      "ttft": 0.8355012660613284,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000868,
+      "decode_tps": 38.98568543201269
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0791687179589644,
+      "prompt_hash": "6c60ae5465db3f46c42964f928d8fe8d177557970adffde3ebef46c74ea5d8be",
+      "finish": "stop",
+      "ttft": 0.8384536569938064,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000864,
+      "decode_tps": 54.00576078570201
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1065835449844599,
+      "prompt_hash": "722834e24a618e5e0b8a9467f3227c0ef1e884fc0a2884987db40bc9e6488a8f",
+      "finish": "stop",
+      "ttft": 0.8198222569189966,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000839,
+      "decode_tps": 45.33387364696275
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2119894839124754,
+      "prompt_hash": "6c5f824d43e2342708ef80c4102c3af2196b7de36568dd0cb69c994f82a2a84f",
+      "finish": "stop",
+      "ttft": 0.8341665279585868,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000870,
+      "decode_tps": 34.407649919468064
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2208720480557531,
+      "prompt_hash": "facd9592d28216c1730640aa70eb629d6b3bdae05be227e136d9319c90019194",
+      "finish": "stop",
+      "ttft": 0.8420751220546663,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000874,
+      "decode_tps": 34.319180298635004
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1282786648953333,
+      "prompt_hash": "875fe45652f1bc840f7a4a169f0a298bc8417859c56e6ce31d3f067b562d2226",
+      "finish": "stop",
+      "ttft": 0.8358809959609061,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000870,
+      "decode_tps": 44.45999876597979
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.177344867028296,
+      "prompt_hash": "f9945721fb4b279a99c21ea896f4e9c48d9222a51f85a4b17d52d552d7453584",
+      "finish": "stop",
+      "ttft": 0.8364046780625358,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000868,
+      "decode_tps": 38.12985509110972
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.183756256941706,
+      "prompt_hash": "59750e92fc8c64de79b8e066642ffd9e6e76af2c49587cad6c679076d744283b",
+      "finish": "stop",
+      "ttft": 0.8514646629337221,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000879,
+      "decode_tps": 39.12226560774106
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.176878642058,
+      "prompt_hash": "60d0e5e26a7a03859ea54d460bce0c13d10c1d4d4eefd5558e4c12544717178a",
+      "finish": "stop",
+      "ttft": 0.8403028310276568,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000873,
+      "decode_tps": 38.624284853399686
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1731877389829606,
+      "prompt_hash": "cfb1f73349c772df2428e39cfea26542ecc4a5848c22c2c551f5cee5345e72df",
+      "finish": "stop",
+      "ttft": 0.8395320130512118,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000872,
+      "decode_tps": 38.96231651261764
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1407608219888061,
+      "prompt_hash": "c7f0e72bff48e689f44db6758895e34441ecf6ba348eea5b92086458a4c46c62",
+      "finish": "stop",
+      "ttft": 0.84475890500471,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000875,
+      "decode_tps": 43.918634488770806
+    },
+    {
+      "stage": "chapter",
+      "sample": "UNKNOWN",
+      "seconds": 0.7636699629947543,
+      "prompt_hash": "32170c730de01b2201bc74271e7c285beb509bfccbb324296c084bfe2bb34c06",
+      "finish": "stop",
+      "ttft": 0.7108804889721796,
+      "generated": 3,
+      "cached": 1000320,
+      "n": 1000761,
+      "decode_tps": 37.88634073422907
+    },
+    {
+      "stage": "chapter",
+      "sample": "UNKNOWN",
+      "seconds": 0.7206422219751403,
+      "prompt_hash": "386652b7580fbf5189ee402b0aa6dcb9a2efdd9b6eb5c65ec54c6439530c1faa",
+      "finish": "stop",
+      "ttft": 0.6693445759592578,
+      "generated": 3,
+      "cached": 1000320,
+      "n": 1000727,
+      "decode_tps": 38.98814381035674
+    },
+    {
+      "stage": "chapter",
+      "sample": "UNKNOWN",
+      "seconds": 0.6442885699216276,
+      "prompt_hash": "4d71aec85a0770c491b752b6838af69c1cd714b1d0cbb92d15b0a53d1cdfcf84",
+      "finish": "stop",
+      "ttft": 0.5929793559480458,
+      "generated": 3,
+      "cached": 1000320,
+      "n": 1000704,
+      "decode_tps": 38.97935370886338
+    },
+    {
+      "stage": "chapter",
+      "sample": "UNKNOWN",
+      "seconds": 0.644838972017169,
+      "prompt_hash": "7bbd25826aa9efb0e244043db487ff38f094d146448184a60cde0b661a175fce",
+      "finish": "stop",
+      "ttft": 0.5951908970018849,
+      "generated": 3,
+      "cached": 1000320,
+      "n": 1000704,
+      "decode_tps": 40.283535653382366
+    },
+    {
+      "stage": "chapter",
+      "sample": "UNKNOWN",
+      "seconds": 0.8714343549218029,
+      "prompt_hash": "ea1d8ce90640b62025263f09286fec9de9fa7678d63e0a3717118877eaa130a6",
+      "finish": "stop",
+      "ttft": 0.820183445001021,
+      "generated": 3,
+      "cached": 1000320,
+      "n": 1000850,
+      "decode_tps": 39.023697395644
+    },
+    {
+      "stage": "chapter",
+      "sample": "UNKNOWN",
+      "seconds": 0.7086217330070212,
+      "prompt_hash": "a81901d90870150d322f13a0b7b2f5e910b183f1d5103da107b0dcb7761932c3",
+      "finish": "stop",
+      "ttft": 0.6578169190324843,
+      "generated": 3,
+      "cached": 1000320,
+      "n": 1000717,
+      "decode_tps": 39.366348255942576
+    },
+    {
+      "stage": "chapter",
+      "sample": "UNKNOWN",
+      "seconds": 0.750513790990226,
+      "prompt_hash": "c948606818f9163b3a60dfb7fef6f360a27843d3a3feb87ea8dac1ae5fa83e17",
+      "finish": "stop",
+      "ttft": 0.6999015220208094,
+      "generated": 3,
+      "cached": 1000320,
+      "n": 1000748,
+      "decode_tps": 39.51611023818229
+    },
+    {
+      "stage": "chapter",
+      "sample": "UNKNOWN",
+      "seconds": 0.7063892160076648,
+      "prompt_hash": "9a256276fa2adb3a98b13202970740e1a5a629770dbdb7a781cc3a11a1299482",
+      "finish": "stop",
+      "ttft": 0.6570066619897261,
+      "generated": 3,
+      "cached": 1000320,
+      "n": 1000714,
+      "decode_tps": 40.50013288647406
+    },
+    {
+      "stage": "chapter",
+      "sample": "UNKNOWN",
+      "seconds": 0.7594839710509405,
+      "prompt_hash": "41ddce03f18f546f30fe4c59747ebeb9d82262efad8d0daabef290187c9eb167",
+      "finish": "stop",
+      "ttft": 0.7075626109726727,
+      "generated": 3,
+      "cached": 1000320,
+      "n": 1000763,
+      "decode_tps": 38.51979218158273
+    },
+    {
+      "stage": "chapter",
+      "sample": "raw_decode is the lower-level JSON decoding method. It takes a string and an optional starting index, then returns a tuple containing the de",
+      "seconds": 4.497190069057979,
+      "prompt_hash": "0e6d8d77cf7cd772a77e401a16937ac4e1e2c638e6987e117cb3106a4026ffd4",
+      "finish": "stop",
+      "ttft": 0.7292302100686356,
+      "generated": 174,
+      "cached": 1000320,
+      "n": 1000776,
+      "decode_tps": 45.913440289781306
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1100085030775517,
+      "prompt_hash": "5af067b26c4237af5fbf5ea3d108121c35009782230578da27d9a5ab787475a4",
+      "finish": "stop",
+      "ttft": 0.8254838740685955,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000858,
+      "decode_tps": 45.690244972047
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0825703330338001,
+      "prompt_hash": "6eeca50212861e82bc7a1cb8e6f5fc43d54804829cfe6c4d6cc8f734f22db629",
+      "finish": "stop",
+      "ttft": 0.8384259190643206,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000874,
+      "decode_tps": 53.24717362415316
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.9946602230193093,
+      "prompt_hash": "d881799e63473fc05fb0f950ad6def86d966c3b65e0674820905bf7d8bb550f3",
+      "finish": "stop",
+      "ttft": 0.7107335799373686,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000767,
+      "decode_tps": 45.78647448822978
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0786066760774702,
+      "prompt_hash": "401b1a57bcdda415a6c803b61d8b78076913332ab401c2570e1a7edab0dfd156",
+      "finish": "stop",
+      "ttft": 0.8388862240826711,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000867,
+      "decode_tps": 54.229832673108945
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.087277143029496,
+      "prompt_hash": "99cbb2000f13c1e5ba346b37ad341938433945bfa4e4b918abe01e2de70288bb",
+      "finish": "stop",
+      "ttft": 0.8484273320063949,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000880,
+      "decode_tps": 54.42750799891844
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.07242328801658,
+      "prompt_hash": "f3d44be6d3e8f7b6407e7a8bcb1ccbd3c31e638084517e7e35013d2b056d57ca",
+      "finish": "stop",
+      "ttft": 0.832933972007595,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000867,
+      "decode_tps": 54.28217098215885
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.8590906850295141,
+      "prompt_hash": "c01ba86df7d1144790f5eeb18b6082c971e119b5c1dc2c1e48fbbc35e0df733a",
+      "finish": "stop",
+      "ttft": 0.666215309058316,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000721,
+      "decode_tps": 67.40103517382789
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0935994300525635,
+      "prompt_hash": "69a9a6b112ae1c98fa7150b7f4ba0961c0abd13d8dd6b856b39ceebb3b547fe1",
+      "finish": "stop",
+      "ttft": 0.85561464400962,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000886,
+      "decode_tps": 54.62534062011086
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2272233029361814,
+      "prompt_hash": "b11f8f1da8c53d8251b884ad3cfc9ca262d7abf72f7a71bf9a64fc677eab7218",
+      "finish": "stop",
+      "ttft": 0.8511510029202327,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000886,
+      "decode_tps": 55.84032644549843
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1714214220410213,
+      "prompt_hash": "04360934787004ad91ad1c235275c1f2e6a1c3b46c76d42ea5b8fe67f80eeec7",
+      "finish": "stop",
+      "ttft": 0.8397808510344476,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000872,
+      "decode_tps": 63.32156507951417
+    },
+    {
+      "stage": "chapter",
+      "sample": "The `loads` function deserializes a JSON string, bytes, or bytearray into a Python object. It accepts a `cls` keyword argument to specify a ",
+      "seconds": 4.505897657945752,
+      "prompt_hash": "92871dd77d1729f941133c1ec8de7f7eecdb9fe0358876c589ca2713f0bb518d",
+      "finish": "stop",
+      "ttft": 0.7829112249892205,
+      "generated": 188,
+      "cached": 1000320,
+      "n": 1000812,
+      "decode_tps": 50.22849354073468
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0741281099617481,
+      "prompt_hash": "835cc6e1d4910281496d12eb592895d4f3fe99b3220db7a8e352e9a8582f4ced",
+      "finish": "stop",
+      "ttft": 0.8796964109642431,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000903,
+      "decode_tps": 66.86152549727407
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2179267569445074,
+      "prompt_hash": "3f686394ff808e18ffa79e42d11b3c0ef09b657603d52b9731c7aa2b09496e0f",
+      "finish": "stop",
+      "ttft": 0.8835332830203697,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000908,
+      "decode_tps": 62.80026865824593
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.177876703091897,
+      "prompt_hash": "90ad9e4a5635df2245497aaba8bbe3587af70996856b8690addc9aa8ded1f9be",
+      "finish": "stop",
+      "ttft": 0.89234031108208,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000910,
+      "decode_tps": 45.52834722220993
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0760661480017006,
+      "prompt_hash": "673d574f44740f7a687377bf59031bb50e995d5168df4db008265fc79a986573",
+      "finish": "stop",
+      "ttft": 0.8841564540052786,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000909,
+      "decode_tps": 67.74019451170807
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0641341540031135,
+      "prompt_hash": "f3e91a3a7305bfe46c02242a523f89137be1e3b31d3ab58a9ac9aaaebb29e165",
+      "finish": "stop",
+      "ttft": 0.8252871580189094,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000861,
+      "decode_tps": 54.42814947883934
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0578963969601318,
+      "prompt_hash": "84226a5dc2e67caf39b688adabd23e28c15483bb64c7c552df90fee8d1be13df",
+      "finish": "stop",
+      "ttft": 0.863430984900333,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000893,
+      "decode_tps": 66.84993419807967
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.152928538969718,
+      "prompt_hash": "7ef42df5055cc0179d3c5508921979bed86b213812ae5f9538041291b2f50f9e",
+      "finish": "stop",
+      "ttft": 0.8127470839535818,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000842,
+      "decode_tps": 61.73176018370515
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2126014350214973,
+      "prompt_hash": "9bac4875615c1aaf4915d8705107b1304185b6fc430a941c219ca23c3655ce7d",
+      "finish": "stop",
+      "ttft": 0.8821593769825995,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000908,
+      "decode_tps": 39.34123905761933
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2111583449877799,
+      "prompt_hash": "c46c0e20309eb78ffa082949ab0f519d1961a63c78abf4cc3e4571b29943708d",
+      "finish": "stop",
+      "ttft": 0.8776230319635943,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000903,
+      "decode_tps": 38.97638268682313
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.21538201905787,
+      "prompt_hash": "f574095915df871bc18eec76f1cd74bfa326abc759676e19282fa3476853628f",
+      "finish": "stop",
+      "ttft": 0.8808908800128847,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000903,
+      "decode_tps": 62.78193216106614
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.669730550958775,
+      "prompt_hash": "50670cc9d26ad93fb022ae581d955014aa3d001ee2381960e3941926d0ae74a8",
+      "finish": "stop",
+      "ttft": 0.4736622229684144,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000603,
+      "decode_tps": 66.30341643265876
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0583478229818866,
+      "prompt_hash": "6b53285906450690c5a70001c7507e8123b59d76d309507e617048357a552449",
+      "finish": "stop",
+      "ttft": 0.8675170909846202,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000892,
+      "decode_tps": 68.12319936071
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0994513040641323,
+      "prompt_hash": "f90463d315405bdec429f86fd116b89e7bdcf72da592e29fe08e158c093207ea",
+      "finish": "stop",
+      "ttft": 0.8606737479567528,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000897,
+      "decode_tps": 54.44397795140274
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1959654180100188,
+      "prompt_hash": "0fc28b1b6a9f293d57df96e1906d6f651437685d017ceefb7e3261cbb6a0752c",
+      "finish": "stop",
+      "ttft": 0.8632182019064203,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000896,
+      "decode_tps": 63.11097128296274
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1106791220372543,
+      "prompt_hash": "849a9fe4faa3bd4d67513c9a8513021b9cbf7a50c32cd2a0d2e5c1031ef55fd7",
+      "finish": "stop",
+      "ttft": 0.8705254030646756,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000901,
+      "decode_tps": 54.13199535537642
+    },
+    {
+      "stage": "chapter",
+      "sample": "The excerpt describes JSON handling of non-finite numbers. The RFC does not permit infinite or NaN values, but by default the module accepts",
+      "seconds": 5.405743213021196,
+      "prompt_hash": "9cb4ace84eee0438e7992136eee30345b02761c46da478c67386988aa2a59ecf",
+      "finish": "stop",
+      "ttft": 0.6579067669808865,
+      "generated": 233,
+      "cached": 1000320,
+      "n": 1000710,
+      "decode_tps": 48.86436224935417
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1113029490225017,
+      "prompt_hash": "d23d59d2e62b44cd960c1c51158e77cbf0120c1c7c9aceb6c341d8de6d11faf2",
+      "finish": "stop",
+      "ttft": 0.7360159129602835,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000782,
+      "decode_tps": 34.640152072411986
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1121785669820383,
+      "prompt_hash": "53294e0a3573be3178f35f8ad7ff9fe1be1dd11934dda86779ccd86c4fcbc2fb",
+      "finish": "stop",
+      "ttft": 0.7813748109620064,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000807,
+      "decode_tps": 39.29822368526185
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2041507989633828,
+      "prompt_hash": "e7fec472f8415f17bef0fb5c2963a9ff22ad65b4756603fd112a9a3c59cfc6a8",
+      "finish": "stop",
+      "ttft": 0.7825271179899573,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000815,
+      "decode_tps": 49.80744903017819
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.019059582031332,
+      "prompt_hash": "fec8e377721edfa1d287444f3ac086212941273703f5cf4de68b634c3c1db770",
+      "finish": "stop",
+      "ttft": 0.7361390179721639,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000785,
+      "decode_tps": 45.94929337579458
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0715980320237577,
+      "prompt_hash": "153fe21d70604adced9e9c7f671efb6b7e07e000e76857312f3af6f73f476d56",
+      "finish": "stop",
+      "ttft": 0.7362056740093976,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000788,
+      "decode_tps": 38.760573070193196
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0678277199622244,
+      "prompt_hash": "1ebb43b3f2ad505854bc3020559ead115eabca19eeeda0835117957dad4f2f15",
+      "finish": "stop",
+      "ttft": 0.7374243809608743,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000792,
+      "decode_tps": 39.34584934671886
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1121464730240405,
+      "prompt_hash": "d98bea603121128d20a85e696fc7329b7857745a9d5d71af3866b262b9d00e99",
+      "finish": "stop",
+      "ttft": 0.7812267319532111,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000803,
+      "decode_tps": 39.284449933186394
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.9336494939634576,
+      "prompt_hash": "f5ac41a8ac6e0f6ae2158b4e2c28d4c9d218e6e96f84d0704e927eb95045732c",
+      "finish": "stop",
+      "ttft": 0.7402525159996003,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000799,
+      "decode_tps": 67.21925097727991
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2261653760215268,
+      "prompt_hash": "6833de465e6eb1dea53ffff1fad9f5be7e1f3cc139d06f2e89d64960ffdeeaa1",
+      "finish": "stop",
+      "ttft": 0.8940035050036386,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000928,
+      "decode_tps": 39.13754447541602
+    }
+  ],
+  "checks": [
+    {
+      "claim": "raw_decode decodes a JSON document from a string beginning with a JSON document and returns a 2-tuple containing the Python representation and the index in the string where the document ended.",
+      "path": "Lib/json/decoder.py",
+      "start": 337,
+      "quote": "\"\"\"Decode a JSON document from ``s`` (a ``str`` beginning with a JSON document) and return a 2-tuple of the Python representation and the index in ``s`` where the document ended.",
+      "accepted": true
+    },
+    {
+      "claim": "This can be used to decode a JSON document from a string that may have extraneous data at the end.",
+      "path": "Lib/json/decoder.py",
+      "start": 337,
+      "quote": "This can be used to decode a JSON document from a string that may have extraneous data at the end.",
+      "accepted": true
+    },
+    {
+      "claim": "The decode method calls raw_decode with the index after leading whitespace, then checks whether the end index equals the string length.",
+      "path": "Lib/json/decoder.py",
+      "start": 337,
+      "quote": "obj, end = self.raw_decode(s, idx=_w(s, 0).end()) end = _w(s, end).end() if end != len(s): raise JSONDecodeError(\"Extra data\", s, end)",
+      "accepted": true
+    },
+    {
+      "claim": "If the end index differs from the string length, decode raises JSONDecodeError with the message \"Extra data\", the original string, and the end index.",
+      "path": "Lib/json/decoder.py",
+      "start": 337,
+      "quote": "if end != len(s): raise JSONDecodeError(\"Extra data\", s, end)",
+      "accepted": true
+    },
+    {
+      "claim": "The raw_decode method calls scan_once on the string and starting index, and returns the scanned object together with the end index.",
+      "path": "Lib/json/decoder.py",
+      "start": 337,
+      "quote": "try: obj, end = self.scan_once(s, idx) except StopIteration as err: raise JSONDecodeError(\"Expecting value\", s, err.value) from None return obj, end",
+      "accepted": true
+    },
+    {
+      "claim": "If scan_once raises StopIteration, raw_decode raises JSONDecodeError with the message \"Expecting value\", the string, and the value carried by the exception.",
+      "path": "Lib/json/decoder.py",
+      "start": 337,
+      "quote": "try: obj, end = self.scan_once(s, idx) except StopIteration as err: raise JSONDecodeError(\"Expecting value\", s, err.value) from None",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: verify that raw_decode returns the decoded object and the index where the document ended.",
+      "path": "Lib/json/decoder.py",
+      "start": 337,
+      "quote": "def raw_decode(self, s, idx=0): \"\"\"Decode a JSON document from ``s`` (a ``str`` beginning with a JSON document) and return a 2-tuple of the Python representation and the index in ``s`` where the document ended. This can be used to decode a JSON document from a string that may have extraneous data at the end. \"\"\" try: obj, end = self.scan_once(s, idx) except StopIteration as err: raise JSONDecodeError(\"Expecting value\", s, err.value) from None return obj, end",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: verify that raw_decode raises JSONDecodeError with \"Expecting value\" when scan_once raises StopIteration.",
+      "path": "Lib/json/decoder.py",
+      "start": 337,
+      "quote": "try: obj, end = self.scan_once(s, idx) except StopIteration as err: raise JSONDecodeError(\"Expecting value\", s, err.value) from None",
+      "accepted": true
+    },
+    {
+      "claim": "The JSONDecoder constructor accepts a strict keyword argument.",
+      "path": "Lib/json/decoder.py",
+      "start": 295,
+      "quote": "If ``strict`` is false (true is the default), then control characters will be allowed inside strings. Control characters in this context are those with character codes in the 0-31 range, including ``'\\\\t'`` (tab), ``'\\\\n'``, ``'\\\\r'`` and ``'\\\\0'``.",
+      "accepted": true
+    },
+    {
+      "claim": "Its default value is true.",
+      "path": "Lib/json/decoder.py",
+      "start": 295,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Its default value is true.",
+      "path": "Lib/json/decoder.py",
+      "start": 281,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "When strict is false, control characters are allowed inside strings.",
+      "path": "Lib/json/decoder.py",
+      "start": 295,
+      "quote": "If ``strict`` is false (true is the default), then control characters will be allowed inside strings. Control characters in this context are those with character codes in the 0-31 range, including ``'\\\\t'`` (tab), ``'\\\\n'``, ``'\\\\r'`` and ``'\\\\0'``.",
+      "accepted": true
+    },
+    {
+      "claim": "Control characters in this context have character codes in the 0-31 range.",
+      "path": "Lib/json/decoder.py",
+      "start": 295,
+      "quote": "If ``strict`` is false (true is the default), then control characters will be allowed inside strings. Control characters in this context are those with character codes in the 0-31 range, including ``'\\\\t'`` (tab), ``'\\\\n'``, ``'\\\\r'`` and ``'\\\\0'``.",
+      "accepted": true
+    },
+    {
+      "claim": "Examples include tab, newline, carriage return, and null.",
+      "path": "Lib/json/decoder.py",
+      "start": 295,
+      "quote": "If ``strict`` is false (true is the default), then control characters will be allowed inside strings. Control characters in this context are those with character codes in the 0-31 range, including ``'\\\\t'`` (tab), ``'\\\\n'``, ``'\\\\r'`` and ``'\\\\0'``.",
+      "accepted": true
+    },
+    {
+      "claim": "The constructor also accepts a parse_constant keyword argument.",
+      "path": "Lib/json/decoder.py",
+      "start": 295,
+      "quote": "``parse_constant``, if specified, will be called with one of the following strings: -Infinity, Infinity, NaN. This can be used to raise an exception if invalid JSON numbers are encountered.",
+      "accepted": true
+    },
+    {
+      "claim": "If specified, it is called with one of these strings: -Infinity, Infinity, or NaN.",
+      "path": "Lib/json/decoder.py",
+      "start": 295,
+      "quote": "``parse_constant``, if specified, will be called with one of the following strings: -Infinity, Infinity, NaN. This can be used to raise an exception if invalid JSON numbers are encountered.",
+      "accepted": true
+    },
+    {
+      "claim": "This can be used to raise an exception if invalid JSON numbers are encountered.",
+      "path": "Lib/json/decoder.py",
+      "start": 295,
+      "quote": "``parse_constant``, if specified, will be called with one of the following strings: -Infinity, Infinity, NaN. This can be used to raise an exception if invalid JSON numbers are encountered.",
+      "accepted": true
+    },
+    {
+      "claim": "A proposed test could verify that strict=false permits control characters inside strings.",
+      "path": "Lib/json/decoder.py",
+      "start": 295,
+      "quote": "If ``strict`` is false (true is the default), then control characters will be allowed inside strings. Control characters in this context are those with character codes in the 0-31 range, including ``'\\\\t'`` (tab), ``'\\\\n'``, ``'\\\\r'`` and ``'\\\\0'``.",
+      "accepted": true
+    },
+    {
+      "claim": "A proposed test could verify that parse_constant can raise an exception for invalid JSON numbers.",
+      "path": "Lib/json/decoder.py",
+      "start": 295,
+      "quote": "``parse_constant``, if specified, will be called with one of the following strings: -Infinity, Infinity, NaN. This can be used to raise an exception if invalid JSON numbers are encountered.",
+      "accepted": true
+    },
+    {
+      "claim": "raw_decode is the lower-level JSON decoding method.",
+      "path": "Lib/test/test_json/test_decode.py",
+      "start": 106,
+      "quote": "def test_negative_index(self): d = self.json.JSONDecoder() self.assertRaises(ValueError, d.raw_decode, 'a'*42, -50000)",
+      "accepted": true
+    },
+    {
+      "claim": "It takes a string and an optional starting index, then returns a tuple containing the decoded Python object and the index where decoding ended.",
+      "path": "Lib/test/test_json/test_decode.py",
+      "start": 106,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "It takes a string and an optional starting index, then returns a tuple containing the decoded Python object and the index where decoding ended.",
+      "path": "Lib/test/test_json/test_decode.py",
+      "start": 117,
+      "quote": "def test_negative_index(self): d = self.json.JSONDecoder() self.assertRaises(ValueError, d.raw_decode, 'a'*42, -50000)",
+      "accepted": true
+    },
+    {
+      "claim": "This allows decoding a JSON document from a string that may have extraneous data at the end.",
+      "path": "Lib/test/test_json/test_decode.py",
+      "start": 106,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "This allows decoding a JSON document from a string that may have extraneous data at the end.",
+      "path": "Lib/test/test_json/test_decode.py",
+      "start": 102,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "In contrast, decode parses the entire string and raises an error if there is extra data.",
+      "path": "Lib/test/test_json/test_decode.py",
+      "start": 106,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "In contrast, decode parses the entire string and raises an error if there is extra data.",
+      "path": "Lib/test/test_json/test_decode.py",
+      "start": 119,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "The excerpt shows a test for negative indices, where raw_decode is called with a string of 42 'a' characters and a starting index of -50000, expecting a ValueError.",
+      "path": "Lib/test/test_json/test_decode.py",
+      "start": 106,
+      "quote": "def test_negative_index(self): d = self.json.JSONDecoder() self.assertRaises(ValueError, d.raw_decode, 'a'*42, -50000)",
+      "accepted": true
+    },
+    {
+      "claim": "Another test checks the integer string conversion length limitation, where a string of 5000 '1' characters is successfully parsed, but a string of 5001 characters raises a ValueError.",
+      "path": "Lib/test/test_json/test_decode.py",
+      "start": 106,
+      "quote": "def test_limit_int(self): maxdigits = 5000 with support.adjust_int_max_str_digits(maxdigits): self.loads('1' * maxdigits)",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed tests include verifying that raw_decode handles negative indices correctly and that it enforces the integer string conversion length limit.",
+      "path": "Lib/test/test_json/test_decode.py",
+      "start": 106,
+      "quote": "def test_negative_index(self): d = self.json.JSONDecoder() self.assertRaises(ValueError, d.raw_decode, 'a'*42, -50000) def test_limit_int(self): maxdigits = 5000 with support.adjust_int_max_str_digits(maxdigits): self.loads('1' * maxdigits)",
+      "accepted": true
+    },
+    {
+      "claim": "The `loads` function deserializes a JSON string, bytes, or bytearray into a Python object.",
+      "path": "Lib/json/__init__.py",
+      "start": 274,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "The `loads` function deserializes a JSON string, bytes, or bytearray into a Python object.",
+      "path": "Lib/json/__init__.py",
+      "start": 295,
+      "quote": "def loads(s, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw): \"\"\"Deserialize ``s`` (a ``str``, ``bytes`` or ``bytearray`` instance containing a JSON document) to a Python object.",
+      "accepted": true
+    },
+    {
+      "claim": "It accepts a `cls` keyword argument to specify a custom `JSONDecoder` subclass; otherwise, the standard `JSONDecoder` is used.",
+      "path": "Lib/json/__init__.py",
+      "start": 274,
+      "quote": "To use a custom ``JSONDecoder`` subclass, specify it with the ``cls`` kwarg; otherwise ``JSONDecoder`` is used.",
+      "accepted": true
+    },
+    {
+      "claim": "The `parse_constant` parameter is an optional function called with one of the strings `-Infinity`, `Infinity`, or `NaN`.",
+      "path": "Lib/json/__init__.py",
+      "start": 274,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "The `parse_constant` parameter is an optional function called with one of the strings `-Infinity`, `Infinity`, or `NaN`.",
+      "path": "Lib/json/__init__.py",
+      "start": 320,
+      "quote": "``parse_constant``, if specified, will be called with one of the following strings: -Infinity, Infinity, NaN. This can be used to raise an exception if invalid JSON numbers are encountered.",
+      "accepted": true
+    },
+    {
+      "claim": "This allows raising an exception if invalid JSON numbers are encountered.",
+      "path": "Lib/json/__init__.py",
+      "start": 274,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "This allows raising an exception if invalid JSON numbers are encountered.",
+      "path": "Lib/json/__init__.py",
+      "start": 322,
+      "quote": "``parse_constant``, if specified, will be called with one of the following strings: -Infinity, Infinity, NaN. This can be used to raise an exception if invalid JSON numbers are encountered.",
+      "accepted": true
+    },
+    {
+      "claim": "The function also supports `object_hook`, `parse_float`, `parse_int`, and `object_pairs_hook` for custom decoding behavior.",
+      "path": "Lib/json/__init__.py",
+      "start": 274,
+      "quote": "def load(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw): \"\"\"Deserialize ``fp`` (a ``.read()``-supporting file-like object containing a JSON document) to a Python object. ``object_hook`` is an optional function that will be called with the result of any object literal decode (a ``dict``). The return value of ``object_hook`` will be used instead of the ``dict``. This feature can be used to implement custom decoders (e.g. JSON-RPC class hinting). ``object_pairs_hook`` is an optional function that will be called with the result of any object literal decoded with an ordered list of pairs. The return value of ``object_pairs_hook`` will be used instead of the ``dict``. This feature can be used to implement custom decoders. If ``object_hook`` is also defined, the ``object_pairs_hook`` takes priority. To use a custom ``JSONDecoder`` subclass, specify it with the ``cls`` kwarg; otherwise ``JSONDecoder`` is used. \"\"\" return loads(fp.read(), cls=cls, object_hook=object_hook, parse_float=parse_float, parse_int=parse_int, parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)",
+      "accepted": true
+    },
+    {
+      "claim": "If `cls` is `None` and no other custom hooks are provided, a default decoder is used.",
+      "path": "Lib/json/__init__.py",
+      "start": 274,
+      "quote": "To use a custom ``JSONDecoder`` subclass, specify it with the ``cls`` kwarg; otherwise ``JSONDecoder`` is used.",
+      "accepted": true
+    },
+    {
+      "claim": "The function raises a `TypeError` if the input is not a string, bytes, or bytearray.",
+      "path": "Lib/json/__init__.py",
+      "start": 274,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "The function raises a `TypeError` if the input is not a string, bytes, or bytearray.",
+      "path": "Lib/json/__init__.py",
+      "start": 352,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "It also handles UTF-8 BOM detection and decoding.",
+      "path": "Lib/json/__init__.py",
+      "start": 274,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "It also handles UTF-8 BOM detection and decoding.",
+      "path": "Lib/json/__init__.py",
+      "start": 295,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "The `parse_constant` hook enables strict validation of non-standard JSON constants.",
+      "path": "Lib/json/__init__.py",
+      "start": 274,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "The `parse_constant` hook enables strict validation of non-standard JSON constants.",
+      "path": "Lib/json/__init__.py",
+      "start": 295,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "The excerpt describes JSON handling of non-finite numbers.",
+      "path": "Doc/library/json.rst",
+      "start": 589,
+      "quote": "The RFC does not permit the representation of infinite or NaN number values. Despite that, by default, this module accepts and outputs ``Infinity``, ``-Infinity``, and ``NaN`` as if they were valid JSON number literal values::",
+      "accepted": true
+    },
+    {
+      "claim": "The RFC does not permit infinite or NaN values, but by default the module accepts and outputs Infinity, -Infinity, and NaN as if they were valid JSON number literals.",
+      "path": "Doc/library/json.rst",
+      "start": 589,
+      "quote": "The RFC does not permit the representation of infinite or NaN number values. Despite that, by default, this module accepts and outputs ``Infinity``, ``-Infinity``, and ``NaN`` as if they were valid JSON number literal values::",
+      "accepted": true
+    },
+    {
+      "claim": "For example, json.dumps(float('-inf')) returns '-Infinity', json.dumps(float('nan')) returns 'NaN', and json.loads('-Infinity') and json.loads('NaN') return -inf and nan respectively.",
+      "path": "Doc/library/json.rst",
+      "start": 589,
+      "quote": ">>> # Neither of these calls raises an exception, but the results are not valid JSON >>> json.dumps(float('-inf')) '-Infinity' >>> json.dumps(float('nan')) 'NaN' >>> # Same when deserializing >>> json.loads('-Infinity') -inf >>> json.loads('NaN') nan",
+      "accepted": true
+    },
+    {
+      "claim": "In the serializer, the allow_nan parameter can alter this behavior.",
+      "path": "Doc/library/json.rst",
+      "start": 589,
+      "quote": "In the serializer, the *allow_nan* parameter can be used to alter this behavior. In the deserializer, the *parse_constant* parameter can be used to",
+      "accepted": true
+    },
+    {
+      "claim": "In the deserializer, the parse_constant parameter can be used to alter this behavior.",
+      "path": "Doc/library/json.rst",
+      "start": 589,
+      "quote": "In the serializer, the *allow_nan* parameter can be used to alter this behavior. In the deserializer, the *parse_constant* parameter can be used to",
+      "accepted": true
+    },
+    {
+      "claim": "The excerpt does not provide details on how parse_constant should be implemented or what specific values it should return.",
+      "path": "Doc/library/json.rst",
+      "start": 589,
+      "quote": "In the serializer, the *allow_nan* parameter can be used to alter this behavior. In the deserializer, the *parse_constant* parameter can be used to",
+      "accepted": true
+    },
+    {
+      "claim": "A proposed test would be to verify that parse_constant can be used to reject nonstandard values such as Infinity, -Infinity, and NaN during deserialization.",
+      "path": "Doc/library/json.rst",
+      "start": 589,
+      "quote": "In the serializer, the *allow_nan* parameter can be used to alter this behavior. In the deserializer, the *parse_constant* parameter can be used to",
+      "accepted": true
+    },
+    {
+      "claim": "Another proposed test would be to check that allow_nan=False in the serializer raises a ValueError when attempting to serialize non-finite floats.",
+      "path": "Doc/library/json.rst",
+      "start": 589,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Another proposed test would be to check that allow_nan=False in the serializer raises a ValueError when attempting to serialize non-finite floats.",
+      "path": "Doc/library/json.rst",
+      "start": 160,
+      "quote": "If *allow_nan* is false (default: ``True``), then it will be a :exc:`ValueError` to serialize out of range :class:`float` values (``nan``, ``inf``, ``-inf``) in strict compliance of the JSON specification. If *allow_nan* is true, their JavaScript equivalents (``NaN``, ``Infinity``, ``-Infinity``) will be used.",
+      "accepted": true
+    }
+  ],
+  "elapsed": 93.39495906897355,
+  "anchors": [
+    {
+      "file": "decoder.py",
+      "line": 341,
+      "pattern": "extra data|trailing",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "decoder.py",
+      "line": 355,
+      "pattern": "StopIteration",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "scanner.py",
+      "line": 57,
+      "pattern": "NaN|parse_constant",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": false
+    },
+    {
+      "file": "_json.c",
+      "line": 864,
+      "pattern": "parse_constant",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": false
+    },
+    {
+      "file": "_json.c",
+      "line": 367,
+      "pattern": "strict|control",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": false
+    },
+    {
+      "file": "decoder.py",
+      "line": 338,
+      "pattern": "whitespace|_w\\(",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    }
+  ],
+  "rank": 0
+}

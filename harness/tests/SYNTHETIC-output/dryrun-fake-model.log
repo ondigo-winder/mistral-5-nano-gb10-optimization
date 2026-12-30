@@ -1,0 +1,967 @@
+SELECT 1000000 999967 125
+PRIMED 1000000 0.01
+DONE 0 1.1
+OPT {'adaptive': True, 'code': True, 'recover': True, 'dedup': True}
+CODEINDEX {'rank': 0, 'label': 'mixed1M', 'seconds': 0.3227337959979195, 'files': 117, 'modes': {'python': 117, 'c': 0, 'lexical': 0}}
+CHECKED short-1000000-00 None None
+CHECKED short-1000000-01 None None
+CHECKED short-1000000-02 None None
+CHECKED short-1000000-03 None None
+CHECKED short-1000000-04 None None
+CHECKED short-1000000-05 None None
+CHECKED short-1000000-06 None None
+CHECKED short-1000000-07 None None
+CHECKED short-1000000-08 None None
+CHECKED short-1000000-09 None None
+CHECKED short-1000000-10 None None
+CHECKED short-1000000-11 None None
+CHECKED short-1000000-12 None None
+CHECKED short-1000000-13 None None
+CHECKED short-1000000-14 None None
+CHECKED short-1000000-15 None None
+CHECKED short-1000000-16 None None
+CHECKED short-1000000-17 None None
+CHECKED short-1000000-18 None None
+CHECKED short-1000000-19 None None
+CHECKED short-1000000-20 None None
+STEP long-1000000-contract 1 chapter stop 170
+STEP long-1000000-contract 10 chapter stop 159
+CHAPTER long-1000000-contract 1 306 17
+STEP long-1000000-contract 18 chapter stop 194
+STEP long-1000000-contract 20 judge stop 5
+STEP long-1000000-contract 23 chapter stop 174
+STEP long-1000000-contract 30 chapter stop 184
+CHAPTER long-1000000-contract 2 354 33
+STEP long-1000000-contract 34 chapter stop 175
+STEP long-1000000-contract 40 chapter stop 183
+STEP long-1000000-contract 46 chapter stop 180
+STEP long-1000000-contract 50 judge stop 5
+CHAPTER long-1000000-contract 3 349 50
+CHECKED long-1000000-contract checked 1009
+STEP long-1000000-code 1 chapter stop 49
+STEP long-1000000-code 6 chapter stop 26
+STEP long-1000000-code 8 chapter stop 54
+STEP long-1000000-code 10 judge stop 5
+STEP long-1000000-code 14 chapter stop 10
+STEP long-1000000-code 16 chapter stop 26
+STEP long-1000000-code 20 chapter stop 35
+CHAPTER long-1000000-code 1 240 28
+STEP long-1000000-code 29 chapter stop 34
+STEP long-1000000-code 30 judge stop 5
+STEP long-1000000-code 32 chapter stop 10
+STEP long-1000000-code 35 chapter stop 26
+STEP long-1000000-code 36 chapter stop 54
+STEP long-1000000-code 40 judge stop 5
+STEP long-1000000-code 41 chapter stop 29
+CHAPTER long-1000000-code 2 138 48
+STEP long-1000000-code 49 chapter stop 14
+STEP long-1000000-code 50 judge stop 5
+STEP long-1000000-code 52 chapter stop 16
+STEP long-1000000-code 56 chapter stop 16
+STEP long-1000000-code 57 chapter stop 1
+STEP long-1000000-code 58 chapter stop 5
+STEP long-1000000-code 59 chapter stop 29
+STEP long-1000000-code 60 judge-batch stop 28
+CHAPTER long-1000000-code 3 68 62
+CHECKED long-1000000-code review 446
+STEP long-1000000-tech 1 chapter stop 57
+STEP long-1000000-tech 7 chapter stop 57
+STEP long-1000000-tech 8 chapter stop 57
+STEP long-1000000-tech 10 judge-batch stop 14
+STEP long-1000000-tech 14 chapter stop 54
+STEP long-1000000-tech 20 judge-batch stop 28
+STEP long-1000000-tech 30 judge stop 5
+CHAPTER long-1000000-tech 1 301 30
+STEP long-1000000-tech 31 chapter stop 69
+STEP long-1000000-tech 37 chapter stop 58
+STEP long-1000000-tech 40 judge stop 5
+STEP long-1000000-tech 42 chapter stop 40
+STEP long-1000000-tech 49 chapter stop 50
+STEP long-1000000-tech 50 judge-batch stop 28
+STEP long-1000000-tech 52 chapter stop 46
+STEP long-1000000-tech 57 chapter stop 60
+STEP long-1000000-tech 60 judge stop 5
+CHAPTER long-1000000-tech 2 333 63
+STEP long-1000000-tech 64 chapter stop 58
+STEP long-1000000-tech 70 judge stop 5
+STEP long-1000000-tech 71 chapter stop 55
+STEP long-1000000-tech 74 chapter stop 34
+STEP long-1000000-tech 77 chapter stop 52
+STEP long-1000000-tech 80 judge stop 5
+STEP long-1000000-tech 85 chapter stop 69
+STEP long-1000000-tech 88 chapter stop 62
+STEP long-1000000-tech 90 judge stop 5
+STEP long-1000000-tech 93 chapter stop 58
+CHAPTER long-1000000-tech 3 338 99
+CHECKED long-1000000-tech checked 972
+STEP long-1000000-general 1 chapter stop 72
+STEP long-1000000-general 5 chapter stop 76
+STEP long-1000000-general 10 judge stop 5
+STEP long-1000000-general 12 chapter stop 84
+STEP long-1000000-general 16 chapter stop 76
+STEP long-1000000-general 20 judge stop 5
+CHAPTER long-1000000-general 1 327 20
+STEP long-1000000-general 21 chapter stop 61
+STEP long-1000000-general 28 chapter stop 68
+STEP long-1000000-general 30 judge stop 5
+STEP long-1000000-general 35 chapter stop 64
+STEP long-1000000-general 40 judge stop 5
+STEP long-1000000-general 42 chapter stop 66
+STEP long-1000000-general 50 judge-batch stop 14
+CHAPTER long-1000000-general 2 355 53
+STEP long-1000000-general 54 chapter stop 74
+STEP long-1000000-general 60 judge stop 5
+STEP long-1000000-general 62 chapter stop 78
+STEP long-1000000-general 68 chapter stop 78
+STEP long-1000000-general 70 judge stop 5
+STEP long-1000000-general 72 chapter stop 54
+CHAPTER long-1000000-general 3 296 77
+CHECKED long-1000000-general checked 978
+DONE 1 41.0
+CAPACITY 1015808 32768 1048576 length
+NATURAL 1 stop
+DONE 2 41.2
+SELECT 262144 262138 19
+PRIMED 262144 0.01
+OPT {'adaptive': True, 'code': True, 'recover': True, 'dedup': True}
+CODEINDEX {'rank': 0, 'label': 'mixed262K', 'seconds': 0.04590766099863686, 'files': 13, 'modes': {'python': 13, 'c': 0, 'lexical': 0}}
+CHECKED short-262144-00 None None
+CHECKED short-262144-01 None None
+CHECKED short-262144-02 None None
+CHECKED short-262144-03 None None
+CHECKED short-262144-04 None None
+CHECKED short-262144-05 None None
+CHECKED short-262144-06 None None
+CHECKED short-262144-07 None None
+CHECKED short-262144-08 None None
+CHECKED short-262144-09 None None
+CHECKED short-262144-10 None None
+CHECKED short-262144-11 None None
+CHECKED short-262144-12 None None
+CHECKED short-262144-13 None None
+CHECKED short-262144-14 None None
+CHECKED short-262144-15 None None
+CHECKED short-262144-16 None None
+CHECKED short-262144-17 None None
+CHECKED short-262144-18 None None
+CHECKED short-262144-19 None None
+CHECKED short-262144-20 None None
+STEP long-262144-contract 1 chapter stop 170
+STEP long-262144-contract 10 chapter stop 159
+CHAPTER long-262144-contract 1 306 17
+STEP long-262144-contract 18 chapter stop 194
+STEP long-262144-contract 20 judge stop 5
+STEP long-262144-contract 23 chapter stop 174
+STEP long-262144-contract 30 chapter stop 184
+CHAPTER long-262144-contract 2 354 33
+STEP long-262144-contract 34 chapter stop 175
+STEP long-262144-contract 40 chapter stop 183
+STEP long-262144-contract 46 chapter stop 180
+STEP long-262144-contract 50 judge stop 5
+CHAPTER long-262144-contract 3 349 50
+CHECKED long-262144-contract checked 1009
+STEP long-262144-code 1 chapter stop 49
+STEP long-262144-code 6 chapter stop 26
+STEP long-262144-code 8 chapter stop 54
+STEP long-262144-code 10 judge stop 5
+STEP long-262144-code 14 chapter stop 10
+STEP long-262144-code 16 chapter stop 26
+STEP long-262144-code 20 chapter stop 35
+CHAPTER long-262144-code 1 240 28
+STEP long-262144-code 29 chapter stop 34
+STEP long-262144-code 30 judge stop 5
+STEP long-262144-code 32 chapter stop 10
+STEP long-262144-code 35 chapter stop 26
+STEP long-262144-code 36 chapter stop 54
+STEP long-262144-code 40 judge stop 5
+STEP long-262144-code 41 chapter stop 29
+CHAPTER long-262144-code 2 115 44
+STEP long-262144-code 45 chapter stop 14
+STEP long-262144-code 48 chapter stop 16
+STEP long-262144-code 50 judge stop 5
+STEP long-262144-code 52 chapter stop 16
+STEP long-262144-code 53 chapter stop 1
+STEP long-262144-code 54 chapter stop 5
+STEP long-262144-code 55 chapter stop 29
+CHAPTER long-262144-code 3 68 58
+CHECKED long-262144-code review 423
+STEP long-262144-tech 1 chapter stop 57
+STEP long-262144-tech 7 chapter stop 57
+STEP long-262144-tech 8 chapter stop 57
+STEP long-262144-tech 10 judge-batch stop 14
+STEP long-262144-tech 14 chapter stop 54
+STEP long-262144-tech 20 judge-batch stop 28
+STEP long-262144-tech 30 judge stop 5
+CHAPTER long-262144-tech 1 301 30
+STEP long-262144-tech 31 chapter stop 69
+STEP long-262144-tech 37 chapter stop 58
+STEP long-262144-tech 40 judge stop 5
+STEP long-262144-tech 42 chapter stop 40
+STEP long-262144-tech 49 chapter stop 50
+STEP long-262144-tech 50 judge-batch stop 28
+STEP long-262144-tech 52 chapter stop 46
+STEP long-262144-tech 57 chapter stop 60
+STEP long-262144-tech 60 judge stop 5
+CHAPTER long-262144-tech 2 333 63
+STEP long-262144-tech 64 chapter stop 58
+STEP long-262144-tech 70 judge stop 5
+STEP long-262144-tech 71 chapter stop 55
+STEP long-262144-tech 74 chapter stop 34
+STEP long-262144-tech 77 chapter stop 52
+STEP long-262144-tech 80 judge stop 5
+STEP long-262144-tech 85 chapter stop 69
+STEP long-262144-tech 88 chapter stop 62
+STEP long-262144-tech 90 judge stop 5
+STEP long-262144-tech 93 chapter stop 58
+CHAPTER long-262144-tech 3 338 99
+CHECKED long-262144-tech checked 972
+STEP long-262144-general 1 chapter stop 72
+STEP long-262144-general 5 chapter stop 76
+STEP long-262144-general 10 judge stop 5
+STEP long-262144-general 12 chapter stop 84
+STEP long-262144-general 16 chapter stop 76
+STEP long-262144-general 20 judge stop 5
+CHAPTER long-262144-general 1 327 20
+STEP long-262144-general 21 chapter stop 61
+STEP long-262144-general 28 chapter stop 68
+STEP long-262144-general 30 judge stop 5
+STEP long-262144-general 35 chapter stop 64
+STEP long-262144-general 40 judge stop 5
+STEP long-262144-general 42 chapter stop 66
+STEP long-262144-general 50 judge-batch stop 14
+CHAPTER long-262144-general 2 355 53
+STEP long-262144-general 54 chapter stop 74
+STEP long-262144-general 60 judge stop 5
+STEP long-262144-general 62 chapter stop 78
+STEP long-262144-general 68 chapter stop 78
+STEP long-262144-general 70 judge stop 5
+STEP long-262144-general 72 chapter stop 54
+CHAPTER long-262144-general 3 296 77
+CHECKED long-262144-general checked 978
+DONE 3 50.8
+SELECT 1000000 999108 76
+PRIMED 1000000 0.01
+OPT {'adaptive': True, 'code': True, 'recover': True, 'dedup': True}
+CODEINDEX {'rank': 0, 'label': 'repo1M', 'seconds': 0.7642985939965001, 'files': 76, 'modes': {'python': 62, 'c': 5, 'lexical': 9}}
+STEP long-1000000-cpython 1 chapter stop 55
+STEP long-1000000-cpython 8 chapter stop 60
+STEP long-1000000-cpython 10 judge stop 5
+STEP long-1000000-cpython 13 chapter stop 40
+STEP long-1000000-cpython 17 chapter stop 37
+STEP long-1000000-cpython 20 judge stop 5
+STEP long-1000000-cpython 21 chapter stop 16
+STEP long-1000000-cpython 25 chapter stop 70
+STEP long-1000000-cpython 30 judge stop 5
+CHAPTER long-1000000-cpython 1 299 30
+STEP long-1000000-cpython 31 chapter stop 40
+STEP long-1000000-cpython 37 chapter stop 49
+STEP long-1000000-cpython 40 judge stop 5
+STEP long-1000000-cpython 42 chapter stop 51
+STEP long-1000000-cpython 47 chapter stop 43
+STEP long-1000000-cpython 50 judge stop 5
+STEP long-1000000-cpython 53 chapter stop 45
+STEP long-1000000-cpython 60 chapter stop 21
+STEP long-1000000-cpython 63 chapter stop 57
+CHAPTER long-1000000-cpython 2 299 67
+STEP long-1000000-cpython 68 chapter stop 15
+STEP long-1000000-cpython 70 chapter stop 53
+STEP long-1000000-cpython 75 chapter stop 58
+STEP long-1000000-cpython 80 judge stop 5
+STEP long-1000000-cpython 81 chapter stop 25
+STEP long-1000000-cpython 86 chapter stop 55
+STEP long-1000000-cpython 89 chapter stop 59
+STEP long-1000000-cpython 90 judge stop 5
+STEP long-1000000-cpython 95 chapter stop 1
+STEP long-1000000-cpython 96 chapter stop 42
+STEP long-1000000-cpython 100 judge stop 5
+CHAPTER long-1000000-cpython 3 288 102
+CHECKED long-1000000-cpython checked 886
+STEP long-1000000-django 1 chapter stop 20
+STEP long-1000000-django 4 chapter stop 52
+STEP long-1000000-django 10 judge stop 5
+STEP long-1000000-django 11 chapter stop 23
+STEP long-1000000-django 14 chapter stop 12
+STEP long-1000000-django 17 chapter stop 21
+STEP long-1000000-django 20 chapter stop 20
+STEP long-1000000-django 30 judge stop 5
+CHAPTER long-1000000-django 1 216 31
+STEP long-1000000-django 32 chapter stop 33
+STEP long-1000000-django 36 chapter stop 21
+STEP long-1000000-django 38 chapter stop 8
+STEP long-1000000-django 40 chapter stop 1
+STEP long-1000000-django 41 chapter stop 12
+STEP long-1000000-django 42 chapter stop 1
+STEP long-1000000-django 43 chapter stop 1
+STEP long-1000000-django 44 chapter stop 1
+CHAPTER long-1000000-django 2 54 46
+STEP long-1000000-django 47 chapter stop 10
+STEP long-1000000-django 50 chapter stop 11
+STEP long-1000000-django 53 chapter stop 62
+STEP long-1000000-django 58 chapter stop 12
+STEP long-1000000-django 60 judge stop 5
+STEP long-1000000-django 61 chapter stop 33
+STEP long-1000000-django 68 chapter stop 51
+STEP long-1000000-django 70 judge stop 5
+STEP long-1000000-django 73 chapter stop 1
+STEP long-1000000-django 74 chapter stop 15
+STEP long-1000000-django 78 chapter stop 47
+STEP long-1000000-django 80 judge stop 5
+STEP long-1000000-django 90 judge stop 5
+CHAPTER long-1000000-django 3 361 97
+CHECKED long-1000000-django review 631
+STEP deep-1000000-django 1 chapter stop 20
+STEP deep-1000000-django 4 chapter stop 23
+STEP deep-1000000-django 7 chapter stop 21
+STEP deep-1000000-django 10 recover stop 1
+CHAPTER deep-1000000-django 1 71 10
+STEP deep-1000000-django 11 chapter stop 52
+STEP deep-1000000-django 18 chapter stop 12
+STEP deep-1000000-django 20 judge stop 5
+STEP deep-1000000-django 21 chapter stop 20
+STEP deep-1000000-django 30 judge stop 5
+CHAPTER deep-1000000-django 2 145 31
+STEP deep-1000000-django 32 chapter stop 33
+STEP deep-1000000-django 36 chapter stop 21
+STEP deep-1000000-django 38 chapter stop 1
+STEP deep-1000000-django 39 chapter stop 12
+STEP deep-1000000-django 40 chapter stop 1
+CHAPTER deep-1000000-django 3 45 41
+STEP deep-1000000-django 42 chapter stop 8
+STEP deep-1000000-django 44 chapter stop 1
+STEP deep-1000000-django 45 chapter stop 1
+CHAPTER deep-1000000-django 4 9 46
+STEP deep-1000000-django 47 chapter stop 10
+STEP deep-1000000-django 50 chapter stop 12
+STEP deep-1000000-django 53 chapter stop 1
+CHAPTER deep-1000000-django 5 67 59
+STEP deep-1000000-django 60 chapter stop 11
+STEP deep-1000000-django 63 chapter stop 62
+STEP deep-1000000-django 68 chapter stop 33
+STEP deep-1000000-django 70 judge stop 5
+STEP deep-1000000-django 75 chapter stop 51
+STEP deep-1000000-django 80 chapter stop 15
+STEP deep-1000000-django 84 chapter stop 47
+STEP deep-1000000-django 90 judge stop 5
+STEP deep-1000000-django 100 recover stop 1
+CHAPTER deep-1000000-django 6 373 105
+CHECKED deep-1000000-django review 710
+DONE 4 99.4
+OPT {'adaptive': True, 'code': True, 'recover': True, 'dedup': True}
+CHECKED held-short-00 None None
+CHECKED held-short-01 None None
+CHECKED held-short-02 None None
+CHECKED held-short-03 None None
+CHECKED held-short-04 None None
+CHECKED held-short-05 None None
+CHECKED held-short-06 None None
+CHECKED held-short-07 None None
+CHECKED held-short-08 None None
+CHECKED held-short-09 None None
+OPT {'adaptive': True, 'code': True, 'recover': True, 'dedup': True}
+STEP held-long-p2-encoder 1 chapter stop 53
+STEP held-long-p2-encoder 8 chapter stop 23
+STEP held-long-p2-encoder 10 judge stop 5
+STEP held-long-p2-encoder 12 chapter stop 53
+STEP held-long-p2-encoder 19 chapter stop 56
+STEP held-long-p2-encoder 20 judge stop 5
+STEP held-long-p2-encoder 25 chapter stop 18
+STEP held-long-p2-encoder 27 chapter stop 43
+STEP held-long-p2-encoder 30 judge stop 5
+CHAPTER held-long-p2-encoder 1 289 35
+STEP held-long-p2-encoder 36 chapter stop 37
+STEP held-long-p2-encoder 39 chapter stop 56
+STEP held-long-p2-encoder 40 judge stop 5
+STEP held-long-p2-encoder 41 chapter stop 56
+STEP held-long-p2-encoder 48 chapter stop 43
+STEP held-long-p2-encoder 49 chapter stop 25
+STEP held-long-p2-encoder 50 judge stop 5
+CHAPTER held-long-p2-encoder 2 157 55
+STEP held-long-p2-encoder 56 chapter stop 49
+STEP held-long-p2-encoder 58 chapter stop 37
+STEP held-long-p2-encoder 60 judge stop 5
+STEP held-long-p2-encoder 61 chapter stop 49
+STEP held-long-p2-encoder 67 chapter stop 25
+STEP held-long-p2-encoder 68 chapter stop 53
+STEP held-long-p2-encoder 69 chapter stop 49
+STEP held-long-p2-encoder 70 judge stop 5
+STEP held-long-p2-encoder 71 chapter stop 53
+STEP held-long-p2-encoder 80 judge stop 5
+CHAPTER held-long-p2-encoder 3 232 85
+CHECKED held-long-p2-encoder review 678
+OPT {'adaptive': False, 'code': False, 'recover': False, 'dedup': False}
+STEP held-long-p1-encoder 1 chapter stop 53
+STEP held-long-p1-encoder 9 chapter stop 23
+STEP held-long-p1-encoder 10 judge stop 5
+STEP held-long-p1-encoder 13 chapter stop 53
+STEP held-long-p1-encoder 20 chapter stop 23
+STEP held-long-p1-encoder 21 chapter stop 53
+STEP held-long-p1-encoder 22 chapter stop 34
+CHAPTER held-long-p1-encoder 1 165 24
+STEP held-long-p1-encoder 25 chapter stop 37
+STEP held-long-p1-encoder 30 judge stop 5
+STEP held-long-p1-encoder 32 chapter stop 56
+STEP held-long-p1-encoder 34 chapter stop 56
+STEP held-long-p1-encoder 40 judge stop 5
+STEP held-long-p1-encoder 41 chapter stop 63
+STEP held-long-p1-encoder 48 chapter stop 53
+STEP held-long-p1-encoder 50 chapter stop 53
+CHAPTER held-long-p1-encoder 2 188 50
+STEP held-long-p1-encoder 51 chapter stop 49
+STEP held-long-p1-encoder 56 chapter stop 37
+STEP held-long-p1-encoder 60 judge stop 5
+STEP held-long-p1-encoder 63 chapter stop 49
+STEP held-long-p1-encoder 70 chapter stop 25
+STEP held-long-p1-encoder 71 chapter stop 53
+STEP held-long-p1-encoder 72 chapter stop 49
+STEP held-long-p1-encoder 74 chapter stop 56
+STEP held-long-p1-encoder 75 chapter stop 43
+STEP held-long-p1-encoder 80 judge stop 5
+STEP held-long-p1-encoder 82 chapter stop 53
+CHAPTER held-long-p1-encoder 3 232 85
+CHECKED held-long-p1-encoder review 585
+DONE 5 129.3
+OPT {'adaptive': False, 'code': False, 'recover': False, 'dedup': False}
+STEP ab-off-cpython 1 chapter stop 55
+STEP ab-off-cpython 8 chapter stop 60
+STEP ab-off-cpython 10 judge stop 5
+STEP ab-off-cpython 16 chapter stop 55
+STEP ab-off-cpython 18 chapter stop 56
+STEP ab-off-cpython 20 judge stop 5
+STEP ab-off-cpython 26 chapter stop 50
+STEP ab-off-cpython 28 chapter stop 37
+STEP ab-off-cpython 30 judge stop 5
+CHAPTER ab-off-cpython 1 233 32
+STEP ab-off-cpython 33 chapter stop 40
+STEP ab-off-cpython 40 chapter stop 49
+STEP ab-off-cpython 47 chapter stop 51
+STEP ab-off-cpython 50 judge stop 5
+STEP ab-off-cpython 54 chapter stop 51
+STEP ab-off-cpython 60 judge stop 5
+STEP ab-off-cpython 61 chapter stop 45
+STEP ab-off-cpython 68 chapter stop 30
+STEP ab-off-cpython 70 judge stop 5
+CHAPTER ab-off-cpython 2 300 72
+STEP ab-off-cpython 73 chapter stop 15
+STEP ab-off-cpython 75 chapter stop 53
+STEP ab-off-cpython 80 judge stop 5
+STEP ab-off-cpython 82 chapter stop 58
+STEP ab-off-cpython 89 chapter stop 5
+STEP ab-off-cpython 90 judge stop 5
+STEP ab-off-cpython 91 chapter stop 55
+STEP ab-off-cpython 94 chapter stop 59
+STEP ab-off-cpython 100 judge stop 5
+STEP ab-off-cpython 101 chapter stop 19
+STEP ab-off-cpython 105 chapter stop 53
+STEP ab-off-cpython 106 chapter stop 69
+CHAPTER ab-off-cpython 3 260 108
+CHECKED ab-off-cpython review 793
+OPT {'adaptive': False, 'code': False, 'recover': False, 'dedup': False}
+STEP ab-off-django 1 chapter stop 20
+STEP ab-off-django 4 chapter stop 52
+STEP ab-off-django 10 judge stop 5
+STEP ab-off-django 11 chapter stop 63
+STEP ab-off-django 18 chapter stop 33
+STEP ab-off-django 20 chapter stop 40
+STEP ab-off-django 27 chapter stop 50
+CHAPTER ab-off-django 1 202 27
+STEP ab-off-django 28 chapter stop 33
+STEP ab-off-django 30 judge stop 5
+STEP ab-off-django 34 chapter stop 21
+STEP ab-off-django 36 chapter stop 8
+STEP ab-off-django 38 chapter stop 50
+STEP ab-off-django 40 judge stop 5
+STEP ab-off-django 44 chapter stop 12
+STEP ab-off-django 46 chapter stop 1
+STEP ab-off-django 47 chapter stop 34
+STEP ab-off-django 50 judge stop 5
+STEP ab-off-django 52 chapter stop 42
+STEP ab-off-django 56 chapter stop 1
+CHAPTER ab-off-django 2 177 56
+STEP ab-off-django 57 chapter stop 10
+STEP ab-off-django 60 chapter stop 11
+STEP ab-off-django 63 chapter stop 62
+STEP ab-off-django 70 chapter stop 12
+STEP ab-off-django 72 chapter stop 17
+STEP ab-off-django 75 chapter stop 51
+STEP ab-off-django 80 judge stop 5
+STEP ab-off-django 81 chapter stop 10
+STEP ab-off-django 82 chapter stop 28
+STEP ab-off-django 87 chapter stop 47
+STEP ab-off-django 90 judge stop 5
+CHAPTER ab-off-django 3 238 93
+CHECKED ab-off-django review 617
+OPT {'adaptive': False, 'code': False, 'recover': False, 'dedup': False}
+STEP ab-off-deep 1 chapter stop 20
+STEP ab-off-deep 4 chapter stop 63
+STEP ab-off-deep 10 judge stop 5
+STEP ab-off-deep 11 chapter stop 40
+CHAPTER ab-off-deep 1 137 17
+STEP ab-off-deep 18 chapter stop 52
+STEP ab-off-deep 20 judge stop 5
+STEP ab-off-deep 25 chapter stop 33
+STEP ab-off-deep 27 chapter stop 50
+CHAPTER ab-off-deep 2 65 27
+STEP ab-off-deep 28 chapter stop 33
+STEP ab-off-deep 30 judge stop 5
+STEP ab-off-deep 34 chapter stop 21
+STEP ab-off-deep 36 chapter stop 50
+STEP ab-off-deep 40 judge stop 5
+STEP ab-off-deep 42 chapter stop 12
+STEP ab-off-deep 44 chapter stop 34
+STEP ab-off-deep 49 chapter stop 42
+STEP ab-off-deep 50 judge stop 5
+CHAPTER ab-off-deep 3 168 52
+STEP ab-off-deep 53 chapter stop 8
+STEP ab-off-deep 55 chapter stop 1
+STEP ab-off-deep 56 chapter stop 1
+CHAPTER ab-off-deep 4 9 56
+STEP ab-off-deep 57 chapter stop 10
+STEP ab-off-deep 60 chapter stop 12
+STEP ab-off-deep 62 chapter stop 10
+CHAPTER ab-off-deep 5 20 62
+STEP ab-off-deep 63 chapter stop 11
+STEP ab-off-deep 66 chapter stop 62
+STEP ab-off-deep 70 judge stop 5
+STEP ab-off-deep 73 chapter stop 17
+STEP ab-off-deep 76 chapter stop 51
+STEP ab-off-deep 80 judge stop 5
+STEP ab-off-deep 82 chapter stop 28
+STEP ab-off-deep 87 chapter stop 47
+STEP ab-off-deep 90 judge stop 5
+CHAPTER ab-off-deep 6 218 93
+CHECKED ab-off-deep review 617
+OPT {'adaptive': False, 'code': True, 'recover': True, 'dedup': True}
+STEP ab-no-adaptive-cpython 1 chapter stop 55
+STEP ab-no-adaptive-cpython 8 chapter stop 60
+STEP ab-no-adaptive-cpython 10 judge stop 5
+STEP ab-no-adaptive-cpython 16 chapter stop 40
+STEP ab-no-adaptive-cpython 20 judge stop 5
+STEP ab-no-adaptive-cpython 23 chapter stop 37
+STEP ab-no-adaptive-cpython 29 chapter stop 16
+STEP ab-no-adaptive-cpython 30 judge stop 5
+STEP ab-no-adaptive-cpython 34 chapter stop 70
+STEP ab-no-adaptive-cpython 40 judge stop 5
+CHAPTER ab-no-adaptive-cpython 1 299 42
+STEP ab-no-adaptive-cpython 43 chapter stop 40
+STEP ab-no-adaptive-cpython 49 chapter stop 49
+STEP ab-no-adaptive-cpython 50 judge stop 5
+STEP ab-no-adaptive-cpython 56 chapter stop 51
+STEP ab-no-adaptive-cpython 60 judge stop 5
+STEP ab-no-adaptive-cpython 63 chapter stop 43
+STEP ab-no-adaptive-cpython 69 chapter stop 45
+STEP ab-no-adaptive-cpython 70 judge stop 5
+STEP ab-no-adaptive-cpython 76 chapter stop 21
+STEP ab-no-adaptive-cpython 80 chapter stop 57
+CHAPTER ab-no-adaptive-cpython 2 308 84
+STEP ab-no-adaptive-cpython 85 chapter stop 15
+STEP ab-no-adaptive-cpython 87 chapter stop 53
+STEP ab-no-adaptive-cpython 90 judge stop 5
+STEP ab-no-adaptive-cpython 94 chapter stop 58
+STEP ab-no-adaptive-cpython 100 judge stop 5
+STEP ab-no-adaptive-cpython 101 chapter stop 25
+STEP ab-no-adaptive-cpython 106 chapter stop 55
+STEP ab-no-adaptive-cpython 109 chapter stop 59
+STEP ab-no-adaptive-cpython 110 judge stop 5
+STEP ab-no-adaptive-cpython 116 chapter stop 1
+STEP ab-no-adaptive-cpython 117 chapter stop 42
+STEP ab-no-adaptive-cpython 120 judge stop 5
+CHAPTER ab-no-adaptive-cpython 3 288 123
+CHECKED ab-no-adaptive-cpython checked 895
+OPT {'adaptive': False, 'code': True, 'recover': True, 'dedup': True}
+STEP ab-no-adaptive-django 1 chapter stop 20
+STEP ab-no-adaptive-django 4 chapter stop 52
+STEP ab-no-adaptive-django 10 judge stop 5
+STEP ab-no-adaptive-django 11 chapter stop 23
+STEP ab-no-adaptive-django 14 chapter stop 12
+STEP ab-no-adaptive-django 17 chapter stop 21
+STEP ab-no-adaptive-django 20 judge stop 5
+STEP ab-no-adaptive-django 21 chapter stop 20
+STEP ab-no-adaptive-django 30 recover stop 19
+CHAPTER ab-no-adaptive-django 1 216 32
+STEP ab-no-adaptive-django 33 chapter stop 33
+STEP ab-no-adaptive-django 39 chapter stop 21
+STEP ab-no-adaptive-django 40 judge stop 5
+STEP ab-no-adaptive-django 41 chapter stop 8
+STEP ab-no-adaptive-django 43 chapter stop 1
+STEP ab-no-adaptive-django 44 chapter stop 12
+STEP ab-no-adaptive-django 45 chapter stop 1
+STEP ab-no-adaptive-django 46 chapter stop 1
+STEP ab-no-adaptive-django 47 chapter stop 1
+CHAPTER ab-no-adaptive-django 2 54 49
+STEP ab-no-adaptive-django 50 chapter stop 10
+STEP ab-no-adaptive-django 53 chapter stop 11
+STEP ab-no-adaptive-django 56 chapter stop 62
+STEP ab-no-adaptive-django 60 judge stop 5
+STEP ab-no-adaptive-django 63 chapter stop 12
+STEP ab-no-adaptive-django 66 chapter stop 33
+STEP ab-no-adaptive-django 70 judge stop 5
+STEP ab-no-adaptive-django 73 chapter stop 51
+STEP ab-no-adaptive-django 78 chapter stop 1
+STEP ab-no-adaptive-django 79 chapter stop 15
+STEP ab-no-adaptive-django 80 judge stop 5
+STEP ab-no-adaptive-django 83 chapter stop 47
+STEP ab-no-adaptive-django 90 judge stop 5
+STEP ab-no-adaptive-django 100 judge stop 5
+CHAPTER ab-no-adaptive-django 3 361 103
+CHECKED ab-no-adaptive-django review 631
+OPT {'adaptive': True, 'code': False, 'recover': True, 'dedup': True}
+STEP ab-no-code-cpython 1 chapter stop 55
+STEP ab-no-code-cpython 8 chapter stop 60
+STEP ab-no-code-cpython 10 judge stop 5
+STEP ab-no-code-cpython 13 chapter stop 40
+STEP ab-no-code-cpython 17 chapter stop 56
+STEP ab-no-code-cpython 20 judge stop 5
+STEP ab-no-code-cpython 22 chapter stop 60
+CHAPTER ab-no-code-cpython 1 304 27
+STEP ab-no-code-cpython 28 chapter stop 40
+STEP ab-no-code-cpython 30 judge stop 5
+STEP ab-no-code-cpython 35 chapter stop 49
+STEP ab-no-code-cpython 40 chapter stop 51
+STEP ab-no-code-cpython 45 chapter stop 43
+STEP ab-no-code-cpython 50 judge stop 5
+STEP ab-no-code-cpython 51 chapter stop 45
+STEP ab-no-code-cpython 58 chapter stop 30
+STEP ab-no-code-cpython 60 judge stop 5
+STEP ab-no-code-cpython 62 chapter stop 57
+CHAPTER ab-no-code-cpython 2 315 66
+STEP ab-no-code-cpython 67 chapter stop 15
+STEP ab-no-code-cpython 69 chapter stop 53
+STEP ab-no-code-cpython 70 judge stop 5
+STEP ab-no-code-cpython 74 chapter stop 58
+STEP ab-no-code-cpython 80 chapter stop 19
+STEP ab-no-code-cpython 84 chapter stop 55
+STEP ab-no-code-cpython 87 chapter stop 59
+STEP ab-no-code-cpython 90 judge stop 5
+STEP ab-no-code-cpython 93 chapter stop 31
+STEP ab-no-code-cpython 99 chapter stop 42
+STEP ab-no-code-cpython 100 judge stop 5
+CHAPTER ab-no-code-cpython 3 310 105
+CHECKED ab-no-code-cpython checked 929
+OPT {'adaptive': True, 'code': False, 'recover': True, 'dedup': True}
+STEP ab-no-code-django 1 chapter stop 20
+STEP ab-no-code-django 4 chapter stop 52
+STEP ab-no-code-django 10 judge stop 5
+STEP ab-no-code-django 11 chapter stop 63
+STEP ab-no-code-django 16 chapter stop 33
+STEP ab-no-code-django 18 chapter stop 40
+STEP ab-no-code-django 20 judge-batch stop 14
+STEP ab-no-code-django 24 chapter stop 19
+STEP ab-no-code-django 30 judge stop 5
+CHAPTER ab-no-code-django 1 299 34
+STEP ab-no-code-django 35 chapter stop 33
+STEP ab-no-code-django 39 chapter stop 21
+STEP ab-no-code-django 40 judge stop 5
+STEP ab-no-code-django 41 chapter stop 8
+STEP ab-no-code-django 43 chapter stop 50
+STEP ab-no-code-django 47 chapter stop 42
+STEP ab-no-code-django 48 chapter stop 1
+STEP ab-no-code-django 49 chapter stop 34
+STEP ab-no-code-django 50 judge-batch stop 21
+STEP ab-no-code-django 52 chapter stop 1
+CHAPTER ab-no-code-django 2 134 53
+STEP ab-no-code-django 54 chapter stop 10
+STEP ab-no-code-django 57 chapter stop 11
+STEP ab-no-code-django 60 chapter stop 62
+STEP ab-no-code-django 65 chapter stop 12
+STEP ab-no-code-django 68 chapter stop 28
+STEP ab-no-code-django 70 judge stop 5
+STEP ab-no-code-django 74 chapter stop 51
+STEP ab-no-code-django 79 chapter stop 1
+STEP ab-no-code-django 80 chapter stop 15
+STEP ab-no-code-django 84 chapter stop 47
+STEP ab-no-code-django 90 judge stop 5
+STEP ab-no-code-django 100 judge stop 5
+CHAPTER ab-no-code-django 3 360 102
+CHECKED ab-no-code-django review 793
+OPT {'adaptive': True, 'code': True, 'recover': False, 'dedup': True}
+STEP ab-no-recover-cpython 1 chapter stop 55
+STEP ab-no-recover-cpython 8 chapter stop 60
+STEP ab-no-recover-cpython 10 judge stop 5
+STEP ab-no-recover-cpython 13 chapter stop 55
+STEP ab-no-recover-cpython 15 chapter stop 56
+STEP ab-no-recover-cpython 20 judge stop 5
+STEP ab-no-recover-cpython 21 chapter stop 40
+STEP ab-no-recover-cpython 25 chapter stop 37
+CHAPTER ab-no-recover-cpython 1 285 28
+STEP ab-no-recover-cpython 29 chapter stop 40
+STEP ab-no-recover-cpython 30 judge stop 5
+STEP ab-no-recover-cpython 36 chapter stop 49
+STEP ab-no-recover-cpython 40 judge stop 5
+STEP ab-no-recover-cpython 41 chapter stop 51
+STEP ab-no-recover-cpython 46 chapter stop 43
+STEP ab-no-recover-cpython 50 judge stop 5
+STEP ab-no-recover-cpython 52 chapter stop 45
+STEP ab-no-recover-cpython 59 chapter stop 51
+STEP ab-no-recover-cpython 60 chapter stop 45
+CHAPTER ab-no-recover-cpython 2 298 66
+STEP ab-no-recover-cpython 67 chapter stop 15
+STEP ab-no-recover-cpython 69 chapter stop 53
+STEP ab-no-recover-cpython 70 judge stop 5
+STEP ab-no-recover-cpython 74 chapter stop 58
+STEP ab-no-recover-cpython 80 chapter stop 1
+STEP ab-no-recover-cpython 81 chapter stop 55
+STEP ab-no-recover-cpython 84 chapter stop 59
+STEP ab-no-recover-cpython 90 chapter stop 25
+STEP ab-no-recover-cpython 95 chapter stop 53
+STEP ab-no-recover-cpython 96 chapter stop 69
+CHAPTER ab-no-recover-cpython 3 254 97
+CHECKED ab-no-recover-cpython review 837
+OPT {'adaptive': True, 'code': True, 'recover': False, 'dedup': True}
+STEP ab-no-recover-django 1 chapter stop 20
+STEP ab-no-recover-django 4 chapter stop 52
+STEP ab-no-recover-django 10 judge stop 5
+STEP ab-no-recover-django 11 chapter stop 23
+STEP ab-no-recover-django 14 chapter stop 40
+STEP ab-no-recover-django 16 chapter stop 21
+STEP ab-no-recover-django 19 chapter stop 12
+STEP ab-no-recover-django 20 judge stop 5
+CHAPTER ab-no-recover-django 1 150 21
+STEP ab-no-recover-django 22 chapter stop 33
+STEP ab-no-recover-django 26 chapter stop 21
+STEP ab-no-recover-django 27 chapter stop 8
+STEP ab-no-recover-django 29 chapter stop 33
+STEP ab-no-recover-django 30 chapter stop 12
+STEP ab-no-recover-django 31 chapter stop 8
+STEP ab-no-recover-django 32 chapter stop 1
+STEP ab-no-recover-django 33 chapter stop 42
+STEP ab-no-recover-django 37 chapter stop 1
+CHAPTER ab-no-recover-django 2 82 37
+STEP ab-no-recover-django 38 chapter stop 10
+STEP ab-no-recover-django 40 judge stop 5
+STEP ab-no-recover-django 41 chapter stop 11
+STEP ab-no-recover-django 44 chapter stop 62
+STEP ab-no-recover-django 49 chapter stop 12
+STEP ab-no-recover-django 50 judge stop 5
+STEP ab-no-recover-django 52 chapter stop 22
+STEP ab-no-recover-django 55 chapter stop 51
+STEP ab-no-recover-django 60 judge stop 5
+STEP ab-no-recover-django 61 chapter stop 10
+STEP ab-no-recover-django 62 chapter stop 33
+STEP ab-no-recover-django 68 chapter stop 47
+STEP ab-no-recover-django 70 judge stop 5
+CHAPTER ab-no-recover-django 3 244 72
+CHECKED ab-no-recover-django review 476
+OPT {'adaptive': True, 'code': True, 'recover': False, 'dedup': True}
+STEP ab-no-recover-deep 1 chapter stop 20
+STEP ab-no-recover-deep 4 chapter stop 23
+STEP ab-no-recover-deep 7 chapter stop 21
+CHAPTER ab-no-recover-deep 1 71 9
+STEP ab-no-recover-deep 10 chapter stop 52
+STEP ab-no-recover-deep 17 chapter stop 40
+STEP ab-no-recover-deep 19 chapter stop 12
+STEP ab-no-recover-deep 20 judge stop 5
+CHAPTER ab-no-recover-deep 2 79 21
+STEP ab-no-recover-deep 22 chapter stop 33
+STEP ab-no-recover-deep 26 chapter stop 21
+STEP ab-no-recover-deep 27 chapter stop 33
+STEP ab-no-recover-deep 28 chapter stop 12
+STEP ab-no-recover-deep 29 chapter stop 1
+STEP ab-no-recover-deep 30 chapter stop 42
+CHAPTER ab-no-recover-deep 3 73 33
+STEP ab-no-recover-deep 34 chapter stop 8
+STEP ab-no-recover-deep 36 chapter stop 8
+STEP ab-no-recover-deep 37 chapter stop 1
+CHAPTER ab-no-recover-deep 4 9 37
+STEP ab-no-recover-deep 38 chapter stop 10
+STEP ab-no-recover-deep 40 judge stop 5
+STEP ab-no-recover-deep 41 chapter stop 12
+STEP ab-no-recover-deep 44 chapter stop 10
+CHAPTER ab-no-recover-deep 5 26 44
+STEP ab-no-recover-deep 45 chapter stop 11
+STEP ab-no-recover-deep 48 chapter stop 62
+STEP ab-no-recover-deep 50 judge stop 5
+STEP ab-no-recover-deep 53 chapter stop 22
+STEP ab-no-recover-deep 56 chapter stop 51
+STEP ab-no-recover-deep 60 judge stop 5
+STEP ab-no-recover-deep 62 chapter stop 33
+STEP ab-no-recover-deep 68 chapter stop 47
+STEP ab-no-recover-deep 70 judge stop 5
+CHAPTER ab-no-recover-deep 6 218 72
+CHECKED ab-no-recover-deep review 476
+OPT {'adaptive': True, 'code': True, 'recover': True, 'dedup': False}
+STEP ab-no-dedup-cpython 1 chapter stop 55
+STEP ab-no-dedup-cpython 8 chapter stop 60
+STEP ab-no-dedup-cpython 10 judge stop 5
+STEP ab-no-dedup-cpython 13 chapter stop 40
+STEP ab-no-dedup-cpython 17 chapter stop 37
+STEP ab-no-dedup-cpython 20 judge stop 5
+STEP ab-no-dedup-cpython 21 chapter stop 16
+STEP ab-no-dedup-cpython 25 chapter stop 70
+STEP ab-no-dedup-cpython 30 judge stop 5
+CHAPTER ab-no-dedup-cpython 1 299 30
+STEP ab-no-dedup-cpython 31 chapter stop 40
+STEP ab-no-dedup-cpython 38 chapter stop 49
+STEP ab-no-dedup-cpython 40 judge-batch stop 21
+STEP ab-no-dedup-cpython 43 chapter stop 51
+STEP ab-no-dedup-cpython 48 chapter stop 43
+STEP ab-no-dedup-cpython 50 judge stop 5
+STEP ab-no-dedup-cpython 54 chapter stop 45
+STEP ab-no-dedup-cpython 60 judge stop 5
+STEP ab-no-dedup-cpython 61 chapter stop 21
+STEP ab-no-dedup-cpython 64 chapter stop 57
+CHAPTER ab-no-dedup-cpython 2 314 68
+STEP ab-no-dedup-cpython 69 chapter stop 15
+STEP ab-no-dedup-cpython 70 judge stop 5
+STEP ab-no-dedup-cpython 71 chapter stop 53
+STEP ab-no-dedup-cpython 76 chapter stop 58
+STEP ab-no-dedup-cpython 80 judge stop 5
+STEP ab-no-dedup-cpython 82 chapter stop 25
+STEP ab-no-dedup-cpython 87 chapter stop 55
+STEP ab-no-dedup-cpython 90 chapter stop 59
+STEP ab-no-dedup-cpython 96 chapter stop 1
+STEP ab-no-dedup-cpython 97 chapter stop 42
+STEP ab-no-dedup-cpython 100 judge stop 5
+CHAPTER ab-no-dedup-cpython 3 288 103
+CHECKED ab-no-dedup-cpython checked 901
+OPT {'adaptive': True, 'code': True, 'recover': True, 'dedup': False}
+STEP ab-no-dedup-django 1 chapter stop 20
+STEP ab-no-dedup-django 4 chapter stop 52
+STEP ab-no-dedup-django 10 judge stop 5
+STEP ab-no-dedup-django 11 chapter stop 23
+STEP ab-no-dedup-django 14 chapter stop 12
+STEP ab-no-dedup-django 17 chapter stop 21
+STEP ab-no-dedup-django 20 chapter stop 20
+STEP ab-no-dedup-django 30 judge stop 5
+CHAPTER ab-no-dedup-django 1 216 31
+STEP ab-no-dedup-django 32 chapter stop 33
+STEP ab-no-dedup-django 36 chapter stop 21
+STEP ab-no-dedup-django 38 chapter stop 8
+STEP ab-no-dedup-django 40 chapter stop 1
+STEP ab-no-dedup-django 41 chapter stop 12
+STEP ab-no-dedup-django 42 chapter stop 1
+STEP ab-no-dedup-django 43 chapter stop 1
+STEP ab-no-dedup-django 44 chapter stop 1
+CHAPTER ab-no-dedup-django 2 54 46
+STEP ab-no-dedup-django 47 chapter stop 10
+STEP ab-no-dedup-django 50 chapter stop 11
+STEP ab-no-dedup-django 53 chapter stop 62
+STEP ab-no-dedup-django 58 chapter stop 12
+STEP ab-no-dedup-django 60 chapter stop 33
+STEP ab-no-dedup-django 67 chapter stop 51
+STEP ab-no-dedup-django 70 judge stop 5
+STEP ab-no-dedup-django 72 chapter stop 1
+STEP ab-no-dedup-django 73 chapter stop 15
+STEP ab-no-dedup-django 77 chapter stop 47
+STEP ab-no-dedup-django 80 judge stop 5
+STEP ab-no-dedup-django 90 judge stop 5
+CHAPTER ab-no-dedup-django 3 361 96
+CHECKED ab-no-dedup-django review 631
+OPT {'adaptive': True, 'code': True, 'recover': True, 'dedup': False}
+STEP ab-no-dedup-deep 1 chapter stop 20
+STEP ab-no-dedup-deep 4 chapter stop 23
+STEP ab-no-dedup-deep 7 chapter stop 21
+STEP ab-no-dedup-deep 10 recover stop 1
+CHAPTER ab-no-dedup-deep 1 71 10
+STEP ab-no-dedup-deep 11 chapter stop 52
+STEP ab-no-dedup-deep 18 chapter stop 12
+STEP ab-no-dedup-deep 20 judge stop 5
+STEP ab-no-dedup-deep 21 chapter stop 20
+STEP ab-no-dedup-deep 30 judge stop 5
+CHAPTER ab-no-dedup-deep 2 145 31
+STEP ab-no-dedup-deep 32 chapter stop 33
+STEP ab-no-dedup-deep 36 chapter stop 21
+STEP ab-no-dedup-deep 38 chapter stop 1
+STEP ab-no-dedup-deep 39 chapter stop 12
+STEP ab-no-dedup-deep 40 chapter stop 1
+CHAPTER ab-no-dedup-deep 3 45 41
+STEP ab-no-dedup-deep 42 chapter stop 8
+STEP ab-no-dedup-deep 44 chapter stop 1
+STEP ab-no-dedup-deep 45 chapter stop 1
+CHAPTER ab-no-dedup-deep 4 9 46
+STEP ab-no-dedup-deep 47 chapter stop 10
+STEP ab-no-dedup-deep 50 chapter stop 12
+STEP ab-no-dedup-deep 52 chapter stop 1
+CHAPTER ab-no-dedup-deep 5 61 58
+STEP ab-no-dedup-deep 59 chapter stop 11
+STEP ab-no-dedup-deep 60 judge stop 5
+STEP ab-no-dedup-deep 62 chapter stop 62
+STEP ab-no-dedup-deep 67 chapter stop 33
+STEP ab-no-dedup-deep 70 judge stop 5
+STEP ab-no-dedup-deep 74 chapter stop 51
+STEP ab-no-dedup-deep 79 chapter stop 15
+STEP ab-no-dedup-deep 80 judge stop 5
+STEP ab-no-dedup-deep 83 chapter stop 47
+STEP ab-no-dedup-deep 90 judge stop 5
+STEP ab-no-dedup-deep 100 recover stop 42
+CHAPTER ab-no-dedup-deep 6 373 104
+CHECKED ab-no-dedup-deep review 704
+DONE 6 336.0
+OPT {'adaptive': True, 'code': True, 'recover': True, 'dedup': True}
+CODEINDEX {'rank': 0, 'label': 'sweep16384', 'seconds': 0.008175757997378241, 'files': 4, 'modes': {'python': 4, 'c': 0, 'lexical': 0}}
+SWEEP 16384 0.01 0.01 50.0
+CODEINDEX {'rank': 0, 'label': 'sweep65536', 'seconds': 0.015461633003724273, 'files': 7, 'modes': {'python': 7, 'c': 0, 'lexical': 0}}
+SWEEP 65536 0.01 0.01 50.0
+CODEINDEX {'rank': 0, 'label': 'sweep524288', 'seconds': 0.33016234500246355, 'files': 22, 'modes': {'python': 22, 'c': 0, 'lexical': 0}}
+SWEEP 524288 0.01 0.01 50.0
+DONE 7 338.9
+OVER rejected: ValueError: over window
+DONE 8 339.0
+REPRIMED 0.01
+OPT {'adaptive': True, 'code': True, 'recover': True, 'dedup': True}
+CHECKED cacheA-short-1000000-00 None None
+CHECKED cacheA-short-1000000-01 None None
+CHECKED cacheA-short-1000000-02 None None
+CHECKED cacheA-short-1000000-03 None None
+CHECKED cacheA-short-1000000-04 None None
+CHECKED cacheA-short-1000000-05 None None
+CHECKED cacheA-short-1000000-06 None None
+CHECKED cacheA-short-1000000-07 None None
+CHECKED cacheA-short-1000000-08 None None
+CHECKED cacheA-short-1000000-09 None None
+CHECKED cacheA-short-1000000-10 None None
+CHECKED cacheA-short-1000000-11 None None
+CHECKED cacheA-short-1000000-12 None None
+CHECKED cacheA-short-1000000-13 None None
+CHECKED cacheA-short-1000000-14 None None
+CHECKED cacheA-short-1000000-15 None None
+CHECKED cacheA-short-1000000-16 None None
+CHECKED cacheA-short-1000000-17 None None
+CHECKED cacheA-short-1000000-18 None None
+CHECKED cacheA-short-1000000-19 None None
+CHECKED cacheA-short-1000000-20 None None
+OPT {'adaptive': True, 'code': True, 'recover': True, 'dedup': True}
+CHECKED cacheB-short-1000000-00 None None
+CHECKED cacheB-short-1000000-01 None None
+CHECKED cacheB-short-1000000-02 None None
+CHECKED cacheB-short-1000000-03 None None
+CHECKED cacheB-short-1000000-04 None None
+CHECKED cacheB-short-1000000-05 None None
+CHECKED cacheB-short-1000000-06 None None
+CHECKED cacheB-short-1000000-07 None None
+CHECKED cacheB-short-1000000-08 None None
+CHECKED cacheB-short-1000000-09 None None
+CHECKED cacheB-short-1000000-10 None None
+CHECKED cacheB-short-1000000-11 None None
+CHECKED cacheB-short-1000000-12 None None
+CHECKED cacheB-short-1000000-13 None None
+CHECKED cacheB-short-1000000-14 None None
+CHECKED cacheB-short-1000000-15 None None
+CHECKED cacheB-short-1000000-16 None None
+CHECKED cacheB-short-1000000-17 None None
+CHECKED cacheB-short-1000000-18 None None
+CHECKED cacheB-short-1000000-19 None None
+CHECKED cacheB-short-1000000-20 None None
+OPT {'adaptive': False, 'code': False, 'recover': False, 'dedup': False}
+CHECKED cacheC-short-1000000-00 None None
+CHECKED cacheC-short-1000000-01 None None
+CHECKED cacheC-short-1000000-02 None None
+CHECKED cacheC-short-1000000-03 None None
+CHECKED cacheC-short-1000000-04 None None
+CHECKED cacheC-short-1000000-05 None None
+CHECKED cacheC-short-1000000-06 None None
+CHECKED cacheC-short-1000000-07 None None
+CHECKED cacheC-short-1000000-08 None None
+CHECKED cacheC-short-1000000-09 None None
+CHECKED cacheC-short-1000000-10 None None
+CHECKED cacheC-short-1000000-11 None None
+CHECKED cacheC-short-1000000-12 None None
+CHECKED cacheC-short-1000000-13 None None
+CHECKED cacheC-short-1000000-14 None None
+CHECKED cacheC-short-1000000-15 None None
+CHECKED cacheC-short-1000000-16 None None
+CHECKED cacheC-short-1000000-17 None None
+CHECKED cacheC-short-1000000-18 None None
+CHECKED cacheC-short-1000000-19 None None
+CHECKED cacheC-short-1000000-20 None None
+DONE 9 358.6
+['ab-no-adaptive-cpython.json', 'ab-no-adaptive-django.json', 'ab-no-code-cpython.json', 'ab-no-code-django.json', 'ab-no-dedup-cpython.json', 'ab-no-dedup-deep.json', 'ab-no-dedup-django.json', 'ab-no-recover-cpython.json', 'ab-no-recover-deep.json', 'ab-no-recover-django.json', 'ab-off-cpython.json', 'ab-off-deep.json', 'ab-off-django.json', 'cacheA-short-1000000-00.json', 'cacheA-short-1000000-01.json', 'cacheA-short-1000000-02.json', 'cacheA-short-1000000-03.json', 'cacheA-short-1000000-04.json', 'cacheA-short-1000000-05.json', 'cacheA-short-1000000-06.json', 'cacheA-short-1000000-07.json', 'cacheA-short-1000000-08.json', 'cacheA-short-1000000-09.json', 'cacheA-short-1000000-10.json', 'cacheA-short-1000000-11.json', 'cacheA-short-1000000-12.json', 'cacheA-short-1000000-13.json', 'cacheA-short-1000000-14.json', 'cacheA-short-1000000-15.json', 'cacheA-short-1000000-16.json', 'cacheA-short-1000000-17.json', 'cacheA-short-1000000-18.json', 'cacheA-short-1000000-19.json', 'cacheA-short-1000000-20.json', 'cacheB-short-1000000-00.json', 'cacheB-short-1000000-01.json', 'cacheB-short-1000000-02.json', 'cacheB-short-1000000-03.json', 'cacheB-short-1000000-04.json', 'cacheB-short-1000000-05.json', 'cacheB-short-1000000-06.json', 'cacheB-short-1000000-07.json', 'cacheB-short-1000000-08.json', 'cacheB-short-1000000-09.json', 'cacheB-short-1000000-10.json', 'cacheB-short-1000000-11.json', 'cacheB-short-1000000-12.json', 'cacheB-short-1000000-13.json', 'cacheB-short-1000000-14.json', 'cacheB-short-1000000-15.json', 'cacheB-short-1000000-16.json', 'cacheB-short-1000000-17.json', 'cacheB-short-1000000-18.json', 'cacheB-short-1000000-19.json', 'cacheB-short-1000000-20.json', 'cacheC-short-1000000-00.json', 'cacheC-short-1000000-01.json', 'cacheC-short-1000000-02.json', 'cacheC-short-1000000-03.json', 'cacheC-short-1000000-04.json', 'cacheC-short-1000000-05.json', 'cacheC-short-1000000-06.json', 'cacheC-short-1000000-07.json', 'cacheC-short-1000000-08.json', 'cacheC-short-1000000-09.json', 'cacheC-short-1000000-10.json', 'cacheC-short-1000000-11.json', 'cacheC-short-1000000-12.json', 'cacheC-short-1000000-13.json', 'cacheC-short-1000000-14.json', 'cacheC-short-1000000-15.json', 'cacheC-short-1000000-16.json', 'cacheC-short-1000000-17.json', 'cacheC-short-1000000-18.json', 'cacheC-short-1000000-19.json', 'cacheC-short-1000000-20.json', 'capacity-forced.json', 'capacity-over.json', 'codeindex-mixed1M.json', 'codeindex-mixed262K.json', 'codeindex-repo1M.json', 'codeindex-sweep16384.json', 'codeindex-sweep524288.json', 'codeindex-sweep65536.json', 'codeprime1000000.json', 'deep-1000000-django.json', 'held-long-p1-encoder.json', 'held-long-p2-encoder.json', 'held-short-00.json', 'held-short-01.json', 'held-short-02.json', 'held-short-03.json', 'held-short-04.json', 'held-short-05.json', 'held-short-06.json', 'held-short-07.json', 'held-short-08.json', 'held-short-09.json', 'long-1000000-code.json', 'long-1000000-contract.json', 'long-1000000-cpython.json', 'long-1000000-django.json', 'long-1000000-general.json', 'long-1000000-tech.json', 'long-262144-code.json', 'long-262144-contract.json', 'long-262144-general.json', 'long-262144-tech.json', 'natural-output.json', 'prime1000000.json', 'prime262144.json', 'reprime1000000.json', 'short-1000000-00.json', 'short-1000000-01.json', 'short-1000000-02.json', 'short-1000000-03.json', 'short-1000000-04.json', 'short-1000000-05.json', 'short-1000000-06.json', 'short-1000000-07.json', 'short-1000000-08.json', 'short-1000000-09.json', 'short-1000000-10.json', 'short-1000000-11.json', 'short-1000000-12.json', 'short-1000000-13.json', 'short-1000000-14.json', 'short-1000000-15.json', 'short-1000000-16.json', 'short-1000000-17.json', 'short-1000000-18.json', 'short-1000000-19.json', 'short-1000000-20.json', 'short-262144-00.json', 'short-262144-01.json', 'short-262144-02.json', 'short-262144-03.json', 'short-262144-04.json', 'short-262144-05.json', 'short-262144-06.json', 'short-262144-07.json', 'short-262144-08.json', 'short-262144-09.json', 'short-262144-10.json', 'short-262144-11.json', 'short-262144-12.json', 'short-262144-13.json', 'short-262144-14.json', 'short-262144-15.json', 'short-262144-16.json', 'short-262144-17.json', 'short-262144-18.json', 'short-262144-19.json', 'short-262144-20.json', 'sweep-16384.json', 'sweep-524288.json', 'sweep-65536.json']

@@ -1,0 +1,7 @@
+2026-12-27T19:58:22+01:00 started speedgraph tasks=1 2 3
+2026-12-27T20:17:26+01:00 all variants finished (last nano-e2e-p2v-speedgraph exit ok: yes)
+2026-12-27T20:29:37+01:00 started speedgraphm2 tasks=1 2
+2026-12-27T20:38:48+01:00 started speedgraphm4 tasks=1 2
+2026-12-27T20:48:40+01:00 started speedgraphb32 tasks=1 2 3
+2026-12-27T21:07:44+01:00 started precgraph tasks=1 2
+2026-12-27T21:19:19+01:00 all variants finished (last nano-e2e-p2v-precgraph exit ok: yes)

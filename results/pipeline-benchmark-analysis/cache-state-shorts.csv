@@ -1,0 +1,10 @@
+run,profile,pass_,pipeline,cache,correct,n,median_seconds,median_first_call_cached
+speed-it2,Speed,cacheA,phase-2,cold question tail,19,21,3.46,1000320
+speed-it2,Speed,cacheB,phase-2,warm,19,21,1.13,1001856
+speed-it2,Speed,cacheC,phase-1,warm,20,21,1.14,1001856
+speed-it4,Speed,cacheA,phase-2,cold question tail,19,21,3.52,1000320
+speed-it4,Speed,cacheB,phase-2,warm,19,21,1.14,1001856
+speed-it4,Speed,cacheC,phase-1,warm,19,21,1.2,1001856
+precision-it4,Precision,cacheA,phase-2,cold question tail,19,21,3.46,1000320
+precision-it4,Precision,cacheB,phase-2,warm,18,21,1.49,1001856
+precision-it4,Precision,cacheC,phase-1,warm,18,21,1.51,1001856

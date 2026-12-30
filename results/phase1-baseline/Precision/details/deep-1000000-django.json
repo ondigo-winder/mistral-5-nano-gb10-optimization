@@ -1,0 +1,1766 @@
+{
+  "tag": "deep-1000000-django",
+  "q": "Review Django transaction callbacks. Trace registration, nested successful savepoints and rollback, manual transaction management, robust versus default failures and callback order. Include how to test this in TestCase. Identify existing regression tests and propose a new test matrix. Do not claim tests ran.",
+  "text": "Register `func` to be called when the current transaction is committed. [S1]\n\nIf the current transaction is rolled back, `func` will not be called. [S1]\n\non_commit() registers a callback with get_connection(using).on_commit(func, robust), and the excerpt shows that registration stores a tuple containing the current savepoint IDs, the callback, and the robust flag. [S5]\n\nWhen a transaction is in progress, the callback is saved for execution on commit rather than run immediately. [S5]\n\nIf there is no transaction in progress and autocommit is disabled, on_commit() raises TransactionManagementError with the message \"on_commit() cannot be used in manual transaction management\". [S5]\n\nIf there is no transaction in progress and autocommit is enabled, the callback is executed immediately. [S5]\n\nFor immediate execution, a robust callback is wrapped in try/except Exception, and failures are logged with logger.error using the message \"Error calling {func.__qualname__} in on_commit() (%s).\" and exc_info=True. [S5]\n\nFor immediate execution, a non-robust callback is called directly without that try/except handling. [S5]\n\nThe run_and_clear_commit_hooks() method first calls self.validate_no_atomic_block(). [S5]\n\nIt then copies self.run_on_commit into current_run_on_commit and resets self.run_on_commit to an empty list. [S6]\n\nIt processes current_run_on_commit by repeatedly popping the first entry, unpacking it as _, func, robust. [S5]\n\nFor each robust callback, it uses the same try/except Exception pattern and logs failures with \"Error calling {func.__qualname__} in on_commit() during transaction (%s).\" [S7]\n\nFor each non-robust callback, it calls func() directly. [S5]\n\nProposed test: verify that a callback registered inside a rolled-back savepoint is removed from run_on_commit. [S8]\n\nProposed test: verify that on_commit() raises TransactionManagementError when autocommit is disabled and no atomic block is active. [S5]\n\nProposed test: verify that robust=True logs and suppresses callback failure while robust=False propagates it. [S5]\n\nProposed test: verify callback order by registering multiple callbacks and checking the order in which they run. [S5]\n\nThe `savepoint_rollback` method rolls back to a savepoint and does nothing if savepoints are not supported. [S10]\n\nIt first checks `self._savepoint_allowed()` and returns immediately if that check fails. [S10]\n\nIt then calls `self.validate_thread_sharing()` to ensure the connection is not accessed by another thread. [S11]\n\nNext, it calls `self._savepoint_rollback(sid)` to perform the actual database rollback. [S10]\n\nFinally, it removes any callbacks registered while the savepoint was active by filtering `self.run_on_commit` to exclude entries where `sid` is in the `sids` set. [S10]\n\nProposed test: Verify that rolling back to a savepoint removes only the callbacks registered during that savepoint's lifetime, while preserving callbacks from outer savepoints or the main transaction. [S10]\n\n_, func, robust = current_run_on_commit.pop(0) [S12]\n\nf\"Error calling {func.__qualname__} in on_commit() during \" [S7]\n\nThe `run_and_clear_commit_hooks` method executes and clears all registered transaction commit callbacks. [S14]\n\nIt first validates that no atomic block is active by calling `self.validate_no_atomic_block()`. [S15]\n\nIt then stores the current callbacks in `current_run_on_commit` and resets `self.run_on_commit` to an empty list. [S14]\n\nThe method iterates through the stored callbacks, popping each one and unpacking it into `_, func, robust`. [S14]\n\nFor each callback, if the `robust` flag is true, it executes the callback inside a try-except block. [S14]\n\nIf an exception occurs during a robust callback, it logs an error message using `logger.error` with the callback's qualified name and the exception details. [S14]\n\nIf the `robust` flag is false, it executes the callback directly without exception handling. [S14]\n\nThe method continues processing all callbacks until the list is empty. [S14]\n\nProposed test: Verify that robust callbacks log errors without stopping execution, while non-robust callbacks propagate exceptions immediately. [S14]\n\nInterpretation: The method ensures all callbacks are attempted even if some fail, provided they are marked as robust. [S14]\n\nThe `captureOnCommitCallbacks` context manager captures callbacks registered with `transaction.on_commit()` during its execution. [S24]\n\nIt records the initial callback count using `start_count = len(connections[using].run_on_commit)` and yields a list to collect callbacks. [S24]\n\nIn the `finally` block, it loops while the callback count changes, iterating over new callbacks from `start_count` onward. [S24]\n\nEach callback is appended to the `callbacks` list. [S25]\n\nIf `execute=True`, callbacks are executed: robust callbacks are wrapped in a try-except block that logs errors with `logger.error` using the callback's `__qualname__` and exception info, while non-robust callbacks are called directly without error handling. [S24]\n\nThe loop continues until no new callbacks are added, ensuring all registered callbacks are processed. [S24]\n\nThis mechanism supports testing transaction behavior by capturing and optionally executing callbacks, with robust handling for failures. [S24]\n\nconnection.savepoint_ids.append(sid) records the savepoint identifier when a nested atomic block creates a savepoint. [S26]\n\nThe append occurs only when self.savepoint is true and connection.needs_rollback is false. [S26]\n\nIf savepoint is false or a rollback is already pending, the code appends None instead. [S26]\n\nThe second condition prevents useless savepoints and avoids overwriting needs_rollback until rollback occurs. [S26]\n\nProposed test: verify that a nested successful savepoint appends its identifier, while a disabled savepoint or pending rollback appends None. [S26]\n\nnon-robust callbacks are called directly without error handling. [S25]",
+  "words": 799,
+  "sources": [
+    {
+      "path": "django/db/transaction.py",
+      "start": 106,
+      "end": 129,
+      "digest": "13c70fbd1dcecbd6420156bacdafc5e759e0d562c3c854bef718fa4d7c7c1704"
+    },
+    {
+      "path": "django/db/transaction.py",
+      "start": 129,
+      "end": 152,
+      "digest": "13c70fbd1dcecbd6420156bacdafc5e759e0d562c3c854bef718fa4d7c7c1704"
+    },
+    {
+      "path": "django/db/transaction.py",
+      "start": 13,
+      "end": 36,
+      "digest": "13c70fbd1dcecbd6420156bacdafc5e759e0d562c3c854bef718fa4d7c7c1704"
+    },
+    {
+      "path": "django/db/backends/base/base.py",
+      "start": 715,
+      "end": 738,
+      "digest": "3563b1ca4270b5f375f098fe1afd664dedacb5cba4e295a4895548230e631c33"
+    },
+    {
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "end": 753,
+      "digest": "3563b1ca4270b5f375f098fe1afd664dedacb5cba4e295a4895548230e631c33"
+    },
+    {
+      "path": "django/db/backends/base/base.py",
+      "start": 749,
+      "end": 772,
+      "digest": "3563b1ca4270b5f375f098fe1afd664dedacb5cba4e295a4895548230e631c33"
+    },
+    {
+      "path": "django/db/backends/base/base.py",
+      "start": 758,
+      "end": 781,
+      "digest": "3563b1ca4270b5f375f098fe1afd664dedacb5cba4e295a4895548230e631c33"
+    },
+    {
+      "path": "django/db/backends/base/base.py",
+      "start": 724,
+      "end": 747,
+      "digest": "3563b1ca4270b5f375f098fe1afd664dedacb5cba4e295a4895548230e631c33"
+    },
+    {
+      "path": "django/db/backends/base/base.py",
+      "start": 722,
+      "end": 745,
+      "digest": "3563b1ca4270b5f375f098fe1afd664dedacb5cba4e295a4895548230e631c33"
+    },
+    {
+      "path": "django/db/backends/base/base.py",
+      "start": 400,
+      "end": 423,
+      "digest": "3563b1ca4270b5f375f098fe1afd664dedacb5cba4e295a4895548230e631c33"
+    },
+    {
+      "path": "django/db/backends/base/base.py",
+      "start": 632,
+      "end": 655,
+      "digest": "3563b1ca4270b5f375f098fe1afd664dedacb5cba4e295a4895548230e631c33"
+    },
+    {
+      "path": "django/db/backends/base/base.py",
+      "start": 736,
+      "end": 759,
+      "digest": "3563b1ca4270b5f375f098fe1afd664dedacb5cba4e295a4895548230e631c33"
+    },
+    {
+      "path": "django/db/backends/base/base.py",
+      "start": 368,
+      "end": 391,
+      "digest": "3563b1ca4270b5f375f098fe1afd664dedacb5cba4e295a4895548230e631c33"
+    },
+    {
+      "path": "django/db/backends/base/base.py",
+      "start": 747,
+      "end": 770,
+      "digest": "3563b1ca4270b5f375f098fe1afd664dedacb5cba4e295a4895548230e631c33"
+    },
+    {
+      "path": "django/db/backends/base/base.py",
+      "start": 507,
+      "end": 530,
+      "digest": "3563b1ca4270b5f375f098fe1afd664dedacb5cba4e295a4895548230e631c33"
+    },
+    {
+      "path": "django/db/backends/base/base.py",
+      "start": 426,
+      "end": 449,
+      "digest": "3563b1ca4270b5f375f098fe1afd664dedacb5cba4e295a4895548230e631c33"
+    },
+    {
+      "path": "django/db/backends/base/base.py",
+      "start": 486,
+      "end": 509,
+      "digest": "3563b1ca4270b5f375f098fe1afd664dedacb5cba4e295a4895548230e631c33"
+    },
+    {
+      "path": "tests/transaction_hooks/tests.py",
+      "start": 106,
+      "end": 129,
+      "digest": "389ab68504a69f6ea6d3d272b73b53dec0d1d94e50ae2b4a471dbe3a7b3cfe08"
+    },
+    {
+      "path": "tests/transaction_hooks/tests.py",
+      "start": 137,
+      "end": 160,
+      "digest": "389ab68504a69f6ea6d3d272b73b53dec0d1d94e50ae2b4a471dbe3a7b3cfe08"
+    },
+    {
+      "path": "tests/transaction_hooks/tests.py",
+      "start": 88,
+      "end": 111,
+      "digest": "389ab68504a69f6ea6d3d272b73b53dec0d1d94e50ae2b4a471dbe3a7b3cfe08"
+    },
+    {
+      "path": "tests/transaction_hooks/tests.py",
+      "start": 43,
+      "end": 66,
+      "digest": "389ab68504a69f6ea6d3d272b73b53dec0d1d94e50ae2b4a471dbe3a7b3cfe08"
+    },
+    {
+      "path": "tests/transaction_hooks/tests.py",
+      "start": 61,
+      "end": 84,
+      "digest": "389ab68504a69f6ea6d3d272b73b53dec0d1d94e50ae2b4a471dbe3a7b3cfe08"
+    },
+    {
+      "path": "tests/transaction_hooks/tests.py",
+      "start": 41,
+      "end": 64,
+      "digest": "389ab68504a69f6ea6d3d272b73b53dec0d1d94e50ae2b4a471dbe3a7b3cfe08"
+    },
+    {
+      "path": "django/test/testcases.py",
+      "start": 1471,
+      "end": 1494,
+      "digest": "ea87c922bf180d993e4b79979a9fd63b4265f8e7a56af192c615b80c6078fb9d"
+    },
+    {
+      "path": "django/test/testcases.py",
+      "start": 1463,
+      "end": 1486,
+      "digest": "ea87c922bf180d993e4b79979a9fd63b4265f8e7a56af192c615b80c6078fb9d"
+    },
+    {
+      "path": "django/db/transaction.py",
+      "start": 190,
+      "end": 213,
+      "digest": "13c70fbd1dcecbd6420156bacdafc5e759e0d562c3c854bef718fa4d7c7c1704"
+    },
+    {
+      "path": "django/db/transaction.py",
+      "start": 204,
+      "end": 227,
+      "digest": "13c70fbd1dcecbd6420156bacdafc5e759e0d562c3c854bef718fa4d7c7c1704"
+    },
+    {
+      "path": "django/test/testcases.py",
+      "start": 112,
+      "end": 135,
+      "digest": "ea87c922bf180d993e4b79979a9fd63b4265f8e7a56af192c615b80c6078fb9d"
+    },
+    {
+      "path": "django/db/transaction.py",
+      "start": 226,
+      "end": 249,
+      "digest": "13c70fbd1dcecbd6420156bacdafc5e759e0d562c3c854bef718fa4d7c7c1704"
+    }
+  ],
+  "chapter_words": [
+    25,
+    270,
+    289,
+    0,
+    0,
+    215
+  ],
+  "gaps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "status": "review",
+  "calls": [
+    {
+      "stage": "chapter",
+      "sample": "def on_commit(func, using=None, robust=False):\n    \"\"\"\n    Register `func` to be called when the current transaction is committed.\n    If th",
+      "seconds": 2.771061196923256,
+      "prompt_hash": "acea8faacda7534ba6644ed2ae56253218b6a31a2108a1f6c99c9c21bf129d52",
+      "finish": "stop",
+      "ttft": 0.44069193000905216,
+      "generated": 60,
+      "cached": 1000320,
+      "n": 1000628,
+      "decode_tps": 25.317875942522107
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.9705448059830815,
+      "prompt_hash": "b63b57d9f2945504650b8c8f8d8fb7b332615f4eff685d55906494f658a12302",
+      "finish": "stop",
+      "ttft": 0.1480162419611588,
+      "generated": 22,
+      "cached": 1000704,
+      "n": 1000721,
+      "decode_tps": 25.53102824455868
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.6524439789354801,
+      "prompt_hash": "ad6240ce9cb435f22b95e0ffaebeb15e3880db59cbe17db68091e37382422e86",
+      "finish": "stop",
+      "ttft": 0.1478724640328437,
+      "generated": 14,
+      "cached": 1000704,
+      "n": 1000723,
+      "decode_tps": 25.764435002852903
+    },
+    {
+      "stage": "chapter",
+      "sample": "UNKNOWN",
+      "seconds": 0.6769953210605308,
+      "prompt_hash": "0be809f06e8c37c4b25ca0f06258c972a649cb4d60efabf6cdba26bf8e150135",
+      "finish": "stop",
+      "ttft": 0.5985626470064744,
+      "generated": 3,
+      "cached": 1000320,
+      "n": 1000713,
+      "decode_tps": 25.499576855196654
+    },
+    {
+      "stage": "chapter",
+      "sample": "UNKNOWN",
+      "seconds": 0.5600456011015922,
+      "prompt_hash": "9a7d062d2c054da053e3c768eb4a9d99d7a7e505417e8ebdeeb0ed433b9fa2df",
+      "finish": "stop",
+      "ttft": 0.4801010300870985,
+      "generated": 3,
+      "cached": 1000320,
+      "n": 1000684,
+      "decode_tps": 25.01733356774666
+    },
+    {
+      "stage": "chapter",
+      "sample": "The `on_commit` method registers a callback to run after the current transaction commits. If the current transaction rolls back, the callbac",
+      "seconds": 43.52421957498882,
+      "prompt_hash": "55419fb3cd496e3becd528e0149298db5f94ede5ee5710865139444e9818267b",
+      "finish": "length",
+      "ttft": 0.518854778027162,
+      "generated": 1080,
+      "cached": 1000320,
+      "n": 1000699,
+      "decode_tps": 25.089892972521227
+    },
+    {
+      "stage": "chapter",
+      "sample": "on_commit() registers a callback with get_connection(using).on_commit(func, robust), and the excerpt shows that registration stores a tuple ",
+      "seconds": 26.408767836983316,
+      "prompt_hash": "19478048c7fa5dcd7d640ab87c7f24c6d7d00607fbe408226c0e3faf76a6accc",
+      "finish": "stop",
+      "ttft": 0.4716246660100296,
+      "generated": 650,
+      "cached": 1000320,
+      "n": 1000666,
+      "decode_tps": 25.02203098166599
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.152075952035375,
+      "prompt_hash": "87ac21fcb7cbab7593198cbda969bc140aab63b0ec50384a1d913f003b6360a0",
+      "finish": "stop",
+      "ttft": 0.6524085609707981,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000785,
+      "decode_tps": 26.017307177685897
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1317492730449885,
+      "prompt_hash": "00efdfe8955ab998ef34e2e61fcff36ea626440f1ee42007da0656af82ec5a2f",
+      "finish": "stop",
+      "ttft": 0.631691641989164,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000763,
+      "decode_tps": 25.997003530476533
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1538234839681536,
+      "prompt_hash": "8719de3536c2861bbe2612ac2c7fe159b01815d16de787492513797bb8b5e822",
+      "finish": "stop",
+      "ttft": 0.6510962879983708,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000780,
+      "decode_tps": 25.858955123608204
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.126366572920233,
+      "prompt_hash": "e3981a638a70718e61df7d03326bd8ea9724cdac0281e8ed5956604fa1a70bbe",
+      "finish": "stop",
+      "ttft": 0.6279214359819889,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000763,
+      "decode_tps": 26.08110509384037
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1526308379834518,
+      "prompt_hash": "e6d29323cc5be74e2d2e72f3747c3b067e0b2298b279faa2ed2d343ddefa1c75",
+      "finish": "stop",
+      "ttft": 0.6543270829133689,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000791,
+      "decode_tps": 26.08850498863217
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.123445693985559,
+      "prompt_hash": "0afe7e7d14167ed9eed8de08b63a8bb6fb51d72c9c6b24f9ca5b323308bc2e33",
+      "finish": "stop",
+      "ttft": 0.6268935829866678,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000763,
+      "decode_tps": 26.180535158431795
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1254276990657672,
+      "prompt_hash": "2a4011f996143eed82b3b1c25ece82489130b664f83142f8df8c0d136b086213",
+      "finish": "stop",
+      "ttft": 0.627346926019527,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000762,
+      "decode_tps": 26.100184354622986
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1283224910730496,
+      "prompt_hash": "01521573425fc6e881f8cb0580c98ca1e6392b3f180e8375a89b5571bfba8b99",
+      "finish": "stop",
+      "ttft": 0.629613429075107,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000766,
+      "decode_tps": 26.067302542927585
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1106501300819218,
+      "prompt_hash": "15aab1811aee9f425dc0a85d7719b4c27b9f94a9a5d8f35cb63e93c6a3824080",
+      "finish": "stop",
+      "ttft": 0.6079941390780732,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000739,
+      "decode_tps": 25.862618237251777
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1308535789139569,
+      "prompt_hash": "97ea2cebbac07b21471817038fc1db89be36883fe9ce1008429dc7c9d7732055",
+      "finish": "stop",
+      "ttft": 0.6295419499510899,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000766,
+      "decode_tps": 25.93197374434522
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.4694639060180634,
+      "prompt_hash": "b7956270a793650f834e93b4e08bbccae5c40b8489ea7a57ad383560668348cc",
+      "finish": "stop",
+      "ttft": 0.6474172120215371,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000782,
+      "decode_tps": 25.545994106374618
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.4315995909273624,
+      "prompt_hash": "692c0e188fecd8b9f606f9786c76a74a58962913207cfc8068d97110702b909a",
+      "finish": "stop",
+      "ttft": 0.6104845879599452,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000745,
+      "decode_tps": 25.57498026964355
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1262357049854472,
+      "prompt_hash": "aa2df4c13628b7d4b622781091d4072c100c963cb70cba5feb84b155c9441ebe",
+      "finish": "stop",
+      "ttft": 0.6248753030085936,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000757,
+      "decode_tps": 25.929451047073663
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.4716622380074114,
+      "prompt_hash": "178b50c756b5de53d06ad6c8518399fdb6fb11eba71fecf14ec4ec0c596af337",
+      "finish": "stop",
+      "ttft": 0.6480611050501466,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000775,
+      "decode_tps": 25.497779397894117
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1658117130864412,
+      "prompt_hash": "c79e3826bbf6aa6dd414b11ccf6236fb3b0d4e295a3ab2f39c6d82b4982a9d6f",
+      "finish": "stop",
+      "ttft": 0.6652550030266866,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000800,
+      "decode_tps": 25.971083273357998
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1401789099909365,
+      "prompt_hash": "c7250b75374bed99aefb5ab7805e6953ff9a784306aeea07d9d518838b6c6e93",
+      "finish": "stop",
+      "ttft": 0.6322274580597878,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000765,
+      "decode_tps": 25.592997028704445
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1545743249589577,
+      "prompt_hash": "9aff0e801ef062f8c5425a5240313d0a2cb1f72efadaec754fb195f9beb7c157",
+      "finish": "stop",
+      "ttft": 0.6546611749799922,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000790,
+      "decode_tps": 26.004516985694398
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1440154120791703,
+      "prompt_hash": "72654a828aadf3bf812e861b4080134f53f7570207dc85272099abc553f7645a",
+      "finish": "stop",
+      "ttft": 0.6436379119986668,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000769,
+      "decode_tps": 25.98038480528898
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1351995010627434,
+      "prompt_hash": "a1651eb2f1cff547eb9b400dd0cbd08ebb88c72707ffc390d09e5399625caf87",
+      "finish": "stop",
+      "ttft": 0.6335063490550965,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000764,
+      "decode_tps": 25.912253232832352
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.4540889170020819,
+      "prompt_hash": "f1358fbb820a6e1bfa880634beb24d7ee6afd373a72db31435b5e894672ec86c",
+      "finish": "stop",
+      "ttft": 0.628831728012301,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000763,
+      "decode_tps": 25.44661261988721
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1602082450408489,
+      "prompt_hash": "231069bdc75d88f7300c933196aa186534d344c9f6b0d0fc21e48d1d26e736b1",
+      "finish": "stop",
+      "ttft": 0.6601997000398114,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000800,
+      "decode_tps": 25.999555667539695
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2131296109873801,
+      "prompt_hash": "58c3c92102b25eb800b8b27ad91a405ed1fabc5b1624c2655467f94e48132ee1",
+      "finish": "stop",
+      "ttft": 0.7157957729650661,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000837,
+      "decode_tps": 26.139383661677822
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.204598390031606,
+      "prompt_hash": "6cbceff7a0888d953616df16702d400c9c55a15061f0da91c408159730c4c8c6",
+      "finish": "stop",
+      "ttft": 0.705759810982272,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000819,
+      "decode_tps": 26.06053450151122
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.5524892959510908,
+      "prompt_hash": "47a84044c018725cab35b782010644cea9cbdc7a38f206d23eb6f0d9062cc29f",
+      "finish": "stop",
+      "ttft": 0.7253520870581269,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000844,
+      "decode_tps": 25.38877440673512
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1530107510043308,
+      "prompt_hash": "1a6dffc2fc5a52ca33d5e944e229db98aed6cec462765b10f04540893ee660ce",
+      "finish": "stop",
+      "ttft": 0.653165100957267,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000788,
+      "decode_tps": 26.00802867600421
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2122598310234025,
+      "prompt_hash": "5d4a6eee3056338354a420cc648d0437943f5e0dea45dd32a558dd78d76eed67",
+      "finish": "stop",
+      "ttft": 0.7108418550342321,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000825,
+      "decode_tps": 25.92647376543352
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.160582969081588,
+      "prompt_hash": "dc845b6852b91ba8e72c1d7469d46b4f0baea568db9b25f18da582d7f21ee29a",
+      "finish": "stop",
+      "ttft": 0.6576976450160146,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000792,
+      "decode_tps": 25.8508239908486
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2263672180706635,
+      "prompt_hash": "6b69bff946d1acdb022c129d64fba072a1c6af0d374cad5a859774a694ba9d72",
+      "finish": "stop",
+      "ttft": 0.708031447022222,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000829,
+      "decode_tps": 25.08026789990744
+    },
+    {
+      "stage": "chapter",
+      "sample": "un_on_commit and resets self.run_on_commit to an empty list. [S6] It processes current_run_on_commit by repeatedly popping the first entry, ",
+      "seconds": 8.948813584982418,
+      "prompt_hash": "f503d87360bcf54bd98718768e9f47d41934ac07ef436e864968c17fc9a4a5d2",
+      "finish": "stop",
+      "ttft": 0.7932915469864383,
+      "generated": 206,
+      "cached": 1000320,
+      "n": 1000915,
+      "decode_tps": 25.136343086919517
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1770265270024538,
+      "prompt_hash": "d30ce67a0e18e735d400d55197b4b04292be8a8ab90d39e61e483bed703393ea",
+      "finish": "stop",
+      "ttft": 0.657341445912607,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000794,
+      "decode_tps": 25.015149506961638
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.4432300600456074,
+      "prompt_hash": "6f9c87810cbdc2775e83c6cc3305ddcf2e6f72cff760bc65e0055b0be9b13109",
+      "finish": "stop",
+      "ttft": 0.6261936289956793,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000757,
+      "decode_tps": 25.702648256472564
+    },
+    {
+      "stage": "chapter",
+      "sample": "The `savepoint_rollback` method rolls back to a savepoint and does nothing if savepoints are not supported.\n\nIt first checks `self._savepoin",
+      "seconds": 6.696868303930387,
+      "prompt_hash": "8994db81b9365b9bf1a2e77a0a06651a2fd8290be301d8df568ad17c3a7082a1",
+      "finish": "stop",
+      "ttft": 0.45318440394476056,
+      "generated": 158,
+      "cached": 1000320,
+      "n": 1000647,
+      "decode_tps": 25.145411349277538
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.117666624020785,
+      "prompt_hash": "7eb5894fb4c5d83dd87ee43fa15af6ea720c967021de95cceb2aa5e983742887",
+      "finish": "stop",
+      "ttft": 0.6180385850602761,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000751,
+      "decode_tps": 26.019356373687287
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.117710329941474,
+      "prompt_hash": "c34ccd9e6e3e76e772ffad475d68eec18711cfe6681fe09ed080db50ee177666",
+      "finish": "stop",
+      "ttft": 0.6164140290347859,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000745,
+      "decode_tps": 25.932766662125918
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.116363117005676,
+      "prompt_hash": "9b7c75a185eab1cd45446b873dc845cb37ece377ab743c57d56337bf28c76883",
+      "finish": "stop",
+      "ttft": 0.6152314429637045,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000748,
+      "decode_tps": 25.941285840398113
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1959784559439868,
+      "prompt_hash": "22d344afb1b26bfae703f9c02eb3916d8b2643195772fa376d1a5da12072da1e",
+      "finish": "stop",
+      "ttft": 0.6963283929508179,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000810,
+      "decode_tps": 26.018209468689157
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1155719798989594,
+      "prompt_hash": "88864c1d56dd040b202a501f666563ebe69b03685919fb24bd9375576fbbf7b1",
+      "finish": "stop",
+      "ttft": 0.615161083987914,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000748,
+      "decode_tps": 25.97865095709451
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.4554438160266727,
+      "prompt_hash": "cee13518b9a553e9244499f2937cf4d616cfb32d41c08b0799ee82d6550d9128",
+      "finish": "stop",
+      "ttft": 0.6364847919903696,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000764,
+      "decode_tps": 25.642308569359024
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.137866594013758,
+      "prompt_hash": "43a2e2a178cd04818e8d585619d194d5447383f664d9d87ed553bccaab6b65fe",
+      "finish": "stop",
+      "ttft": 0.6320126190548763,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000763,
+      "decode_tps": 25.699116036513704
+    },
+    {
+      "stage": "chapter",
+      "sample": "def run_and_clear_commit_hooks(self):\n    self.validate_no_atomic_block()\n    current_run_on_commit = self.run_on_commit\n    self.run_on_com",
+      "seconds": 5.171404437045567,
+      "prompt_hash": "ac129bf0c142494bef4a7f8b09d9e109d1a92bb9b666b2aad10b97f6b7b7c840",
+      "finish": "stop",
+      "ttft": 0.45036321808584034,
+      "generated": 119,
+      "cached": 1000320,
+      "n": 1000643,
+      "decode_tps": 24.99448628537946
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1049900200450793,
+      "prompt_hash": "fd1e0dc9a2e95fd8cb19b3d55eaf8da02f063380c56f1f1baac30d6216b97564",
+      "finish": "stop",
+      "ttft": 0.6032953950343654,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000735,
+      "decode_tps": 25.912177153028853
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1063251739833504,
+      "prompt_hash": "6ca9af8d4930f60160a32f63665e91d9e0d4d40c6bf9918eb272ca5331024e3f",
+      "finish": "stop",
+      "ttft": 0.6066563699860126,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000740,
+      "decode_tps": 26.01723360754229
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1104978449875489,
+      "prompt_hash": "94f1d6d66f13e231d10a5cd4df66c64271e1f253e8aca5a28d1df6de17aedbbc",
+      "finish": "stop",
+      "ttft": 0.6045326589373872,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000724,
+      "decode_tps": 25.693467373684424
+    },
+    {
+      "stage": "chapter",
+      "sample": "point_rollback` method rolls back to a savepoint and does nothing if savepoints are not supported. [S10] It first checks `self._savepoint_al",
+      "seconds": 9.340795484022237,
+      "prompt_hash": "1b58f2a47490ca741078145c149a4289e505b616b9562b0316c6d46588ce9afc",
+      "finish": "stop",
+      "ttft": 0.7714230410056189,
+      "generated": 216,
+      "cached": 1000320,
+      "n": 1000898,
+      "decode_tps": 25.089351808393918
+    },
+    {
+      "stage": "chapter",
+      "sample": "The `run_and_clear_commit_hooks` method executes and clears all registered transaction commit callbacks. [S12] It first validates that no at",
+      "seconds": 11.07064952806104,
+      "prompt_hash": "3ee73e2912e7052dc9a150f29f88db8dc8ddc0142b6db792016f925bf3aa33fb",
+      "finish": "stop",
+      "ttft": 0.7350036209682003,
+      "generated": 260,
+      "cached": 1000320,
+      "n": 1000854,
+      "decode_tps": 25.058908009054488
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.422461660928093,
+      "prompt_hash": "c209fa3aec4f0a09c2ad16ca1cdf54a2f87aa88854c2878ab2ecb953f72910cb",
+      "finish": "stop",
+      "ttft": 0.5996162559604272,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000731,
+      "decode_tps": 25.521197388013864
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1027042500209063,
+      "prompt_hash": "57ef53fe21508827931c7613622a0d8cdd589f13705cfff9b54a1a6e2eb73ee4",
+      "finish": "stop",
+      "ttft": 0.5997411470161751,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000732,
+      "decode_tps": 25.84682638216846
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1449191459687427,
+      "prompt_hash": "cd884795bacb91494f150d10e91ec338cc798ff5bec4ceee3ecc488814e24ae7",
+      "finish": "stop",
+      "ttft": 0.6432180369738489,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000774,
+      "decode_tps": 25.911842264100542
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.114673707052134,
+      "prompt_hash": "006437faef4b05f8a5c4ceb111049fc2ae08ace8226cb6dc1cc8b581ad5c8ba3",
+      "finish": "stop",
+      "ttft": 0.6073807330103591,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000738,
+      "decode_tps": 25.626217324526692
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1022389819845557,
+      "prompt_hash": "f7d9aba1672877d1e86ccba3c4007730632368c2b6971084d73b1a206d4cb610",
+      "finish": "stop",
+      "ttft": 0.6023116320138797,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000737,
+      "decode_tps": 26.0037783505194
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1027454909635708,
+      "prompt_hash": "dcbfd5767d268eea850a3b1668dae71dddcdddcd8c0e55184ae51951b869b5c4",
+      "finish": "stop",
+      "ttft": 0.603084719972685,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000737,
+      "decode_tps": 26.01765188453654
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.4335374149959534,
+      "prompt_hash": "58d82f78adc6d24574e8c22573da94de4741cb2e4ef8047c45ec61d301549881",
+      "finish": "stop",
+      "ttft": 0.6138024349929765,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000742,
+      "decode_tps": 25.61803572164718
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1109320799587294,
+      "prompt_hash": "e2ce5a2e63627594d4784d9ca17b3043946975f22323c928acb8237a78215a51",
+      "finish": "stop",
+      "ttft": 0.6029807769227773,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000731,
+      "decode_tps": 25.593004530751006
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1047685709781945,
+      "prompt_hash": "d6984f19d32df21df6f54f70d2e26ed6259ae999cc1768cb13c5a17836910a16",
+      "finish": "stop",
+      "ttft": 0.6029073490062729,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000724,
+      "decode_tps": 25.90357539265572
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1028704119380563,
+      "prompt_hash": "8f8b5722cc8a5f2c819bb5f39987bbfc6b14f107511ae798b9115725d9a8b9f5",
+      "finish": "stop",
+      "ttft": 0.6004717809846625,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000736,
+      "decode_tps": 25.875866690420924
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1057413329835981,
+      "prompt_hash": "8711d4dec5dce5fcce6cb541c94edaa616c515a594f75ee517914a08e675fc27",
+      "finish": "stop",
+      "ttft": 0.6084717069752514,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000734,
+      "decode_tps": 26.14275901858883
+    },
+    {
+      "stage": "chapter",
+      "sample": "UNKNOWN",
+      "seconds": 0.8099407990230247,
+      "prompt_hash": "fc4b8191e6cf079e6043d38c2b3aa964e0c29c98e338cdbc26c4c6c0331bdf23",
+      "finish": "stop",
+      "ttft": 0.7292192880995572,
+      "generated": 3,
+      "cached": 1000320,
+      "n": 1000846,
+      "decode_tps": 24.776543168229455
+    },
+    {
+      "stage": "chapter",
+      "sample": "UNKNOWN",
+      "seconds": 0.8692630300065503,
+      "prompt_hash": "02a013d2b0d609036a220211de8e304d64f3d9d6efd93252e6a81ddb5f2ba4ec",
+      "finish": "stop",
+      "ttft": 0.7891654589911923,
+      "generated": 3,
+      "cached": 1000320,
+      "n": 1000911,
+      "decode_tps": 24.96954620030261
+    },
+    {
+      "stage": "chapter",
+      "sample": "def test_discards_hooks_from_rolled_back_savepoint(self):\n    with transaction.atomic():\n        # one successful savepoint\n        with tra",
+      "seconds": 5.108416419010609,
+      "prompt_hash": "e3901022d9cf9c1b29ac98f84f5d543497917b23ea276104f5d3b14c1087c7db",
+      "finish": "stop",
+      "ttft": 0.45173097494989634,
+      "generated": 118,
+      "cached": 1000320,
+      "n": 1000646,
+      "decode_tps": 25.125167118433044
+    },
+    {
+      "stage": "chapter",
+      "sample": "def test_discards_hooks_from_rolled_back_savepoint(self):\n    with transaction.atomic():\n        # one successful savepoint\n        with tra",
+      "seconds": 5.10842337901704,
+      "prompt_hash": "d133ad60de0c99bf00831fc318876087a8329f7f5c5c88b1fc89954c9ff1f9fc",
+      "finish": "stop",
+      "ttft": 0.4397929219994694,
+      "generated": 118,
+      "cached": 1000320,
+      "n": 1000632,
+      "decode_tps": 25.060882645816072
+    },
+    {
+      "stage": "chapter",
+      "sample": "def test_discards_hooks_from_rolled_back_savepoint(self):\n    with transaction.atomic():\n        # one successful savepoint\n        with tra",
+      "seconds": 5.114793155924417,
+      "prompt_hash": "ce81aed0bd5ce4fe7d5b0669d5e7f1ddf1a1637d937bf2ae0449045f145dbe3d",
+      "finish": "stop",
+      "ttft": 0.4515428099548444,
+      "generated": 118,
+      "cached": 1000320,
+      "n": 1000645,
+      "decode_tps": 25.089796026310832
+    },
+    {
+      "stage": "chapter",
+      "sample": "def test_robust_transaction(self):\n    def robust_callback():\n        raise ForcedError(\"robust callback\")\n\n    with self.assertLogs(\"django",
+      "seconds": 7.747703628032468,
+      "prompt_hash": "51eaa4fbb574399abb8ee656457a75b42e03fc9926687b04f24aaf30e50dafa6",
+      "finish": "stop",
+      "ttft": 0.5189087350154296,
+      "generated": 182,
+      "cached": 1000320,
+      "n": 1000696,
+      "decode_tps": 25.038751642385737
+    },
+    {
+      "stage": "chapter",
+      "sample": "def test_robust_transaction(self):\n    def robust_callback():\n        raise ForcedError(\"robust callback\")\n\n    with self.assertLogs(\"django",
+      "seconds": 7.828582945978269,
+      "prompt_hash": "1f627b048a366bea7a8dd1fc9474869c2190dfc9d3be4dc66f4fd4f0d4305c03",
+      "finish": "stop",
+      "ttft": 0.5976277949521318,
+      "generated": 182,
+      "cached": 1000320,
+      "n": 1000716,
+      "decode_tps": 25.03127128015923
+    },
+    {
+      "stage": "chapter",
+      "sample": "def test_robust_transaction(self):\n    def robust_callback():\n        raise ForcedError(\"robust callback\")\n\n    with self.assertLogs(\"django",
+      "seconds": 7.744730881997384,
+      "prompt_hash": "1ac2542044d9c077c1627d53639183d0abb30bf4fbcc30b85aa6e5e5d1e1f33f",
+      "finish": "stop",
+      "ttft": 0.5234495879849419,
+      "generated": 182,
+      "cached": 1000320,
+      "n": 1000699,
+      "decode_tps": 25.064803963539955
+    },
+    {
+      "stage": "chapter",
+      "sample": "The `captureOnCommitCallbacks` context manager captures callbacks registered with `transaction.on_commit()` during its execution. It records",
+      "seconds": 7.609681730973534,
+      "prompt_hash": "528914f19b4e1acec13aeff658aa91e90127ec7dfac4c4c91b131b4f23b99fa1",
+      "finish": "stop",
+      "ttft": 0.43724452797323465,
+      "generated": 181,
+      "cached": 1000320,
+      "n": 1000629,
+      "decode_tps": 25.096071935590356
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.4252766680438071,
+      "prompt_hash": "241b07d7baac5c7400ee0832bf20fe06a0fb21a71e9235d22706767dc702293e",
+      "finish": "stop",
+      "ttft": 0.6033447900554165,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000730,
+      "decode_tps": 25.549562636986096
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.4259063269710168,
+      "prompt_hash": "201dfcf6d19a5af0f7bb24a2b87449234de35b1c2006f4036460d93a8f634012",
+      "finish": "stop",
+      "ttft": 0.6065297949826345,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000737,
+      "decode_tps": 25.629242698761786
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.4354668599553406,
+      "prompt_hash": "1bf2ae1b8c79c0f625d0fcabaf4b2d8c6e51f618b45e323e919457fc98e28f7f",
+      "finish": "stop",
+      "ttft": 0.6041334429755807,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000736,
+      "decode_tps": 25.260622959549906
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.102178670000285,
+      "prompt_hash": "a5cab84b1b79f5bb3f74e500a1fc7c542ccfe276c0406365bb4dcd39e290c928",
+      "finish": "stop",
+      "ttft": 0.597868497017771,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000720,
+      "decode_tps": 25.777786561626137
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1023484589532018,
+      "prompt_hash": "69c4f987fc9f54c60e77ffff035be954218ac00968753ed5ab78bb0080ca22ee",
+      "finish": "stop",
+      "ttft": 0.6006143159465864,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000734,
+      "decode_tps": 25.910136236888697
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.4470507979858667,
+      "prompt_hash": "36f6668f0460d062e1b4a63ce1616c2e88286444eff723e9636ad8989da05265",
+      "finish": "stop",
+      "ttft": 0.626486934022978,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000761,
+      "decode_tps": 25.592157932206675
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.422730304999277,
+      "prompt_hash": "0ca22af0650bc0da96b3e226e75a6f9e3f053f4c3793df48227518e97d43b170",
+      "finish": "stop",
+      "ttft": 0.5998185459757224,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000725,
+      "decode_tps": 25.51913953072933
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.4288137330440804,
+      "prompt_hash": "e80e59423a6ece88441fea20e2e1061e2ba6dcda4b80530261febd851a9f15ed",
+      "finish": "stop",
+      "ttft": 0.6042673790361732,
+      "generated": 22,
+      "cached": 1000320,
+      "n": 1000727,
+      "decode_tps": 25.468549946190915
+    },
+    {
+      "stage": "chapter",
+      "sample": "connection.savepoint_ids.append(sid) records the savepoint identifier when a nested atomic block creates a savepoint. The append occurs only",
+      "seconds": 4.83391608891543,
+      "prompt_hash": "d1622ac1f768f8c880878f4a89c2db0cbc4f92aebb277f8a2f5e59c2b310ef6f",
+      "finish": "stop",
+      "ttft": 0.6098975948989391,
+      "generated": 107,
+      "cached": 1000320,
+      "n": 1000730,
+      "decode_tps": 25.0945870976071
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.7618243410252035,
+      "prompt_hash": "4519a9069c5f2ee0a966644e45a9a321a2960bc054c7652b0b51871debdecba8",
+      "finish": "stop",
+      "ttft": 0.26042663503903896,
+      "generated": 14,
+      "cached": 1000704,
+      "n": 1000830,
+      "decode_tps": 25.927521894882222
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.7531630489975214,
+      "prompt_hash": "c62f8831d5f6af762d5be40c358dc11f9b08b3fcec5781aa270db3bfe67118f8",
+      "finish": "stop",
+      "ttft": 0.2523755879374221,
+      "generated": 14,
+      "cached": 1000704,
+      "n": 1000826,
+      "decode_tps": 25.95911641333982
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2166723110713065,
+      "prompt_hash": "db6e19ef75558800d4c301edcb56767e2fa9c370bbb709e49e870f7d7494964c",
+      "finish": "stop",
+      "ttft": 0.7099896890576929,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000826,
+      "decode_tps": 25.65708677423461
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.2075385339558125,
+      "prompt_hash": "026db3ce43b3a7596c90c763b53122331da2ae206548f862076f90dfaaa9b2c3",
+      "finish": "stop",
+      "ttft": 0.7085375029128045,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000825,
+      "decode_tps": 26.052050379189605
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.214933139970526,
+      "prompt_hash": "97327e652bb7cd86946b8e689f20f5433d634ac56842fd2222b05a8340bb9949",
+      "finish": "stop",
+      "ttft": 0.7147214800352231,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000835,
+      "decode_tps": 25.988998340585283
+    },
+    {
+      "stage": "chapter",
+      "sample": "non-robust callbacks are called directly without error handling. [S24] The loop continues until no new callbacks are added, ensuring all reg",
+      "seconds": 8.141507786000147,
+      "prompt_hash": "f1ec8bcd38590a3b0edf85ffd7309fa46dc607371c8f002e300e1fd4d728523b",
+      "finish": "stop",
+      "ttft": 0.7167725419858471,
+      "generated": 187,
+      "cached": 1000320,
+      "n": 1000836,
+      "decode_tps": 25.051398317529255
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1040965900756419,
+      "prompt_hash": "7828c87d74fd7925f2a904c6406c41e5af641369beb0de6fe4b4012fcdd39117",
+      "finish": "stop",
+      "ttft": 0.6020280109951273,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000734,
+      "decode_tps": 25.892877072307776
+    },
+    {
+      "stage": "chapter",
+      "sample": "connection.savepoint_ids.append(sid) records the savepoint identifier when a nested atomic block creates a savepoint. [S26]\nThe append occur",
+      "seconds": 5.818216264015064,
+      "prompt_hash": "61965a4bcb50dfffc9b0fcd87f2b9b12f6fb2d0eaf294d8d46cace4aa0160b69",
+      "finish": "stop",
+      "ttft": 0.758834540960379,
+      "generated": 128,
+      "cached": 1000320,
+      "n": 1000880,
+      "decode_tps": 25.10188140603901
+    },
+    {
+      "stage": "chapter",
+      "sample": "The loop continues until no new callbacks are added, ensuring all registered callbacks are processed. [S24] This mechanism supports testing ",
+      "seconds": 8.200758713064715,
+      "prompt_hash": "2614d70889b105987e0603025fc3867e35bea68b11402a9ee83f4dc7a711a36b",
+      "finish": "stop",
+      "ttft": 0.7447121699806303,
+      "generated": 187,
+      "cached": 1000320,
+      "n": 1000861,
+      "decode_tps": 24.946196208032763
+    },
+    {
+      "stage": "chapter",
+      "sample": "connection.savepoint_ids.append(sid) records the savepoint identifier when a nested atomic block creates a savepoint. [S26]\nThe append occur",
+      "seconds": 5.7939218380488455,
+      "prompt_hash": "4e02062540bba41f7a530c0a68e4779e8406b9dab92b89788a48a201845581dd",
+      "finish": "stop",
+      "ttft": 0.7252278330270201,
+      "generated": 128,
+      "cached": 1000320,
+      "n": 1000843,
+      "decode_tps": 25.055763846500565
+    }
+  ],
+  "checks": [
+    {
+      "claim": "Register `func` to be called when the current transaction is committed.",
+      "path": "django/db/transaction.py",
+      "start": 106,
+      "quote": "def on_commit(func, using=None, robust=False):",
+      "accepted": true
+    },
+    {
+      "claim": "If the current transaction is rolled back, `func` will not be called.",
+      "path": "django/db/transaction.py",
+      "start": 106,
+      "quote": "def on_commit(func, using=None, robust=False):",
+      "accepted": true
+    },
+    {
+      "claim": "on_commit() registers a callback with get_connection(using).on_commit(func, robust), and the excerpt shows that registration stores a tuple containing the current savepoint IDs, the callback, and the robust flag.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "if self.in_atomic_block: # Transaction in progress; save for execution on commit. self.run_on_commit.append((set(self.savepoint_ids), func, robust))",
+      "accepted": true
+    },
+    {
+      "claim": "When a transaction is in progress, the callback is saved for execution on commit rather than run immediately.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "if self.in_atomic_block: # Transaction in progress; save for execution on commit. self.run_on_commit.append((set(self.savepoint_ids), func, robust))",
+      "accepted": true
+    },
+    {
+      "claim": "If there is no transaction in progress and autocommit is disabled, on_commit() raises TransactionManagementError with the message \"on_commit() cannot be used in manual transaction management\".",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "elif not self.get_autocommit(): raise TransactionManagementError( \"on_commit() cannot be used in manual transaction management\" )",
+      "accepted": true
+    },
+    {
+      "claim": "If there is no transaction in progress and autocommit is enabled, the callback is executed immediately.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "else: # No transaction in progress and in autocommit mode; execute # immediately. if robust: try: func() except Exception as e: logger.error( f\"Error calling {func.__qualname__} in on_commit() (%s).\", e, exc_info=True, ) else: func()",
+      "accepted": true
+    },
+    {
+      "claim": "For immediate execution, a robust callback is wrapped in try/except Exception, and failures are logged with logger.error using the message \"Error calling {func.__qualname__} in on_commit() (%s).\" and exc_info=True.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "if robust: try: func() except Exception as e: logger.error( f\"Error calling {func.__qualname__} in on_commit() (%s).\", e, exc_info=True, )",
+      "accepted": true
+    },
+    {
+      "claim": "For immediate execution, a non-robust callback is called directly without that try/except handling.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "else: # No transaction in progress and in autocommit mode; execute # immediately. if robust: try: func() except Exception as e: logger.error( f\"Error calling {func.__qualname__} in on_commit() (%s).\", e, exc_info=True, ) else: func()",
+      "accepted": true
+    },
+    {
+      "claim": "The run_and_clear_commit_hooks() method first calls self.validate_no_atomic_block().",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "def run_and_clear_commit_hooks(self): self.validate_no_atomic_block()",
+      "accepted": true
+    },
+    {
+      "claim": "It then copies self.run_on_commit into current_run_on_commit and resets self.run_on_commit to an empty list.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "It then copies self.run_on_commit into current_run_on_commit and resets self.run_on_commit to an empty list.",
+      "path": "django/db/backends/base/base.py",
+      "start": 749,
+      "quote": "current_run_on_commit = self.run_on_commit self.run_on_commit = []",
+      "accepted": true
+    },
+    {
+      "claim": "It processes current_run_on_commit by repeatedly popping the first entry, unpacking it as _, func, robust.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "def run_and_clear_commit_hooks(self): self.validate_no_atomic_block()",
+      "accepted": true
+    },
+    {
+      "claim": "For each robust callback, it uses the same try/except Exception pattern and logs failures with \"Error calling {func.__qualname__} in on_commit() during transaction (%s).\"",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "For each robust callback, it uses the same try/except Exception pattern and logs failures with \"Error calling {func.__qualname__} in on_commit() during transaction (%s).\"",
+      "path": "django/db/backends/base/base.py",
+      "start": 758,
+      "quote": "try: func() except Exception as e: logger.error( f\"Error calling {func.__qualname__} in on_commit() during \" f\"transaction (%s).\", e, exc_info=True, )",
+      "accepted": true
+    },
+    {
+      "claim": "For each non-robust callback, it calls func() directly.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "else: func()",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: verify that a callback registered inside a successful nested savepoint is retained until the outer commit and is not discarded by the inner savepoint release.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Proposed test: verify that a callback registered inside a successful nested savepoint is retained until the outer commit and is not discarded by the inner savepoint release.",
+      "path": "django/db/backends/base/base.py",
+      "start": 724,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Proposed test: verify that a callback registered inside a rolled-back savepoint is removed from run_on_commit.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Proposed test: verify that a callback registered inside a rolled-back savepoint is removed from run_on_commit.",
+      "path": "django/db/backends/base/base.py",
+      "start": 724,
+      "quote": "if self.in_atomic_block: # Transaction in progress; save for execution on commit. self.run_on_commit.append((set(self.savepoint_ids), func, robust))",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: verify that on_commit() raises TransactionManagementError when autocommit is disabled and no atomic block is active.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "elif not self.get_autocommit(): raise TransactionManagementError( \"on_commit() cannot be used in manual transaction management\" )",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: verify that robust=True logs and suppresses callback failure while robust=False propagates it.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "if robust: try: func() except Exception as e: logger.error( f\"Error calling {func.__qualname__} in on_commit() (%s).\", e, exc_info=True, ) else: func()",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: verify callback order by registering multiple callbacks and checking the order in which they run.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "def run_and_clear_commit_hooks(self): self.validate_no_atomic_block()",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed TestCase test: use self.captureOnCommitCallbacks(using=\"default\") to capture callbacks, enqueue one with transaction.on_commit(), assert that the captured list contains one callback and that the callback has not run, then invoke the captured callback and assert that it has run.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Proposed TestCase test: use self.captureOnCommitCallbacks(using=\"default\") to capture callbacks, enqueue one with transaction.on_commit(), assert that the captured list contains one callback and that the callback has not run, then invoke the captured callback and assert that it has run.",
+      "path": "django/db/backends/base/base.py",
+      "start": 722,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Existing regression coverage: tests/transaction_hooks/tests.py contains TestConnectionOnCommit tests for immediate execution, delayed execution until commit, rollback discarding hooks, nested savepoints, hook ordering, clearing after commit or rollback, reconnect clearing, errors in hooks, database queries in hooks, transactions in hooks, hooks in hooks, non-autocommit errors, and non-callable errors.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Existing regression coverage: tests/transaction_hooks/tests.py contains TestConnectionOnCommit tests for immediate execution, delayed execution until commit, rollback discarding hooks, nested savepoints, hook ordering, clearing after commit or rollback, reconnect clearing, errors in hooks, database queries in hooks, transactions in hooks, hooks in hooks, non-autocommit errors, and non-callable errors.",
+      "path": "django/db/backends/base/base.py",
+      "start": 724,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Existing regression coverage: tests/backends/tests.py contains CaptureOnCommitCallbacksTests for capturing callbacks, using another database, executing callbacks, pre-existing callbacks, rolled-back savepoints, recursive execution, callback trees, and robust callbacks.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Existing regression coverage: tests/backends/tests.py contains CaptureOnCommitCallbacksTests for capturing callbacks, using another database, executing callbacks, pre-existing callbacks, rolled-back savepoints, recursive execution, callback trees, and robust callbacks.",
+      "path": "django/db/backends/base/base.py",
+      "start": 722,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Existing regression coverage: tests/test_utils/tests.py contains CaptureOnCommitCallbacksTests for default capture, using another database, filtering by database, execute=True, pre-existing callbacks, rolled-back savepoints, recursive execution, callback trees, and robust callbacks.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Existing regression coverage: tests/test_utils/tests.py contains CaptureOnCommitCallbacksTests for default capture, using another database, filtering by database, execute=True, pre-existing callbacks, rolled-back savepoints, recursive execution, callback trees, and robust callbacks.",
+      "path": "django/db/backends/base/base.py",
+      "start": 722,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "un_on_commit and resets self.run_on_commit to an empty list.",
+      "path": "django/db/backends/base/base.py",
+      "start": 722,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "un_on_commit and resets self.run_on_commit to an empty list.",
+      "path": "django/db/backends/base/base.py",
+      "start": 730,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "The `savepoint_rollback` method rolls back to a savepoint and does nothing if savepoints are not supported.",
+      "path": "django/db/backends/base/base.py",
+      "start": 400,
+      "quote": "def savepoint_rollback(self, sid): \"\"\" Roll back to a savepoint. Do nothing if savepoints are not supported. \"\"\" if not self._savepoint_allowed(): return",
+      "accepted": true
+    },
+    {
+      "claim": "It first checks `self._savepoint_allowed()` and returns immediately if that check fails.",
+      "path": "django/db/backends/base/base.py",
+      "start": 400,
+      "quote": "if not self._savepoint_allowed(): return",
+      "accepted": true
+    },
+    {
+      "claim": "It then calls `self.validate_thread_sharing()` to ensure the connection is not accessed by another thread.",
+      "path": "django/db/backends/base/base.py",
+      "start": 400,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "It then calls `self.validate_thread_sharing()` to ensure the connection is not accessed by another thread.",
+      "path": "django/db/backends/base/base.py",
+      "start": 632,
+      "quote": "def validate_thread_sharing(self): \"\"\" Validate that the connection isn't accessed by another thread than the one which originally created it, unless the connection was explicitly authorized to be shared between threads (via the `inc_thread_sharing()` method). Raise an exception if the validation fails. \"\"\" if not (self.allow_thread_sharing or self._thread_ident == _thread.get_ident()): raise DatabaseError( \"DatabaseWrapper objects created in a \" \"thread can only be used in that same thread. The object \" \"with alias '%s' was created in thread id %s and this is \" \"thread id %s.\" % (self.alias, self._thread_ident, _thread.get_ident()) )",
+      "accepted": true
+    },
+    {
+      "claim": "Next, it calls `self._savepoint_rollback(sid)` to perform the actual database rollback.",
+      "path": "django/db/backends/base/base.py",
+      "start": 400,
+      "quote": "self.validate_thread_sharing() self._savepoint_rollback(sid)",
+      "accepted": true
+    },
+    {
+      "claim": "Finally, it removes any callbacks registered while the savepoint was active by filtering `self.run_on_commit` to exclude entries where `sid` is in the `sids` set.",
+      "path": "django/db/backends/base/base.py",
+      "start": 400,
+      "quote": "# Remove any callbacks registered while this savepoint was active. self.run_on_commit = [ (sids, func, robust) for (sids, func, robust) in self.run_on_commit if sid not in sids ]",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: Verify that rolling back to a savepoint removes only the callbacks registered during that savepoint's lifetime, while preserving callbacks from outer savepoints or the main transaction.",
+      "path": "django/db/backends/base/base.py",
+      "start": 400,
+      "quote": "# Remove any callbacks registered while this savepoint was active. self.run_on_commit = [ (sids, func, robust) for (sids, func, robust) in self.run_on_commit if sid not in sids ]",
+      "accepted": true
+    },
+    {
+      "claim": "_, func, robust = current_run_on_commit.pop(0)",
+      "path": "django/db/backends/base/base.py",
+      "start": 736,
+      "quote": "_, func, robust = current_run_on_commit.pop(0)",
+      "accepted": true
+    },
+    {
+      "claim": "f\"Error calling {func.__qualname__} in on_commit() during \"",
+      "path": "django/db/backends/base/base.py",
+      "start": 736,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "f\"Error calling {func.__qualname__} in on_commit() during \"",
+      "path": "django/db/backends/base/base.py",
+      "start": 758,
+      "quote": "f\"Error calling {func.__qualname__} in on_commit() during \"",
+      "accepted": true
+    },
+    {
+      "claim": "The `run_and_clear_commit_hooks` method executes and clears all registered transaction commit callbacks.",
+      "path": "django/db/backends/base/base.py",
+      "start": 747,
+      "quote": "def run_and_clear_commit_hooks(self): self.validate_no_atomic_block() current_run_on_commit = self.run_on_commit self.run_on_commit = [] while current_run_on_commit: _, func, robust = current_run_on_commit.pop(0) if robust: try: func() except Exception as e: logger.error( f\"Error calling {func.__qualname__} in on_commit() during \" f\"transaction (%s).\", e, exc_info=True, ) else: func()",
+      "accepted": true
+    },
+    {
+      "claim": "It first validates that no atomic block is active by calling `self.validate_no_atomic_block()`.",
+      "path": "django/db/backends/base/base.py",
+      "start": 747,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "It first validates that no atomic block is active by calling `self.validate_no_atomic_block()`.",
+      "path": "django/db/backends/base/base.py",
+      "start": 507,
+      "quote": "def validate_no_atomic_block(self): \"\"\"Raise an error if an atomic block is active.\"\"\" if self.in_atomic_block: raise TransactionManagementError( \"This is forbidden when an 'atomic' block is active.\" )",
+      "accepted": true
+    },
+    {
+      "claim": "It then stores the current callbacks in `current_run_on_commit` and resets `self.run_on_commit` to an empty list.",
+      "path": "django/db/backends/base/base.py",
+      "start": 747,
+      "quote": "current_run_on_commit = self.run_on_commit self.run_on_commit = []",
+      "accepted": true
+    },
+    {
+      "claim": "The method iterates through the stored callbacks, popping each one and unpacking it into `_, func, robust`.",
+      "path": "django/db/backends/base/base.py",
+      "start": 747,
+      "quote": "while current_run_on_commit: _, func, robust = current_run_on_commit.pop(0)",
+      "accepted": true
+    },
+    {
+      "claim": "For each callback, if the `robust` flag is true, it executes the callback inside a try-except block.",
+      "path": "django/db/backends/base/base.py",
+      "start": 747,
+      "quote": "_, func, robust = current_run_on_commit.pop(0) if robust: try: func() except Exception as e: logger.error( f\"Error calling {func.__qualname__} in on_commit() during \" f\"transaction (%s).\", e, exc_info=True, )",
+      "accepted": true
+    },
+    {
+      "claim": "If an exception occurs during a robust callback, it logs an error message using `logger.error` with the callback's qualified name and the exception details.",
+      "path": "django/db/backends/base/base.py",
+      "start": 747,
+      "quote": "if robust: try: func() except Exception as e: logger.error( f\"Error calling {func.__qualname__} in on_commit() during \" f\"transaction (%s).\", e, exc_info=True, )",
+      "accepted": true
+    },
+    {
+      "claim": "If the `robust` flag is false, it executes the callback directly without exception handling.",
+      "path": "django/db/backends/base/base.py",
+      "start": 747,
+      "quote": "_, func, robust = current_run_on_commit.pop(0) if robust: try: func() except Exception as e: logger.error( f\"Error calling {func.__qualname__} in on_commit() during \" f\"transaction (%s).\", e, exc_info=True, ) else: func()",
+      "accepted": true
+    },
+    {
+      "claim": "The method continues processing all callbacks until the list is empty.",
+      "path": "django/db/backends/base/base.py",
+      "start": 747,
+      "quote": "while current_run_on_commit: _, func, robust = current_run_on_commit.pop(0)",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: Verify that robust callbacks log errors without stopping execution, while non-robust callbacks propagate exceptions immediately.",
+      "path": "django/db/backends/base/base.py",
+      "start": 747,
+      "quote": "_, func, robust = current_run_on_commit.pop(0) if robust: try: func() except Exception as e: logger.error( f\"Error calling {func.__qualname__} in on_commit() during \" f\"transaction (%s).\", e, exc_info=True, ) else: func()",
+      "accepted": true
+    },
+    {
+      "claim": "Interpretation: The method ensures all callbacks are attempted even if some fail, provided they are marked as robust.",
+      "path": "django/db/backends/base/base.py",
+      "start": 747,
+      "quote": "while current_run_on_commit: _, func, robust = current_run_on_commit.pop(0) if robust: try: func() except Exception as e: logger.error( f\"Error calling {func.__qualname__} in on_commit() during \" f\"transaction (%s).\", e, exc_info=True, ) else: func()",
+      "accepted": true
+    },
+    {
+      "claim": "The `captureOnCommitCallbacks` context manager captures callbacks registered with `transaction.on_commit()` during its execution.",
+      "path": "django/test/testcases.py",
+      "start": 1471,
+      "quote": "start_count = len(connections[using].run_on_commit) try: yield callbacks finally: while True: callback_count = len(connections[using].run_on_commit) for _, callback, robust in connections[using].run_on_commit[ start_count: ]: callbacks.append(callback)",
+      "accepted": true
+    },
+    {
+      "claim": "It records the initial callback count using `start_count = len(connections[using].run_on_commit)` and yields a list to collect callbacks.",
+      "path": "django/test/testcases.py",
+      "start": 1471,
+      "quote": "start_count = len(connections[using].run_on_commit) try: yield callbacks",
+      "accepted": true
+    },
+    {
+      "claim": "In the `finally` block, it loops while the callback count changes, iterating over new callbacks from `start_count` onward.",
+      "path": "django/test/testcases.py",
+      "start": 1471,
+      "quote": "while True: callback_count = len(connections[using].run_on_commit) for _, callback, robust in connections[using].run_on_commit[ start_count: ]:",
+      "accepted": true
+    },
+    {
+      "claim": "Each callback is appended to the `callbacks` list.",
+      "path": "django/test/testcases.py",
+      "start": 1471,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Each callback is appended to the `callbacks` list.",
+      "path": "django/test/testcases.py",
+      "start": 1463,
+      "quote": "for _, callback, robust in connections[using].run_on_commit[ start_count: ]: callbacks.append(callback)",
+      "accepted": true
+    },
+    {
+      "claim": "If `execute=True`, callbacks are executed: robust callbacks are wrapped in a try-except block that logs errors with `logger.error` using the callback's `__qualname__` and exception info, while non-robust callbacks are called directly without error handling.",
+      "path": "django/test/testcases.py",
+      "start": 1471,
+      "quote": "if execute: if robust: try: callback() except Exception as e: logger.error( f\"Error calling {callback.__qualname__} in \" f\"on_commit() (%s).\", e, exc_info=True, ) else: callback()",
+      "accepted": true
+    },
+    {
+      "claim": "The loop continues until no new callbacks are added, ensuring all registered callbacks are processed.",
+      "path": "django/test/testcases.py",
+      "start": 1471,
+      "quote": "while True: callback_count = len(connections[using].run_on_commit)",
+      "accepted": true
+    },
+    {
+      "claim": "This mechanism supports testing transaction behavior by capturing and optionally executing callbacks, with robust handling for failures.",
+      "path": "django/test/testcases.py",
+      "start": 1471,
+      "quote": "start_count = len(connections[using].run_on_commit) try: yield callbacks finally: while True: callback_count = len(connections[using].run_on_commit) for _, callback, robust in connections[using].run_on_commit[ start_count: ]: callbacks.append(callback) if execute: if robust: try: callback() except Exception as e: logger.error( f\"Error calling {callback.__qualname__} in \" f\"on_commit() (%s).\", e, exc_info=True, ) else: callback()",
+      "accepted": true
+    },
+    {
+      "claim": "connection.savepoint_ids.append(sid) records the savepoint identifier when a nested atomic block creates a savepoint.",
+      "path": "django/db/transaction.py",
+      "start": 190,
+      "quote": "if self.savepoint and not connection.needs_rollback: sid = connection.savepoint() connection.savepoint_ids.append(sid)",
+      "accepted": true
+    },
+    {
+      "claim": "The append occurs only when self.savepoint is true and connection.needs_rollback is false.",
+      "path": "django/db/transaction.py",
+      "start": 190,
+      "quote": "if self.savepoint and not connection.needs_rollback:",
+      "accepted": true
+    },
+    {
+      "claim": "If savepoint is false or a rollback is already pending, the code appends None instead.",
+      "path": "django/db/transaction.py",
+      "start": 190,
+      "quote": "if self.savepoint and not connection.needs_rollback: sid = connection.savepoint() connection.savepoint_ids.append(sid) else:",
+      "accepted": true
+    },
+    {
+      "claim": "The second condition prevents useless savepoints and avoids overwriting needs_rollback until rollback occurs.",
+      "path": "django/db/transaction.py",
+      "start": 190,
+      "quote": "# We're already in a transaction; create a savepoint, unless we # were told not to or we're already waiting for a rollback. The # second condition avoids creating useless savepoints and prevents # overwriting needs_rollback until the rollback is performed.",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: verify that a nested successful savepoint appends its identifier, while a disabled savepoint or pending rollback appends None.",
+      "path": "django/db/transaction.py",
+      "start": 190,
+      "quote": "if connection.in_atomic_block: # We're already in a transaction; create a savepoint, unless we # were told not to or we're already waiting for a rollback. The # second condition avoids creating useless savepoints and prevents # overwriting needs_rollback until the rollback is performed. if self.savepoint and not connection.needs_rollback: sid = connection.savepoint() connection.savepoint_ids.append(sid) else:",
+      "accepted": true
+    },
+    {
+      "claim": "non-robust callbacks are called directly without error handling.",
+      "path": "django/test/testcases.py",
+      "start": 1463,
+      "quote": "for _, callback, robust in connections[using].run_on_commit[ start_count: ]: callbacks.append(callback) if execute: if robust: try: callback() except Exception as e: logger.error(",
+      "accepted": true
+    }
+  ],
+  "elapsed": 283.1564611659851,
+  "rank": 0
+}

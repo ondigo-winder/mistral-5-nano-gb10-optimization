@@ -1,0 +1,1465 @@
+{
+  "tag": "long-262144-tech",
+  "q": "Produce an interoperability review for a JSON parser and generator. Distinguish normative strength, potential behavior differences, machine limits, and design at least six concrete positive or negative tests. Cover duplicate names, ordering, numbers, encoding, byte order marks and parser extensions.",
+  "text": "An object whose names are all unique is interoperable in the sense that all software implementations receiving that object will agree on the name-value mappings. [S1]\n\nWhen the names within an object are not unique, the behavior of software that receives such an object is unpredictable. [S1]\n\nMany implementations report the last name/value pair only. [S1]\n\nOther implementations report an error or fail to parse the object. [S1]\n\nSome implementations report all of the name/value pairs, including duplicates. [S1]\n\nJSON parsing libraries have been observed to differ as to whether or not they make the ordering of object members visible to calling software. [S1]\n\nImplementations whose behavior does not depend on member ordering will be interoperable in the sense that they will not be affected by these differences. [S1]\n\nProposed test: Create a JSON object with duplicate names and verify that different parsers produce different results (last pair only, error, or all pairs). [S1]\n\nProposed test: Create a JSON object with unique names and verify that all parsers produce identical name-value mappings. [S1]\n\nJSON parsing libraries differ on whether they expose object member ordering to calling software. [S1]\n\nImplementations whose behavior does not depend on member ordering will be interoperable. [S1]\n\nThis means parsers that ignore ordering differences will produce consistent results across different implementations. [S1]\n\nMany implementations report the last name/value pair only when duplicate names are present. [S4]\n\nOther implementations report an error or fail to parse the object when duplicate names are present. [S4]\n\nSome implementations report all of the name/value pairs, including duplicates, when names are not unique. [S4]\n\nInfinity and NaN are not permitted as numeric values in JSON. [S6]\n\nThe grammar defines `number = [ minus ] int [ frac ] [ exp ]`, which does not include representations for Infinity or NaN. [S6]\n\nThe excerpt explicitly states: \"Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted.\" [S6]\n\nA JSON parser must reject any input containing the literal tokens `Infinity` or `NaN` because they fall outside the defined grammar. [S6]\n\nA JSON generator must not produce `Infinity` or `NaN` as output values. [S6]\n\nProposed test: Attempt to parse the string `Infinity` and verify that the parser raises an error. [S6]\n\nProposed test: Attempt to generate a JSON text containing the value `Infinity` and verify that the generator refuses or raises an error. [S6]\n\nInterpretation: The prohibition on Infinity and NaN is normative, as indicated by the word \"not permitted\" in the excerpt. [S6]\n\nIEEE 754 binary64 (double precision) is generally available and widely used, enabling good interoperability when implementations expect no more precision or range than it provides. [S7]\n\nImplementations will approximate JSON numbers within the expected precision of binary64. [S7]\n\nA JSON number such as 1E400 or 3.141592653589793238462643383279 may indicate potential interoperability problems. [S7]\n\nSuch numbers suggest the software that created them expects receiving software to have greater capabilities for numeric magnitude and precision than is widely available. [S7]\n\nWhen binary64 software is used, numbers that are integers and are in the range [-(2**53)+1, (2**53)-1] are interoperable. [S7]\n\nIn this range, implementations will agree exactly on their numeric values. [S7]\n\nThis prohibition is normative, as indicated by the word \"not permitted\" in the excerpt. [S8]\n\nProposed test: Verify that a JSON parser rejects the literal tokens \"Infinity\" and \"NaN\" as invalid JSON values. [S8]\n\nProposed test: Verify that a JSON generator does not produce \"Infinity\" or \"NaN\" as output values. [S8]\n\nInterpretation: The excerpt explicitly forbids these values because they fall outside the defined numeric grammar. [S8]\n\nJSON text exchanged between systems that are not part of a closed ecosystem MUST be encoded using UTF-8. [S12]\n\nImplementations MUST NOT add a byte order mark (U+FEFF) to the beginning of a networked-transmitted JSON text. [S11]\n\nIn the interests of interoperability, implementations that parse JSON texts MAY ignore the presence of a byte order mark rather than treating it as an error. [S11]\n\nProposed test: A generator that adds U+FEFF to the start of a networked JSON text violates the MUST NOT requirement. [S11]\n\nProposed test: A parser that ignores a leading U+FEFF byte order mark instead of raising an error is permitted by the MAY clause. [S11]\n\nA JSON parser MUST accept all texts that conform to the JSON grammar. [S13]\n\nA JSON parser MAY accept non-JSON forms or extensions. [S13]\n\nAn implementation may set limits on the size of texts that it accepts. [S13]\n\nAn implementation may set limits on the maximum depth of nesting. [S13]\n\nAn implementation may set limits on the range and precision of numbers. [S13]\n\nAn implementation may set limits on the length and character contents of strings. [S13]\n\nProposed test: Verify that a parser rejects a text exceeding its configured size limit. [S13]\n\nProposed test: Verify that a parser rejects a number exceeding its configured range or precision limit. [S13]\n\nInterpretation: Accepting non-JSON extensions is optional, not required. [S13]\n\nA JSON generator produces JSON text. [S14]\n\nThe resulting text MUST strictly conform to the JSON grammar. [S14]\n\nThe word \"MUST\" indicates a normative requirement, not a suggestion. [S14]\n\nThe generator's output must match the JSON grammar defined in the specification. [S14]\n\nThis requirement ensures that generated JSON is valid and interoperable. [S14]\n\nThe excerpt does not specify particular limits, figures, or conditions for this requirement. [S14]\n\nProposed test: Generate a JSON text and verify it conforms to the JSON grammar. [S14]\n\nProposed test: Attempt to generate JSON that violates the grammar and confirm the generator rejects it. [S14]\n\nProposed interpretation: The generator must not produce output that parsers would reject as invalid JSON. [S14]",
+  "words": 935,
+  "sources": [
+    {
+      "path": "rfc8259.txt",
+      "start": 331,
+      "end": 354,
+      "digest": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+    },
+    {
+      "path": "rfc8259.txt",
+      "start": 330,
+      "end": 353,
+      "digest": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+    },
+    {
+      "path": "rfc8259.txt",
+      "start": 345,
+      "end": 368,
+      "digest": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+    },
+    {
+      "path": "rfc8259.txt",
+      "start": 319,
+      "end": 342,
+      "digest": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+    },
+    {
+      "path": "rfc8259.txt",
+      "start": 321,
+      "end": 344,
+      "digest": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+    },
+    {
+      "path": "rfc8259.txt",
+      "start": 373,
+      "end": 396,
+      "digest": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+    },
+    {
+      "path": "rfc8259.txt",
+      "start": 415,
+      "end": 438,
+      "digest": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+    },
+    {
+      "path": "rfc8259.txt",
+      "start": 376,
+      "end": 399,
+      "digest": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+    },
+    {
+      "path": "rfc8259.txt",
+      "start": 408,
+      "end": 431,
+      "digest": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+    },
+    {
+      "path": "rfc8259.txt",
+      "start": 470,
+      "end": 493,
+      "digest": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+    },
+    {
+      "path": "rfc8259.txt",
+      "start": 499,
+      "end": 522,
+      "digest": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+    },
+    {
+      "path": "rfc8259.txt",
+      "start": 485,
+      "end": 508,
+      "digest": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+    },
+    {
+      "path": "rfc8259.txt",
+      "start": 541,
+      "end": 564,
+      "digest": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+    },
+    {
+      "path": "rfc8259.txt",
+      "start": 562,
+      "end": 585,
+      "digest": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+    }
+  ],
+  "chapter_words": [
+    263,
+    330,
+    342
+  ],
+  "gaps": [
+    1
+  ],
+  "status": "review",
+  "calls": [
+    {
+      "stage": "chapter",
+      "sample": "An object whose names are all unique is interoperable in the sense that all software implementations receiving that object will agree on the",
+      "seconds": 8.994960829033516,
+      "prompt_hash": "10d988e56cf27db932cf67891494dbf0835c9920b2ec87a4f67ed579e2115f79",
+      "finish": "stop",
+      "ttft": 0.21402317902538925,
+      "generated": 223,
+      "cached": 262272,
+      "n": 262621,
+      "decode_tps": 25.28203807480566
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.7988987159915268,
+      "prompt_hash": "40b220a45237ee0bb0f8806d6aedea66943aeeb799e769c7f0c429051bf36cba",
+      "finish": "stop",
+      "ttft": 0.29966657201293856,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262725,
+      "decode_tps": 26.03998992612455
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.109779592952691,
+      "prompt_hash": "5e1b59ed09792bfa3d7fc652ba0f514ee4032a61c0e4c340b41658ab3ede096e",
+      "finish": "stop",
+      "ttft": 0.2998579000122845,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262719,
+      "decode_tps": 25.92843256705456
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.7968769770814106,
+      "prompt_hash": "1928afe7e27c3df64da3d0f635bc9b3df111c920b1a793c561cf6a08302b06a7",
+      "finish": "stop",
+      "ttft": 0.2973545310087502,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262707,
+      "decode_tps": 26.02485654490294
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1168481969507411,
+      "prompt_hash": "b6fa10e6bf363196ea341a08e3933bb9f5fb35d92f3f6dfd6f715e5f0df09ebf",
+      "finish": "stop",
+      "ttft": 0.29940367699600756,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262709,
+      "decode_tps": 25.689816846729716
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.8088725280249491,
+      "prompt_hash": "870f9668838f75ae795efee09cfd9f6bc5b0ccae91c8e917cbb6cadbde317af6",
+      "finish": "stop",
+      "ttft": 0.3012078480096534,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262710,
+      "decode_tps": 25.60745411638311
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.7974516950780526,
+      "prompt_hash": "fdd7ba52a7d30d39610d0a5468d74c1383e0ff454881057b28de5ea31bf8ae42",
+      "finish": "stop",
+      "ttft": 0.29848598304670304,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262722,
+      "decode_tps": 26.053894459151177
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.9569110750453547,
+      "prompt_hash": "cd099526dfac7efd74adfab940856402ca0f77b704b90051e890803e18dfb484",
+      "finish": "stop",
+      "ttft": 0.29920644604135305,
+      "generated": 18,
+      "cached": 262272,
+      "n": 262724,
+      "decode_tps": 25.847468985803
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.954300650046207,
+      "prompt_hash": "ef64b7c9c236ee9954e6a5e52043b299c45f9b618c7f25a68962494bad6d2889",
+      "finish": "stop",
+      "ttft": 0.2990423660958186,
+      "generated": 18,
+      "cached": 262272,
+      "n": 262728,
+      "decode_tps": 25.9439680754759
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.7928191809915006,
+      "prompt_hash": "dfd6391273aa2fe3c44836e4422a886a67273d7e9f7169dda9c182fa7d0d18e6",
+      "finish": "stop",
+      "ttft": 0.2967427880503237,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262720,
+      "decode_tps": 26.205641278200265
+    },
+    {
+      "stage": "chapter",
+      "sample": "JSON parsing libraries differ on whether they expose object member ordering to calling software. Implementations whose behavior does not dep",
+      "seconds": 2.0148942510131747,
+      "prompt_hash": "25a77ca90579beecb37bcf27a4738a9e89edc255c028181c3c7deeed3353c0a4",
+      "finish": "stop",
+      "ttft": 0.21173980901949108,
+      "generated": 47,
+      "cached": 262272,
+      "n": 262620,
+      "decode_tps": 25.51084861546271
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.7942130480660126,
+      "prompt_hash": "4b82a71fdfffde837d38f01d9ded8396cd54f0cf20f770cc721502beee02937b",
+      "finish": "stop",
+      "ttft": 0.2972464670892805,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262712,
+      "decode_tps": 26.158700600048313
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.9545148899778724,
+      "prompt_hash": "2e7fcbeaa4a3fe273ed1065b0e414fc663428db7586c811925f428925096562e",
+      "finish": "stop",
+      "ttft": 0.2982038079062477,
+      "generated": 18,
+      "cached": 262272,
+      "n": 262712,
+      "decode_tps": 25.90235098017856
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.9446482609491795,
+      "prompt_hash": "db305e3c4e5cd587ded48438c2f2264246a211abbd9d451d19411652509c006a",
+      "finish": "stop",
+      "ttft": 0.2964557009981945,
+      "generated": 18,
+      "cached": 262272,
+      "n": 262713,
+      "decode_tps": 26.22677434200341
+    },
+    {
+      "stage": "chapter",
+      "sample": "An object whose names are all unique is interoperable in the sense that all software implementations receiving that object will agree on the",
+      "seconds": 5.787572497036308,
+      "prompt_hash": "30e56c4de71544f9e1c75bd09c1b0a9bac4fb8e313ce65dcb204d8d905010723",
+      "finish": "stop",
+      "ttft": 0.32570517202839255,
+      "generated": 140,
+      "cached": 262272,
+      "n": 262795,
+      "decode_tps": 25.449171817771784
+    },
+    {
+      "stage": "chapter",
+      "sample": "JSON parsing libraries have been observed to differ as to whether or not they make the ordering of object members visible to calling softwar",
+      "seconds": 6.2538057890487835,
+      "prompt_hash": "e3c11abb191c030b9982555f5c689bb598f1b4c1977349e32b049f2c33b0a0ef",
+      "finish": "stop",
+      "ttft": 0.3355355600360781,
+      "generated": 151,
+      "cached": 262272,
+      "n": 262793,
+      "decode_tps": 25.34524349102309
+    },
+    {
+      "stage": "chapter",
+      "sample": "An object whose names are all unique is interoperable, meaning all software implementations receiving that object will agree on the name-val",
+      "seconds": 6.4024975809734315,
+      "prompt_hash": "d76f4afdd9c8ca571dba9e6e6c1ced1575d4c769de1462e8624144d0b071e9f8",
+      "finish": "stop",
+      "ttft": 0.34149451891425997,
+      "generated": 154,
+      "cached": 262272,
+      "n": 262841,
+      "decode_tps": 25.24334642853977
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.8026720649795607,
+      "prompt_hash": "a539f64bbe8807287149e919668bff78bd5ec7b35d00a19914019911ccc9f5db",
+      "finish": "stop",
+      "ttft": 0.30401678394991904,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262749,
+      "decode_tps": 26.070113953585583
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1175156669924036,
+      "prompt_hash": "308513f81763aef1c4729119fd8d3fee363d4172af9d00a8691689d4414d01f8",
+      "finish": "stop",
+      "ttft": 0.3032281630439684,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262751,
+      "decode_tps": 25.78941700341975
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1447733980603516,
+      "prompt_hash": "db8103b2fde567b414687954dcfdd63d2746f962c0ee8bb56de358d4addbc61d",
+      "finish": "stop",
+      "ttft": 0.3149923050077632,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262753,
+      "decode_tps": 25.307879603216143
+    },
+    {
+      "stage": "chapter",
+      "sample": "JSON parsing libraries have been observed to differ as to whether or not they make the ordering of object members visible to calling softwar",
+      "seconds": 2.392124398960732,
+      "prompt_hash": "b82137b66c6f40be9b8f53136b94b4311f21e56cdbe03a7acaf337b41d0cb541",
+      "finish": "stop",
+      "ttft": 0.340972425066866,
+      "generated": 53,
+      "cached": 262272,
+      "n": 262836,
+      "decode_tps": 25.351607614566092
+    },
+    {
+      "stage": "chapter",
+      "sample": "Infinity and NaN are not permitted as numeric values in JSON.\n\nThe grammar defines `number = [ minus ] int [ frac ] [ exp ]`, which does not",
+      "seconds": 11.280280007980764,
+      "prompt_hash": "c69786d28954f3d118afcc82c5cf6d2e4d5faf608486f93a36cb71ab5ab44df5",
+      "finish": "stop",
+      "ttft": 0.21814811101648957,
+      "generated": 281,
+      "cached": 262272,
+      "n": 262643,
+      "decode_tps": 25.311576702212257
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.7944302160758525,
+      "prompt_hash": "7d28759eda0af536830967adc132987bd433d0316bb9d8058b8517d10059f7c1",
+      "finish": "stop",
+      "ttft": 0.2967560200486332,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262735,
+      "decode_tps": 26.12150700955569
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.9681690440047532,
+      "prompt_hash": "77af18a6735c1606b4f1666cb3743c55014bcf87053494707aa4227a3f8ea5a7",
+      "finish": "stop",
+      "ttft": 0.3021073329728097,
+      "generated": 18,
+      "cached": 262272,
+      "n": 262750,
+      "decode_tps": 25.523160569703876
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1132336310110986,
+      "prompt_hash": "8fb9af96429b06209300856f857c461877aca48498303aad9b0fa3d1cdab5038",
+      "finish": "stop",
+      "ttft": 0.2988375660497695,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262751,
+      "decode_tps": 25.78597921024725
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1158294000197202,
+      "prompt_hash": "0c07089f412050e20dbfc014132b15c6ba712d6d25960f33c12cb7b9c0dbf727",
+      "finish": "stop",
+      "ttft": 0.3003606020938605,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262749,
+      "decode_tps": 25.752058268094846
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.114429114968516,
+      "prompt_hash": "31965b61de71b54ba0cf8cf0aa459b8072f95fe287c5c4a949ac276a83453ac0",
+      "finish": "stop",
+      "ttft": 0.299382364959456,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262740,
+      "decode_tps": 25.765393211820754
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.114570891018957,
+      "prompt_hash": "7d0b7fce3455128b6f991fb862a77e33604f4a69705e393f2ab991ffc829f9ca",
+      "finish": "stop",
+      "ttft": 0.30066319403704256,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262743,
+      "decode_tps": 25.80145153789673
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1250879019498825,
+      "prompt_hash": "26122542e24c104a8434c950c8d616e98f26a6cde25e33eeed5e0ecc3881d5cc",
+      "finish": "stop",
+      "ttft": 0.3027767710154876,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262749,
+      "decode_tps": 25.53777908385799
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.115403417032212,
+      "prompt_hash": "3dc22f40f5eb192cbae1f40d9d6f463ad61b9dc53c3b47e6dd13bf07b7a2c857",
+      "finish": "stop",
+      "ttft": 0.29926022107247263,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262748,
+      "decode_tps": 25.730778745640535
+    },
+    {
+      "stage": "chapter",
+      "sample": "IEEE 754 binary64 (double precision) is generally available and widely used, enabling good interoperability when implementations expect no m",
+      "seconds": 6.145635050954297,
+      "prompt_hash": "8489505de8e037c95dbaa8e69b27cf41a03cc68e7c77e2bc30043da30b99e23b",
+      "finish": "stop",
+      "ttft": 0.2996247479459271,
+      "generated": 150,
+      "cached": 262272,
+      "n": 262727,
+      "decode_tps": 25.48746791009319
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1563887989614159,
+      "prompt_hash": "86dd821e70916b646fee66f959b392175b262d0570cb273cc9ee97582737654c",
+      "finish": "stop",
+      "ttft": 0.34391563304234296,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262834,
+      "decode_tps": 25.847007483926827
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.8444654740160331,
+      "prompt_hash": "4a0f319ef34124881938d1936a672bc632d724b1009378e58bf80a7dec862bb8",
+      "finish": "stop",
+      "ttft": 0.33909516606945544,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262816,
+      "decode_tps": 25.723711495480696
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.156693611992523,
+      "prompt_hash": "427cd0d868f92cc4f8da7e60c44c0e27d2d71961d729e825e20e64c55d013c18",
+      "finish": "stop",
+      "ttft": 0.34458034799899906,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262832,
+      "decode_tps": 25.858462028724432
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1523997660260648,
+      "prompt_hash": "f2216f6c7fc1f469270ba93b6717f3f126c0efbb65bd9197524e953449ff7114",
+      "finish": "stop",
+      "ttft": 0.339462524978444,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262827,
+      "decode_tps": 25.832252404795227
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1579086349811405,
+      "prompt_hash": "da79517fceadbf555f7569b4c57f04a3946534fe673daed5a2afdfdcd3aa1f87",
+      "finish": "stop",
+      "ttft": 0.3434386869193986,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262837,
+      "decode_tps": 25.78364008392863
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1503702650079504,
+      "prompt_hash": "299612bfaaa2e83b2fe6119a1323ced502b213d1070a95a4258ea9b9928d4928",
+      "finish": "stop",
+      "ttft": 0.3356465200195089,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262815,
+      "decode_tps": 25.775608148376637
+    },
+    {
+      "stage": "chapter",
+      "sample": "Infinity and NaN are not permitted in JSON numeric values. This prohibition is normative, as indicated by the word \"not permitted\" in the ex",
+      "seconds": 7.430973537964746,
+      "prompt_hash": "e8ec7ad31b9b8c4d36b426bcc320d7084ac4fb653610f0e2010db8d24f5a0dfc",
+      "finish": "stop",
+      "ttft": 0.3405232459772378,
+      "generated": 180,
+      "cached": 262272,
+      "n": 262820,
+      "decode_tps": 25.245223170420804
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.112838048953563,
+      "prompt_hash": "fa93b11d1f8f1c0719f7cc15c3af0d1c69dd420e470432b9f258a1b76cd2a9c0",
+      "finish": "stop",
+      "ttft": 0.2970275799743831,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262707,
+      "decode_tps": 25.741273002143757
+    },
+    {
+      "stage": "chapter",
+      "sample": "IEEE 754 binary64 (double precision) is generally available and widely used, enabling good interoperability when implementations expect no m",
+      "seconds": 6.995765372994356,
+      "prompt_hash": "37de36c5937aaaf6332531e69d9e0a35c81f1e1944ee5ff4d9ee44fe9ff1a2e4",
+      "finish": "stop",
+      "ttft": 0.37754907994531095,
+      "generated": 168,
+      "cached": 262272,
+      "n": 262904,
+      "decode_tps": 25.23338503992324
+    },
+    {
+      "stage": "chapter",
+      "sample": "Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted.\n\nThis prohibition is normative,",
+      "seconds": 4.706860895967111,
+      "prompt_hash": "85018c11fcb99c33fc1e5c499046d7a23e47b9a900c78162209c7d80a8386eba",
+      "finish": "stop",
+      "ttft": 0.3726682369597256,
+      "generated": 111,
+      "cached": 262272,
+      "n": 262901,
+      "decode_tps": 25.37958246304449
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.152404954074882,
+      "prompt_hash": "e28a28dd142897061f7acdcdf152a1ed2ec0a9c5803a269f460300cd1359c815",
+      "finish": "stop",
+      "ttft": 0.3273960941005498,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262793,
+      "decode_tps": 25.454272091881965
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.117572198039852,
+      "prompt_hash": "d23e5e3bb951cc1aceca0fca3c2099ad288f2a0d00e2bffbc60bfbff39bd097c",
+      "finish": "stop",
+      "ttft": 0.2978299680398777,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262716,
+      "decode_tps": 25.617809149591643
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1383537270594388,
+      "prompt_hash": "9c5a887d8ef623a7524ff006ca19d4db2a92bbd3b1c47eed35673173e60da608",
+      "finish": "stop",
+      "ttft": 0.3252085259882733,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262790,
+      "decode_tps": 25.825645865383525
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1217038239119574,
+      "prompt_hash": "34150c2e4115054a28468ac9a2e0d7d0112f59addbc742ed7549b71787ac7266",
+      "finish": "stop",
+      "ttft": 0.2985142929246649,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262713,
+      "decode_tps": 25.51052851074727
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1492622010409832,
+      "prompt_hash": "ce1ca0389b21d179f83923d0e60916de79b0c25c7e823cd528f27bdf2260acf1",
+      "finish": "stop",
+      "ttft": 0.3271352080628276,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262785,
+      "decode_tps": 25.543498972010983
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1167827440658584,
+      "prompt_hash": "a30585000ad97cb489ed446bd040b915a80a66bdb81215550abad345cc8a0952",
+      "finish": "stop",
+      "ttft": 0.2973268430214375,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262708,
+      "decode_tps": 25.626760357982505
+    },
+    {
+      "stage": "chapter",
+      "sample": "JSON text exchanged between systems that are not part of a closed ecosystem MUST be encoded using UTF-8.\n\nImplementations MUST NOT add a byt",
+      "seconds": 6.473242191015743,
+      "prompt_hash": "64d2ac2c76971f6f19538ec97260ab0310721ff8f775b15693aca07eb6d68f6d",
+      "finish": "stop",
+      "ttft": 0.20339985797181726,
+      "generated": 159,
+      "cached": 262272,
+      "n": 262578,
+      "decode_tps": 25.199995726733544
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1213018919806927,
+      "prompt_hash": "aa69e7f8e74cbf9542801ffc004365edc90b387c054757ef66c3ec7017c648bc",
+      "finish": "stop",
+      "ttft": 0.29503594792913646,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262669,
+      "decode_tps": 25.41554586774748
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.8158783699618652,
+      "prompt_hash": "f779cea6eb78fc8138170a5f842a96cd4ddff373ec3a7622b40b6a726747fb9e",
+      "finish": "stop",
+      "ttft": 0.3201322590466589,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262753,
+      "decode_tps": 26.22310032044518
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.115912317065522,
+      "prompt_hash": "84a8d34262fc809d949af9a34b6d4cfb6779ca1abb3071447c2ca26ac62c1dce",
+      "finish": "stop",
+      "ttft": 0.29436919605359435,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262675,
+      "decode_tps": 25.561652776221234
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.7992053269408643,
+      "prompt_hash": "badf2fd6b55cef93bb3f3825e8f0897ebb1caae1ce8f585e757a261fa4c77970",
+      "finish": "stop",
+      "ttft": 0.2962320279330015,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262677,
+      "decode_tps": 25.846302429260316
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.11943900201004,
+      "prompt_hash": "adab96d2e5005fff923b74fe9597fc8dfb6581ef2ca9c24f23014308a70bb209",
+      "finish": "stop",
+      "ttft": 0.29607019491959363,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262675,
+      "decode_tps": 25.504973979046024
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1184284340124577,
+      "prompt_hash": "fd2594a710330bd80f8675d291de80b74caa798699466971ef171bbae6149bae",
+      "finish": "stop",
+      "ttft": 0.29561499203555286,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262677,
+      "decode_tps": 25.522188783820862
+    },
+    {
+      "stage": "chapter",
+      "sample": "A JSON parser MUST accept all texts that conform to the JSON grammar.\nA JSON parser MAY accept non-JSON forms or extensions.\nAn implementati",
+      "seconds": 7.144856983912177,
+      "prompt_hash": "f9b584e40e86784ee2901873990ae87d782ee93dc1e4b05e45de065514d1b19a",
+      "finish": "stop",
+      "ttft": 0.2988565769046545,
+      "generated": 173,
+      "cached": 262272,
+      "n": 262678,
+      "decode_tps": 25.12415859980696
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.817232419969514,
+      "prompt_hash": "d2e2c46d8e07e562ed8ef84860eb0a6d2105490c3255111810aafaccf8a05f16",
+      "finish": "stop",
+      "ttft": 0.3196656439686194,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262770,
+      "decode_tps": 26.127146399293803
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.8163445859681815,
+      "prompt_hash": "3e5f2f223f22cda76d9f1c9cfe188c5955608297012063b577de75bc04285962",
+      "finish": "stop",
+      "ttft": 0.3184032270219177,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262768,
+      "decode_tps": 26.10749190930918
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.8133510450134054,
+      "prompt_hash": "412ee53cbb8d6350f51fe6e352e4ce70f4d5ce43c7c0e77da3a0eb3fbbfdf928",
+      "finish": "stop",
+      "ttft": 0.3181165879359469,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262770,
+      "decode_tps": 26.250192841421573
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.8136029610177502,
+      "prompt_hash": "0ced8809d164ce34314705f8efa8d3c4a73b0ab6fca1a9ac1aa6e8fbfe002b20",
+      "finish": "stop",
+      "ttft": 0.3164739990606904,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262768,
+      "decode_tps": 26.150156186480427
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.8243428859859705,
+      "prompt_hash": "cbe446b501b0901dc96fc6aa6325bef3cc5d076d7f0a8fa5a3b6b01641972878",
+      "finish": "stop",
+      "ttft": 0.31784156197682023,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262769,
+      "decode_tps": 25.66627051850539
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.8171558859758079,
+      "prompt_hash": "b1d818649ce036a03ce48105c3cc46f2c8757d53c2006deaef5509400306ea8e",
+      "finish": "stop",
+      "ttft": 0.31975140899885446,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262770,
+      "decode_tps": 26.135671474067447
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1303363860351965,
+      "prompt_hash": "ffdc85995bdb9d9e90a052d7258bbe14a38c00288111356ce41261dcf7feb3b1",
+      "finish": "stop",
+      "ttft": 0.318468983983621,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262774,
+      "decode_tps": 25.8662928785333
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.1389597690431401,
+      "prompt_hash": "d1b15ee6b79d760d4a374478c2f3ae7964222af8a88aacd5e5b149fc96c645be",
+      "finish": "stop",
+      "ttft": 0.32222809200175107,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262776,
+      "decode_tps": 25.712238903323197
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.8151580389821902,
+      "prompt_hash": "e2a285433f79d4209bb5f8fe50d3410dc766fc4a7a27036ed25953f1955252a8",
+      "finish": "stop",
+      "ttft": 0.31762678700033575,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262771,
+      "decode_tps": 26.129011892652173
+    },
+    {
+      "stage": "chapter",
+      "sample": "A JSON generator produces JSON text. The resulting text MUST strictly conform to the JSON grammar.\n\nThe word \"MUST\" indicates a normative re",
+      "seconds": 5.434831933001988,
+      "prompt_hash": "c9ea0329a97ef1dde61f50ae2d5bb3b847deec6e8c715e49c1df3a27a5596bc8",
+      "finish": "stop",
+      "ttft": 0.19337089196778834,
+      "generated": 133,
+      "cached": 262272,
+      "n": 262535,
+      "decode_tps": 25.183817826098906
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.7297727609984577,
+      "prompt_hash": "369fabb246447d38ecbc29f1298261c1dd53df1faa15d315fe35afd75c78aac9",
+      "finish": "stop",
+      "ttft": 0.2175235190661624,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262619,
+      "decode_tps": 25.378270841283605
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0281946669565514,
+      "prompt_hash": "4d247c01cd4726227341905dae73486ae4744c4287fe4566e345942de0b9863b",
+      "finish": "stop",
+      "ttft": 0.21501807600725442,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262623,
+      "decode_tps": 25.824648955382177
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.8701795290689915,
+      "prompt_hash": "5999b76b79aad021006460954247b285336f6e1a36c9682c2495b28c9635ca09",
+      "finish": "stop",
+      "ttft": 0.2151018410222605,
+      "generated": 18,
+      "cached": 262272,
+      "n": 262627,
+      "decode_tps": 25.951120470443005
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.031581121031195,
+      "prompt_hash": "c4ece556b31df9f42210bd740d72c60f85ec4b5e5265668e0d60aa5202754e43",
+      "finish": "stop",
+      "ttft": 0.21621725894510746,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262626,
+      "decode_tps": 25.755372510957304
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0265360159100965,
+      "prompt_hash": "ed81ec0db11db3adc4a40f2c5d8a49fc8fe03b84f78bc04f758de13e25ba4028",
+      "finish": "stop",
+      "ttft": 0.2154328339966014,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262624,
+      "decode_tps": 25.89066405886652
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0363826680695638,
+      "prompt_hash": "f06c5c3955fc4423fb1a56e0e6b46d48a85e1fe8225964065992dd2affb32a15",
+      "finish": "stop",
+      "ttft": 0.21582573000341654,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262628,
+      "decode_tps": 25.592373942376117
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0313499009935185,
+      "prompt_hash": "92343c153f3cdb45ced30916e11ffa36afb1cbf4dd3c8f50adf3ac1e4480471c",
+      "finish": "stop",
+      "ttft": 0.21673851704690605,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262630,
+      "decode_tps": 25.77916343159806
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.035012565087527,
+      "prompt_hash": "3f4801cbfa1bc5a993d856990b41f1f29f34a3dc2f3ad03f86876ff5d0d78706",
+      "finish": "stop",
+      "ttft": 0.21778732305392623,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262632,
+      "decode_tps": 25.69670993977517
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.036303244996816,
+      "prompt_hash": "8c56f25aa52b441fc504a702f9e82c203eccbcbe6c75c8e8050b16846b65919c",
+      "finish": "stop",
+      "ttft": 0.21833235200028867,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262631,
+      "decode_tps": 25.673285174084008
+    }
+  ],
+  "checks": [
+    {
+      "claim": "An object whose names are all unique is interoperable in the sense that all software implementations receiving that object will agree on the name-value mappings.",
+      "path": "rfc8259.txt",
+      "start": 331,
+      "quote": "An object whose names are all unique is interoperable in the sense that all software implementations receiving that object will agree on the name-value mappings. When the names within an object are not",
+      "accepted": true
+    },
+    {
+      "claim": "When the names within an object are not unique, the behavior of software that receives such an object is unpredictable.",
+      "path": "rfc8259.txt",
+      "start": 331,
+      "quote": "the name-value mappings. When the names within an object are not unique, the behavior of software that receives such an object is unpredictable. Many implementations report the last name/value pair",
+      "accepted": true
+    },
+    {
+      "claim": "Many implementations report the last name/value pair only.",
+      "path": "rfc8259.txt",
+      "start": 331,
+      "quote": "unpredictable. Many implementations report the last name/value pair only. Other implementations report an error or fail to parse the",
+      "accepted": true
+    },
+    {
+      "claim": "Other implementations report an error or fail to parse the object.",
+      "path": "rfc8259.txt",
+      "start": 331,
+      "quote": "only. Other implementations report an error or fail to parse the Bray Standards Track [Page 6] RFC 8259 JSON December 2017 object, and some implementations report all of the name/value pairs,",
+      "accepted": true
+    },
+    {
+      "claim": "Some implementations report all of the name/value pairs, including duplicates.",
+      "path": "rfc8259.txt",
+      "start": 331,
+      "quote": "object, and some implementations report all of the name/value pairs, including duplicates.",
+      "accepted": true
+    },
+    {
+      "claim": "JSON parsing libraries have been observed to differ as to whether or not they make the ordering of object members visible to calling software.",
+      "path": "rfc8259.txt",
+      "start": 331,
+      "quote": "JSON parsing libraries have been observed to differ as to whether or not they make the ordering of object members visible to calling software. Implementations whose behavior does not depend on member",
+      "accepted": true
+    },
+    {
+      "claim": "Implementations whose behavior does not depend on member ordering will be interoperable in the sense that they will not be affected by these differences.",
+      "path": "rfc8259.txt",
+      "start": 331,
+      "quote": "JSON parsing libraries have been observed to differ as to whether or not they make the ordering of object members visible to calling software. Implementations whose behavior does not depend on member",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: Create a JSON object with duplicate names and verify that different parsers produce different results (last pair only, error, or all pairs).",
+      "path": "rfc8259.txt",
+      "start": 331,
+      "quote": "the name-value mappings. When the names within an object are not unique, the behavior of software that receives such an object is unpredictable. Many implementations report the last name/value pair only. Other implementations report an error or fail to parse the Bray Standards Track [Page 6] RFC 8259 JSON December 2017 object, and some implementations report all of the name/value pairs, including duplicates.",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: Create a JSON object with unique names and verify that all parsers produce identical name-value mappings.",
+      "path": "rfc8259.txt",
+      "start": 331,
+      "quote": "An object whose names are all unique is interoperable in the sense that all software implementations receiving that object will agree on the name-value mappings. When the names within an object are not",
+      "accepted": true
+    },
+    {
+      "claim": "JSON parsing libraries differ on whether they expose object member ordering to calling software.",
+      "path": "rfc8259.txt",
+      "start": 331,
+      "quote": "JSON parsing libraries have been observed to differ as to whether or not they make the ordering of object members visible to calling software. Implementations whose behavior does not depend on member",
+      "accepted": true
+    },
+    {
+      "claim": "Implementations whose behavior does not depend on member ordering will be interoperable.",
+      "path": "rfc8259.txt",
+      "start": 331,
+      "quote": "JSON parsing libraries have been observed to differ as to whether or not they make the ordering of object members visible to calling software. Implementations whose behavior does not depend on member",
+      "accepted": true
+    },
+    {
+      "claim": "This means parsers that ignore ordering differences will produce consistent results across different implementations.",
+      "path": "rfc8259.txt",
+      "start": 331,
+      "quote": "JSON parsing libraries have been observed to differ as to whether or not they make the ordering of object members visible to calling software. Implementations whose behavior does not depend on member",
+      "accepted": true
+    },
+    {
+      "claim": "Many implementations report the last name/value pair only when duplicate names are present.",
+      "path": "rfc8259.txt",
+      "start": 319,
+      "quote": "the name-value mappings. When the names within an object are not unique, the behavior of software that receives such an object is unpredictable. Many implementations report the last name/value pair only. Other implementations report an error or fail to parse the",
+      "accepted": true
+    },
+    {
+      "claim": "Other implementations report an error or fail to parse the object when duplicate names are present.",
+      "path": "rfc8259.txt",
+      "start": 319,
+      "quote": "the name-value mappings. When the names within an object are not unique, the behavior of software that receives such an object is unpredictable. Many implementations report the last name/value pair only. Other implementations report an error or fail to parse the",
+      "accepted": true
+    },
+    {
+      "claim": "Some implementations report all of the name/value pairs, including duplicates, when names are not unique.",
+      "path": "rfc8259.txt",
+      "start": 319,
+      "quote": "unpredictable. Many implementations report the last name/value pair only. Other implementations report an error or fail to parse the",
+      "accepted": true
+    },
+    {
+      "claim": "Infinity and NaN are not permitted as numeric values in JSON.",
+      "path": "rfc8259.txt",
+      "start": 373,
+      "quote": "Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted.",
+      "accepted": true
+    },
+    {
+      "claim": "The grammar defines `number = [ minus ] int [ frac ] [ exp ]`, which does not include representations for Infinity or NaN.",
+      "path": "rfc8259.txt",
+      "start": 373,
+      "quote": "Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted. number = [ minus ] int [ frac ] [ exp ]",
+      "accepted": true
+    },
+    {
+      "claim": "The excerpt explicitly states: \"Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted.\"",
+      "path": "rfc8259.txt",
+      "start": 373,
+      "quote": "Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted.",
+      "accepted": true
+    },
+    {
+      "claim": "A JSON parser must reject any input containing the literal tokens `Infinity` or `NaN` because they fall outside the defined grammar.",
+      "path": "rfc8259.txt",
+      "start": 373,
+      "quote": "Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted.",
+      "accepted": true
+    },
+    {
+      "claim": "A JSON generator must not produce `Infinity` or `NaN` as output values.",
+      "path": "rfc8259.txt",
+      "start": 373,
+      "quote": "Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted.",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: Attempt to parse the string `Infinity` and verify that the parser raises an error.",
+      "path": "rfc8259.txt",
+      "start": 373,
+      "quote": "Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted.",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: Attempt to generate a JSON text containing the value `Infinity` and verify that the generator refuses or raises an error.",
+      "path": "rfc8259.txt",
+      "start": 373,
+      "quote": "Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted.",
+      "accepted": true
+    },
+    {
+      "claim": "Interpretation: The prohibition on Infinity and NaN is normative, as indicated by the word \"not permitted\" in the excerpt.",
+      "path": "rfc8259.txt",
+      "start": 373,
+      "quote": "Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted.",
+      "accepted": true
+    },
+    {
+      "claim": "IEEE 754 binary64 (double precision) is generally available and widely used, enabling good interoperability when implementations expect no more precision or range than it provides.",
+      "path": "rfc8259.txt",
+      "start": 415,
+      "quote": "and precision of numbers accepted. Since software that implements IEEE 754 binary64 (double precision) numbers [IEEE754] is generally available and widely used, good interoperability can be achieved by implementations that expect no more precision or range than these provide, in the sense that implementations will approximate JSON",
+      "accepted": true
+    },
+    {
+      "claim": "Implementations will approximate JSON numbers within the expected precision of binary64.",
+      "path": "rfc8259.txt",
+      "start": 415,
+      "quote": "and precision of numbers accepted. Since software that implements IEEE 754 binary64 (double precision) numbers [IEEE754] is generally available and widely used, good interoperability can be achieved by implementations that expect no more precision or range than these provide, in the sense that implementations will approximate JSON numbers within the expected precision. A JSON number such as 1E400",
+      "accepted": true
+    },
+    {
+      "claim": "A JSON number such as 1E400 or 3.141592653589793238462643383279 may indicate potential interoperability problems.",
+      "path": "rfc8259.txt",
+      "start": 415,
+      "quote": "numbers within the expected precision. A JSON number such as 1E400 or 3.141592653589793238462643383279 may indicate potential interoperability problems, since it suggests that the software that created it expects receiving software to have greater capabilities for numeric magnitude and precision than is widely available.",
+      "accepted": true
+    },
+    {
+      "claim": "Such numbers suggest the software that created them expects receiving software to have greater capabilities for numeric magnitude and precision than is widely available.",
+      "path": "rfc8259.txt",
+      "start": 415,
+      "quote": "numbers within the expected precision. A JSON number such as 1E400 or 3.141592653589793238462643383279 may indicate potential interoperability problems, since it suggests that the software that created it expects receiving software to have greater capabilities for numeric magnitude and precision than is widely available.",
+      "accepted": true
+    },
+    {
+      "claim": "When binary64 software is used, numbers that are integers and are in the range [-(2**53)+1, (2**53)-1] are interoperable.",
+      "path": "rfc8259.txt",
+      "start": 415,
+      "quote": "Note that when such software is used, numbers that are integers and are in the range [-(2**53)+1, (2**53)-1] are interoperable in the sense that implementations will agree exactly on their numeric values.",
+      "accepted": true
+    },
+    {
+      "claim": "In this range, implementations will agree exactly on their numeric values.",
+      "path": "rfc8259.txt",
+      "start": 415,
+      "quote": "Note that when such software is used, numbers that are integers and are in the range [-(2**53)+1, (2**53)-1] are interoperable in the sense that implementations will agree exactly on their numeric values.",
+      "accepted": true
+    },
+    {
+      "claim": "This prohibition is normative, as indicated by the word \"not permitted\" in the excerpt.",
+      "path": "rfc8259.txt",
+      "start": 376,
+      "quote": "Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted.",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: Verify that a JSON parser rejects the literal tokens \"Infinity\" and \"NaN\" as invalid JSON values.",
+      "path": "rfc8259.txt",
+      "start": 470,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Proposed test: Verify that a JSON parser rejects the literal tokens \"Infinity\" and \"NaN\" as invalid JSON values.",
+      "path": "rfc8259.txt",
+      "start": 376,
+      "quote": "Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted.",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: Verify that a JSON generator does not produce \"Infinity\" or \"NaN\" as output values.",
+      "path": "rfc8259.txt",
+      "start": 470,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Proposed test: Verify that a JSON generator does not produce \"Infinity\" or \"NaN\" as output values.",
+      "path": "rfc8259.txt",
+      "start": 376,
+      "quote": "Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted.",
+      "accepted": true
+    },
+    {
+      "claim": "Interpretation: The excerpt explicitly forbids these values because they fall outside the defined numeric grammar.",
+      "path": "rfc8259.txt",
+      "start": 470,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "Interpretation: The excerpt explicitly forbids these values because they fall outside the defined numeric grammar.",
+      "path": "rfc8259.txt",
+      "start": 376,
+      "quote": "Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted.",
+      "accepted": true
+    },
+    {
+      "claim": "JSON text exchanged between systems that are not part of a closed ecosystem MUST be encoded using UTF-8.",
+      "path": "rfc8259.txt",
+      "start": 499,
+      "quote": "",
+      "accepted": false
+    },
+    {
+      "claim": "JSON text exchanged between systems that are not part of a closed ecosystem MUST be encoded using UTF-8.",
+      "path": "rfc8259.txt",
+      "start": 485,
+      "quote": "JSON text exchanged between systems that are not part of a closed ecosystem MUST be encoded using UTF-8 [RFC3629].",
+      "accepted": true
+    },
+    {
+      "claim": "Implementations MUST NOT add a byte order mark (U+FEFF) to the beginning of a networked-transmitted JSON text.",
+      "path": "rfc8259.txt",
+      "start": 499,
+      "quote": "Implementations MUST NOT add a byte order mark (U+FEFF) to the beginning of a networked-transmitted JSON text. In the interests of",
+      "accepted": true
+    },
+    {
+      "claim": "In the interests of interoperability, implementations that parse JSON texts MAY ignore the presence of a byte order mark rather than treating it as an error.",
+      "path": "rfc8259.txt",
+      "start": 499,
+      "quote": "Implementations MUST NOT add a byte order mark (U+FEFF) to the beginning of a networked-transmitted JSON text. In the interests of interoperability, implementations that parse JSON texts MAY ignore the presence of a byte order mark rather than treating it as an error.",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: A generator that adds U+FEFF to the start of a networked JSON text violates the MUST NOT requirement.",
+      "path": "rfc8259.txt",
+      "start": 499,
+      "quote": "Implementations MUST NOT add a byte order mark (U+FEFF) to the beginning of a networked-transmitted JSON text. In the interests of",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: A parser that ignores a leading U+FEFF byte order mark instead of raising an error is permitted by the MAY clause.",
+      "path": "rfc8259.txt",
+      "start": 499,
+      "quote": "Implementations MUST NOT add a byte order mark (U+FEFF) to the beginning of a networked-transmitted JSON text. In the interests of interoperability, implementations that parse JSON texts MAY ignore the presence of a byte order mark rather than treating it as an error.",
+      "accepted": true
+    },
+    {
+      "claim": "A JSON parser MUST accept all texts that conform to the JSON grammar.",
+      "path": "rfc8259.txt",
+      "start": 541,
+      "quote": "A JSON parser transforms a JSON text into another representation. A JSON parser MUST accept all texts that conform to the JSON grammar.",
+      "accepted": true
+    },
+    {
+      "claim": "A JSON parser MAY accept non-JSON forms or extensions.",
+      "path": "rfc8259.txt",
+      "start": 541,
+      "quote": "A JSON parser MAY accept non-JSON forms or extensions.",
+      "accepted": true
+    },
+    {
+      "claim": "An implementation may set limits on the size of texts that it accepts.",
+      "path": "rfc8259.txt",
+      "start": 541,
+      "quote": "An implementation may set limits on the size of texts that it accepts. An implementation may set limits on the maximum depth of",
+      "accepted": true
+    },
+    {
+      "claim": "An implementation may set limits on the maximum depth of nesting.",
+      "path": "rfc8259.txt",
+      "start": 541,
+      "quote": "An implementation may set limits on the size of texts that it accepts. An implementation may set limits on the maximum depth of nesting. An implementation may set limits on the range and precision of numbers. An implementation may set limits on the length and character contents of strings.",
+      "accepted": true
+    },
+    {
+      "claim": "An implementation may set limits on the range and precision of numbers.",
+      "path": "rfc8259.txt",
+      "start": 541,
+      "quote": "An implementation may set limits on the size of texts that it accepts. An implementation may set limits on the maximum depth of nesting. An implementation may set limits on the range and precision of numbers. An implementation may set limits on the length and character contents of strings.",
+      "accepted": true
+    },
+    {
+      "claim": "An implementation may set limits on the length and character contents of strings.",
+      "path": "rfc8259.txt",
+      "start": 541,
+      "quote": "An implementation may set limits on the size of texts that it accepts. An implementation may set limits on the maximum depth of nesting. An implementation may set limits on the range and precision of numbers. An implementation may set limits on the length and character contents of strings.",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: Verify that a parser rejects a text exceeding its configured size limit.",
+      "path": "rfc8259.txt",
+      "start": 541,
+      "quote": "An implementation may set limits on the size of texts that it accepts. An implementation may set limits on the maximum depth of nesting. An implementation may set limits on the range and precision of numbers. An implementation may set limits on the length and character contents of strings.",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: Verify that a parser rejects a number exceeding its configured range or precision limit.",
+      "path": "rfc8259.txt",
+      "start": 541,
+      "quote": "An implementation may set limits on the size of texts that it accepts. An implementation may set limits on the maximum depth of nesting. An implementation may set limits on the range and precision of numbers. An implementation may set limits on the length and character contents of strings.",
+      "accepted": true
+    },
+    {
+      "claim": "Interpretation: Accepting non-JSON extensions is optional, not required.",
+      "path": "rfc8259.txt",
+      "start": 541,
+      "quote": "A JSON parser transforms a JSON text into another representation. A JSON parser MUST accept all texts that conform to the JSON grammar. A JSON parser MAY accept non-JSON forms or extensions.",
+      "accepted": true
+    },
+    {
+      "claim": "A JSON generator produces JSON text.",
+      "path": "rfc8259.txt",
+      "start": 562,
+      "quote": "A JSON generator produces JSON text. The resulting text MUST",
+      "accepted": true
+    },
+    {
+      "claim": "The resulting text MUST strictly conform to the JSON grammar.",
+      "path": "rfc8259.txt",
+      "start": 562,
+      "quote": "A JSON generator produces JSON text. The resulting text MUST strictly conform to the JSON grammar.",
+      "accepted": true
+    },
+    {
+      "claim": "The word \"MUST\" indicates a normative requirement, not a suggestion.",
+      "path": "rfc8259.txt",
+      "start": 562,
+      "quote": "A JSON generator produces JSON text. The resulting text MUST strictly conform to the JSON grammar.",
+      "accepted": true
+    },
+    {
+      "claim": "The generator's output must match the JSON grammar defined in the specification.",
+      "path": "rfc8259.txt",
+      "start": 562,
+      "quote": "A JSON generator produces JSON text. The resulting text MUST strictly conform to the JSON grammar.",
+      "accepted": true
+    },
+    {
+      "claim": "This requirement ensures that generated JSON is valid and interoperable.",
+      "path": "rfc8259.txt",
+      "start": 562,
+      "quote": "A JSON generator produces JSON text. The resulting text MUST strictly conform to the JSON grammar.",
+      "accepted": true
+    },
+    {
+      "claim": "The excerpt does not specify particular limits, figures, or conditions for this requirement.",
+      "path": "rfc8259.txt",
+      "start": 562,
+      "quote": "A JSON generator produces JSON text. The resulting text MUST strictly conform to the JSON grammar.",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: Generate a JSON text and verify it conforms to the JSON grammar.",
+      "path": "rfc8259.txt",
+      "start": 562,
+      "quote": "A JSON generator produces JSON text. The resulting text MUST strictly conform to the JSON grammar.",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed test: Attempt to generate JSON that violates the grammar and confirm the generator rejects it.",
+      "path": "rfc8259.txt",
+      "start": 562,
+      "quote": "A JSON generator produces JSON text. The resulting text MUST strictly conform to the JSON grammar.",
+      "accepted": true
+    },
+    {
+      "claim": "Proposed interpretation: The generator must not produce output that parsers would reject as invalid JSON.",
+      "path": "rfc8259.txt",
+      "start": 562,
+      "quote": "A JSON generator produces JSON text. The resulting text MUST strictly conform to the JSON grammar.",
+      "accepted": true
+    }
+  ],
+  "elapsed": 150.85935023101047,
+  "anchors": [
+    {
+      "file": "rfc8259.txt",
+      "line": 327,
+      "pattern": "unique",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "rfc8259.txt",
+      "line": 353,
+      "pattern": "order",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "rfc8259.txt",
+      "line": 384,
+      "pattern": "NaN|Infinity",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "rfc8259.txt",
+      "line": 427,
+      "pattern": "53|9007199254740991",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "rfc8259.txt",
+      "line": 502,
+      "pattern": "BOM|byte.order",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    },
+    {
+      "file": "rfc8259.txt",
+      "line": 554,
+      "pattern": "extension",
+      "retrieved": true,
+      "mentioned": true,
+      "linked": true
+    }
+  ],
+  "rank": 0
+}

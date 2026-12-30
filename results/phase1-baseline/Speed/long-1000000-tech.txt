@@ -1,0 +1,132 @@
+Produce an interoperability review for a JSON parser and generator. Distinguish normative strength, potential behavior differences, machine limits, and design at least six concrete positive or negative tests. Cover duplicate names, ordering, numbers, encoding, byte order marks and parser extensions.
+
+An object whose names are all unique is interoperable in the sense that all software implementations receiving that object will agree on the name-value mappings. [S1]
+
+When the names within an object are not unique, the behavior of software that receives such an object is unpredictable. [S1]
+
+Many implementations report the last name/value pair only. [S1]
+
+Other implementations report an error or fail to parse the object. [S1]
+
+Some implementations report all of the name/value pairs, including duplicates. [S1]
+
+JSON parsing libraries have been observed to differ as to whether or not they make the ordering of object members visible to calling software. [S1]
+
+Implementations whose behavior does not depend on member ordering will be interoperable in the sense that they will not be affected by these differences. [S1]
+
+Proposed test: Parse an object containing duplicate names and check whether the parser reports the last name/value pair only, reports an error or fails to parse the object, or reports all name/value pairs including duplicates. [S1]
+
+The excerpt does not address object member ordering visibility. [S1]
+
+It only states that JSON parsing libraries differ on whether they expose member ordering to calling software, and that implementations independent of ordering will interoperate. [S1]
+
+It provides no concrete test cases, identifiers, figures, limits, or conditions for ordering behavior. [S1]
+
+Each must be supported by this excerpt alone. [S3]
+
+Infinity and NaN are not permitted as JSON numeric values because they cannot be represented by the grammar in the excerpt. [S6]
+
+The grammar permits an optional minus sign, an integer component, an optional fraction part, and an optional exponent part. [S6]
+
+A fraction part must contain a decimal point followed by one or more digits. [S6]
+
+An exponent part must begin with E or e, may include a plus or minus sign, and must then contain one or more digits. [S6]
+
+Leading zeros are not allowed. [S6]
+
+Proposed test: verify that a parser rejects Infinity and NaN as numeric values. [S6]
+
+Proposed test: verify that a generator does not emit Infinity or NaN. [S6]
+
+Proposed test: verify that a number with leading zeros is rejected. [S6]
+
+Proposed test: verify that a fraction part without digits after the decimal point is rejected. [S6]
+
+Proposed test: verify that an exponent part without digits after the optional sign is rejected. [S6]
+
+Proposed test: verify that uppercase and lowercase E are both accepted in a valid exponent. [S6]
+
+The excerpt defines interoperability for JSON numbers using IEEE 754 binary64, commonly called double precision. [S7]
+
+Implementations can achieve good interoperability by expecting no more precision or range than binary64 provides. [S7]
+
+Under that expectation, implementations approximate JSON numbers within the expected precision. [S7]
+
+Values such as 1E400 or 3.141592653589793238462643383279 may indicate interoperability problems because they suggest that the creating software expects greater numeric magnitude or precision than is widely available. [S7]
+
+When such software is used, integers in the range [-(2**53)+1, (2**53)-1] are interoperable because implementations agree exactly on their numeric values. [S7]
+
+Proposed test: parse and generate an integer at each boundary, -(2**53)+1 and (2**53)-1, and verify exact agreement. [S7]
+
+Proposed test: process 1E400 and 3.141592653589793238462643383279 and record whether the implementation accepts, approximates, or rejects them. [S7]
+
+Interpretation: the excerpt does not require every implementation to support arbitrary-precision numbers or to reject values outside binary64’s practical range. [S7]
+
+A JSON parser transforms a JSON text into another representation. [S9]
+
+A JSON parser MUST accept all texts that conform to the JSON grammar. [S9]
+
+A JSON parser MAY accept non-JSON forms or extensions. [S9]
+
+An implementation may set limits on the size of texts that it accepts. [S9]
+
+An implementation may set limits on the maximum depth of nesting. [S9]
+
+An implementation may set limits on the range and precision of numbers. [S9]
+
+An implementation may set limits on the length and character contents of strings. [S9]
+
+Proposed test: verify that a parser accepting a non-JSON extension still accepts every grammar-conforming JSON text. [S9]
+
+Proposed interpretation: the excerpt permits, but does not require, acceptance of non-JSON forms or extensions. [S9]
+
+A JSON generator produces JSON text. [S10]
+
+The resulting text MUST strictly conform to the JSON grammar. [S10]
+
+This is a normative requirement, not merely a recommendation. [S10]
+
+The excerpt does not define generator behavior for nonconforming input. [S10]
+
+It also does not specify machine limits, duplicate-name handling, ordering, encoding, byte order marks, or parser extensions. [S11]
+
+Therefore, no concrete positive or negative tests can be supported by this excerpt alone. [S10]
+
+Proposed tests and interpretations are UNKNOWN. [S10]
+
+Report brief: Produce an interoperability review for a JSON parser and generator. [S10]
+
+Write only the subsection on generator strictly conform. [S10]
+
+Use independent factual sentences, one per line. [S10]
+
+Include exact identifiers, figures, limits and conditions where supplied. [S10]
+
+Avoid headings, citations, numbering, repetition and unsupported assertions. [S10]
+
+Mark individual proposed tests and interpretations explicitly. [S10]
+
+A JSON text exchanged between systems outside a closed ecosystem MUST use UTF-8 encoding. [S12]
+
+Previous JSON specifications did not require UTF-8 for transmitted JSON text. [S12]
+
+Most JSON-based software implementations have chosen UTF-8, making it the only encoding that achieves interoperability. [S12]
+
+Implementations MUST NOT add a byte order mark (U+FEFF) to the beginning of a network-transmitted JSON text. [S12]
+
+In the interests of interoperability, implementations that parse JSON texts MAY ignore the presence of a byte order mark rather than treating it as an error. [S12]
+
+Proposed test: verify that a generator does not prepend U+FEFF to network-transmitted JSON text. [S12]
+
+[S1] rfc8259.txt L331-354
+[S2] rfc8259.txt L330-353
+[S3] rfc8259.txt L319-342
+[S4] rfc8259.txt L345-368
+[S5] rfc8259.txt L321-344
+[S6] rfc8259.txt L373-396
+[S7] rfc8259.txt L415-438
+[S8] rfc8259.txt L499-522
+[S9] rfc8259.txt L541-564
+[S10] rfc8259.txt L562-585
+[S11] rfc8259.txt L546-569
+[S12] rfc8259.txt L494-517

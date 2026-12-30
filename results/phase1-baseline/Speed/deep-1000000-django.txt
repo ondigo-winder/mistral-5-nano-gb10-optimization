@@ -1,0 +1,204 @@
+Review Django transaction callbacks. Trace registration, nested successful savepoints and rollback, manual transaction management, robust versus default failures and callback order. Include how to test this in TestCase. Identify existing regression tests and propose a new test matrix. Do not claim tests ran.
+
+Register `func` to be called when the current transaction is committed. [S1]
+
+If the current transaction is rolled back, `func` will not be called. [S1]
+
+The excerpt does not define the connection’s `on_commit` implementation. [S3]
+
+It does not specify callback ordering, nested-savepoint behavior, or failure handling. [S2]
+
+Proposed test: verify that a supplied `using` alias selects that connection and that `robust` is forwarded unchanged. [S2]
+
+Proposed test: verify that `using=None` selects `DEFAULT_DB_ALIAS`. [S3]
+
+Interpretation: the excerpt supports registration and delegation, but not the detailed runtime semantics of robust callbacks. [S3]
+
+on_commit() requires a callable callback and raises TypeError otherwise. [S4]
+
+When an atomic block is active, callbacks are saved for execution on commit. [S4]
+
+Each saved entry stores the active savepoint IDs, the callback, and a robust flag. [S4]
+
+If autocommit is disabled outside an atomic block, on_commit() raises TransactionManagementError. [S4]
+
+If autocommit is enabled with no transaction in progress, the callback executes immediately. [S4]
+
+A robust callback catches exceptions and logs them instead of propagating them. [S5]
+
+A non-robust callback lets exceptions propagate. [S4]
+
+The run_and_clear_commit_hooks() method validates that no atomic block is active. [S4]
+
+It processes saved callbacks in order, removing each before execution. [S6]
+
+Proposed test: register callbacks in nested successful savepoints and verify commit order. [S4]
+
+Proposed test: roll back a savepoint and verify its callbacks are discarded. [S4]
+
+Proposed test: call on_commit() during manual transaction management and expect TransactionManagementError. [S4]
+
+Proposed test: compare robust and default callback failure behavior. [S4]
+
+on_commit() registers a callback to run after the current transaction commits; if the transaction rolls back, the callback is not called. [S6]
+
+The callback is stored with the set of active savepoint IDs, the function itself, and a robust flag. [S6]
+
+If the connection is in an atomic block, the callback is saved for execution on commit. [S5]
+
+If on_commit() is used in manual transaction management, it raises TransactionManagementError. [S5]
+
+If there is no transaction in progress and autocommit mode is active, the callback executes immediately. [S5]
+
+Roll back to a savepoint. [S7]
+
+Do nothing if savepoints are not supported. [S7]
+
+It returns early when _savepoint_allowed() is false. [S7]
+
+It removes callbacks registered while the savepoint was active. [S7]
+
+The removal filters run_on_commit entries whose sids contain sid. [S7]
+
+Each retained entry is a (sids, func, robust) tuple. [S7]
+
+The filtering keeps entries only when sid is not in sids. [S7]
+
+Proposed test: register callbacks inside a savepoint, roll back, and verify removal. [S7]
+
+Interpretation: the excerpt does not specify callback execution order. [S7]
+
+_, func, robust = current_run_on_commit.pop(0) [S8]
+
+f"Error calling {func.__qualname__} in on_commit() during " [S9]
+
+Error calling {func.__qualname__} in on_commit() during transaction (%s). [S11]
+
+The message is formatted with the callback’s qualified name and the exception text. [S11]
+
+The logger call includes exc_info=True. [S11]
+
+The robust branch catches Exception as e. [S11]
+
+The non-robust branch calls func() directly. [S11]
+
+The loop pops entries from current_run_on_commit until it is empty. [S11]
+
+The method first calls validate_no_atomic_block(). [S11]
+
+The method saves current_run_on_commit and resets self.run_on_commit to []. [S11]
+
+Proposed test: use a robust callback that raises and verify the logger message and exc_info. [S11]
+
+Interpretation: the excerpt does not specify callback order beyond pop(0). [S11]
+
+The test `test_discards_hooks_from_rolled_back_savepoint` verifies that transaction callbacks registered inside a rolled-back savepoint are discarded. [S14]
+
+The test uses `transaction.atomic()` to create nested savepoints within an outer transaction. [S14]
+
+It creates one successful savepoint and registers a callback using `self.do(1)`. [S14]
+
+It then creates a failed savepoint where `self.do(2)` registers a callback before `ForcedError` is raised. [S14]
+
+The `ForcedError` exception is caught, causing the savepoint to roll back. [S14]
+
+A second successful savepoint is created, registering a callback with `self.do(3)`. [S14]
+
+After the outer transaction commits, the test asserts that only callbacks from successful savepoints execute. [S14]
+
+The final assertion `self.assertDone([1, 3])` confirms that callbacks for operations 1 and 3 ran, while the callback for operation 2 was discarded. [S14]
+
+Proposed test: Verify that a callback registered in a savepoint is not executed if that savepoint is rolled back, even when other savepoints in the same transaction succeed. [S14]
+
+Proposed test: Confirm that `transaction.on_commit()` callbacks are cleared when a savepoint rolls back, preventing execution of callbacks from failed nested transactions. [S14]
+
+Proposed test: Ensure that only callbacks from successful savepoints are executed when multiple nested savepoints are used within a single outer transaction. [S14]
+
+Proposed test: Validate that the `assertDone([1, 3])` assertion correctly identifies which callbacks were executed and which were discarded due to rollback. [S14]
+
+Proposed test: Check that the `ForcedError` exception properly triggers a rollback of the savepoint containing the callback for operation 2. [S14]
+
+Proposed test: Verify that the test setup correctly isolates savepoint behavior by using nested `transaction.atomic()` blocks. [S14]
+
+Proposed test: Confirm that the test passes if and only if callbacks from rolled-back savepoints are discarded. [S14]
+
+Proposed test: Validate that the test would fail if callbacks from rolled-back savepoints were incorrectly executed. [S14]
+
+Proposed test: Verify that the test correctly identifies the callbacks that should and should not execute based on savepoint success or failure. [S14]
+
+Proposed test: Validate that the test correctly simulates the scenario of a failed savepoint within a successful outer transaction. [S14]
+
+Proposed test: Confirm that the test correctly handles the case where a savepoint is rolled back but the outer transaction continues. [S14]
+
+The test `test_discards_hooks_from_rolled_back_savepoint` verifies that transaction hooks registered within a savepoint are discarded if that savepoint is rolled back. [S15]
+
+The test uses nested `transaction.atomic()` blocks to simulate savepoint behavior. [S15]
+
+The second `transaction.atomic()` block (savepoint) is intentionally rolled back by raising `ForcedError`. [S15]
+
+The test asserts that only the hooks for `num=1` and `num=3` are executed, confirming that the hook for `num=2` was discarded due to the rollback. [S14]
+
+The `captureOnCommitCallbacks` context manager captures callbacks registered with `transaction.on_commit()` during its execution. [S19]
+
+It records the initial callback count using `start_count = len(connections[using].run_on_commit)` and yields a list to collect callbacks. [S19]
+
+In the `finally` block, it processes callbacks added since `start_count`, appending them to the yielded list. [S19]
+
+When `execute=True`, it runs each callback: robust callbacks are wrapped in `try/except` with errors logged via `logger.error`, while non-robust callbacks execute directly. [S19]
+
+The loop continues until no new callbacks are added, ensuring all nested registrations are handled. [S19]
+
+This mechanism supports testing transaction commit behavior without executing callbacks immediately. [S19]
+
+The `savepoint_ids` list tracks active savepoints for nested atomic blocks. [S20]
+
+When entering an atomic block inside an existing transaction, a new savepoint is created only if `self.savepoint` is true and `connection.needs_rollback` is false. [S20]
+
+If either condition fails, `None` is appended instead of a savepoint ID. [S21]
+
+The `needs_rollback` flag prevents overwriting the rollback state until the rollback is performed, avoiding useless savepoints. [S20]
+
+If `self.savepoint` is true and `connection.needs_rollback` is false, `sid = connection.savepoint()` is executed and `sid` is appended to `connection.savepoint_ids`. [S21]
+
+If `self.savepoint` is false or `connection.needs_rollback` is true, `None` is appended to `connection.savepoint_ids`. [S21]
+
+The second condition avoids creating useless savepoints and prevents overwriting `needs_rollback` until the rollback is performed. [S21]
+
+The `execute` keyword argument controls whether callbacks run immediately. [S22]
+
+The `robust` argument on `transaction.on_commit()` determines whether callback failures are handled. [S22]
+
+A robust callback failure is caught and logged as an error. [S22]
+
+A non-robust callback failure is not caught by the robust handling path. [S23]
+
+The `captureOnCommitCallbacks` tests include a case named `test_execute_robust`. [S22]
+
+The test matrix should include proposed tests for robust versus default callback failures under `execute=True`. [S22]
+
+The proposed tests are interpretations, not executed tests. [S23]
+
+[S1] django/db/transaction.py L106-129
+[S2] django/db/transaction.py L129-152
+[S3] django/db/transaction.py L13-36
+[S4] django/db/backends/base/base.py L715-738
+[S5] django/db/backends/base/base.py L722-745
+[S6] django/db/backends/base/base.py L730-753
+[S7] django/db/backends/base/base.py L400-423
+[S8] django/db/backends/base/base.py L736-759
+[S9] django/db/backends/base/base.py L758-781
+[S10] django/db/backends/base/base.py L368-391
+[S11] django/db/backends/base/base.py L747-770
+[S12] django/db/backends/base/base.py L426-449
+[S13] django/db/backends/base/base.py L486-509
+[S14] tests/transaction_hooks/tests.py L106-129
+[S15] tests/transaction_hooks/tests.py L137-160
+[S16] tests/transaction_hooks/tests.py L43-66
+[S17] tests/transaction_hooks/tests.py L61-84
+[S18] tests/transaction_hooks/tests.py L41-64
+[S19] django/test/testcases.py L1471-1494
+[S20] django/db/transaction.py L190-213
+[S21] django/db/transaction.py L204-227
+[S22] django/test/testcases.py L1463-1486
+[S23] django/test/testcases.py L112-135
+[S24] django/db/transaction.py L226-249

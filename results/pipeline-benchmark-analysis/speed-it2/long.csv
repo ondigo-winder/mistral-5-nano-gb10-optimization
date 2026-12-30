@@ -1,0 +1,12 @@
+profile,case,old_seconds,seconds,old_calls,calls,old_judge_calls,judge_calls,old_judge_tokens,judge_tokens,old_judge_seconds,judge_seconds,batch_calls,batch_items,fallbacks,gate_rejects,cache_hits,accepted,rejected,old_accepted,old_words,words,old_in_range,in_range,old_all_chapters,all_chapters,chapter_words,old_chapter_words,status,old_links,links,old_found,found,old_repetition,repetition,recovery_calls,dedup_drops
+Speed,deep-1000000-django,292.43,251.42,204,132,181,102,2729,2286,168.7,112.1,7,23,9,3,0,87,25,89,1250,1323,False,False,False,False,25/465/396/0/141/296,90/242/199/423/0/296,review,5,4,6,6,0.079,0.046,8,42
+Speed,long-1000000-code,112.26,157.04,58,86,37,62,526,940,39.2,61.7,2,4,1,22,0,51,34,34,432,748,False,False,False,False,104/363/281,66/247/119,review,5,6,6,6,0.324,0.118,3,65
+Speed,long-1000000-contract,112.58,108.11,62,65,54,57,772,874,57.0,59.8,1,2,0,0,0,45,13,52,1062,914,True,True,True,True,301/309/304,359/358/345,checked,6,6,6,6,0.154,0.133,0,27
+Speed,long-1000000-cpython,93.39,148.91,67,92,53,68,806,1165,58.5,73.2,1,4,0,3,0,38,36,36,642,645,False,False,False,False,288/0/357,286/0/356,review,3,3,6,6,0.056,0.105,5,30
+Speed,long-1000000-django,163.17,188.21,108,97,93,69,1438,1393,96.6,74.4,3,10,4,7,0,57,22,67,915,731,True,False,False,False,191/344/196,246/359/310,review,5,4,5,5,0.03,0.053,5,72
+Speed,long-1000000-general,169.45,198.1,101,110,84,103,1176,2306,90.4,128.3,10,32,1,1,0,61,64,57,864,1080,True,True,False,True,354/365/361,228/366/270,checked,4,5,6,6,0.158,0.033,0,2
+Speed,long-1000000-tech,124.91,104.22,95,67,83,54,1170,805,80.5,55.5,1,2,0,0,0,53,2,59,910,898,True,True,False,False,291/356/251,225/325/360,review,5,5,6,5,0.017,0.038,1,32
+Speed,long-262144-code,81.51,85.48,71,78,56,66,1144,1342,36.4,42.5,1,2,0,12,20,61,38,49,839,954,False,True,False,True,294/350/310,295/289/255,checked,6,6,6,6,0.082,0.213,0,9
+Speed,long-262144-contract,75.14,137.63,59,142,44,130,912,2950,28.8,95.2,1,2,0,0,0,40,91,36,884,904,True,True,False,True,322/290/292,222/329/333,checked,5,5,6,6,0.167,0.025,0,4
+Speed,long-262144-general,83.81,106.29,75,85,64,75,1409,2318,44.4,63.1,11,33,0,0,0,52,45,48,1013,971,True,True,True,True,313/294/364,296/356/361,checked,6,6,6,6,0.125,0.038,0,13
+Speed,long-262144-tech,71.0,87.56,67,73,54,54,1080,1098,33.2,35.7,2,4,0,1,0,50,7,53,950,868,True,True,False,False,235/286/347,274/336/340,review,5,6,6,6,0.151,0.1,4,62

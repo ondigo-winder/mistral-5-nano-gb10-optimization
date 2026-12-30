@@ -1,0 +1,117 @@
+Produce an interoperability review for a JSON parser and generator. Distinguish normative strength, potential behavior differences, machine limits, and design at least six concrete positive or negative tests. Cover duplicate names, ordering, numbers, encoding, byte order marks and parser extensions.
+
+An object whose names are all unique is interoperable in the sense that all software implementations receiving that object will agree on the name-value mappings. [S1]
+
+When the names within an object are not unique, the behavior of software that receives such an object is unpredictable. [S1]
+
+Many implementations report the last name/value pair only. [S1]
+
+Other implementations report an error or fail to parse the object. [S1]
+
+Some implementations report all of the name/value pairs, including duplicates. [S1]
+
+JSON parsing libraries have been observed to differ as to whether or not they make the ordering of object members visible to calling software. [S1]
+
+Implementations whose behavior does not depend on member ordering will be interoperable in the sense that they will not be affected by these differences. [S1]
+
+Proposed test: Parse an object containing duplicate names and check whether the parser reports the last name/value pair only, reports an error or fails to parse the object, or reports all name/value pairs including duplicates. [S1]
+
+The excerpt does not specify whether JSON parsing libraries expose object member ordering to calling software. [S1]
+
+It only states that implementations whose behavior does not depend on member ordering will be interoperable in that respect. [S1]
+
+Proposed test: Parse the same object with members in different orders and check whether the parser exposes member ordering to calling software and whether its behavior changes. [S2]
+
+The excerpt states that JSON parsing libraries differ on whether they expose object member ordering to calling software. [S3]
+
+nd on member ordering will be interoperable in the sense that they will not be affected by these differences. [S6]
+
+The excerpt states that numeric values which cannot be represented in the grammar below are not permitted. [S7]
+
+It gives Infinity and NaN as examples of such values. [S7]
+
+Therefore, Infinity and NaN are not permitted by this JSON grammar. [S7]
+
+The grammar defines number as [ minus ] int [ frac ] [ exp ]. [S7]
+
+It defines frac as decimal-point 1*DIGIT. [S7]
+
+It defines exp as e [ minus / plus ] 1*DIGIT. [S7]
+
+The excerpt does not supply a numeric limit, precision requirement, or interoperability test for Infinity or NaN. [S7]
+
+Proposed test: verify that a parser rejects Infinity and NaN as JSON numbers. [S7]
+
+Proposed test: verify that a generator does not emit Infinity or NaN as JSON numbers. [S7]
+
+Interpretation: the prohibition applies to values that cannot be represented by the supplied number grammar. [S7]
+
+The excerpt states that software implementing IEEE 754 binary64 (double precision) numbers is generally available and widely used. [S8]
+
+Good interoperability can be achieved by implementations that expect no more precision or range than these provide. [S8]
+
+Such implementations approximate JSON numbers within the expected precision. [S8]
+
+A JSON number such as 1E400 or 3.141592653589793238462643383279 may indicate potential interoperability problems. [S8]
+
+These examples suggest that the software that created them expects receiving software to have greater capabilities for numeric magnitude and precision than is widely available. [S8]
+
+The excerpt also states that when such software is used, numbers that are integers and are in the range [-(2**53)+1, (2**53)-1] are interoperable. [S8]
+
+In that sense, implementations will agree exactly on their numeric values. [S8]
+
+Proposed test: parse and generate JSON integer values at the stated range boundaries and verify exact numeric agreement. [S8]
+
+Proposed test: use 1E400 and 3.141592653589793238462643383279 to check whether an implementation reports interoperability problems. [S8]
+
+Proposed interpretation: the excerpt supports interoperability only within the stated binary64 precision and range expectations, not for arbitrary JSON numbers. [S8]
+
+JSON text exchanged between systems that are not part of a closed ecosystem MUST be encoded using UTF-8 [RFC3629]. [S12]
+
+Previous specifications of JSON have not required the use of UTF-8 when transmitting JSON text. [S12]
+
+However, the vast majority of JSON-based software implementations have chosen to use the UTF-8 encoding, to the extent that it is the only encoding that achieves interoperability. [S12]
+
+Implementations MUST NOT add a byte order mark (U+FEFF) to the beginning of a networked-transmitted JSON text. [S12]
+
+In the interests of interoperability, implementations that parse JSON texts MAY ignore the presence of a byte order mark rather than treating it as an error. [S12]
+
+Proposed test: A generator must not prepend U+FEFF to a networked-transmitted JSON text. [S12]
+
+Proposed test: A parser may accept a JSON text beginning with U+FEFF and ignore that mark instead of reporting an error. [S12]
+
+Proposed test: A parser may reject a JSON text beginning with U+FEFF because ignoring it is optional, not mandatory. [S12]
+
+Interpretation: UTF-8 is mandatory only for JSON text exchanged between systems outside a closed ecosystem. [S12]
+
+Interpretation: The excerpt does not require every parser to accept or reject a leading U+FEFF. [S12]
+
+A JSON parser MUST accept all texts that conform to the JSON grammar. [S13]
+
+A JSON parser MAY accept non-JSON forms or extensions. [S13]
+
+An implementation may set limits on the size of texts that it accepts. [S13]
+
+An implementation may set limits on the maximum depth of nesting. [S13]
+
+An implementation may set limits on the range and precision of numbers. [S13]
+
+An implementation may set limits on the length and character contents of strings. [S13]
+
+Proposed test: A parser may accept a non-JSON extension while still accepting every grammar-conforming JSON text. [S13]
+
+Proposed test: A parser may reject an over-limit text because size, nesting, number, length, or character limits are permitted. [S13]
+
+[S1] rfc8259.txt L331-354
+[S2] rfc8259.txt L330-353
+[S3] rfc8259.txt L345-368
+[S4] rfc8259.txt L319-342
+[S5] rfc8259.txt L321-344
+[S6] rfc8259.txt L347-370
+[S7] rfc8259.txt L373-396
+[S8] rfc8259.txt L415-438
+[S9] rfc8259.txt L499-522
+[S10] rfc8259.txt L541-564
+[S11] rfc8259.txt L562-585
+[S12] rfc8259.txt L494-517
+[S13] rfc8259.txt L546-569

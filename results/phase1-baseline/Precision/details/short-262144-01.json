@@ -1,0 +1,55 @@
+{
+  "tag": "short-262144-01",
+  "q": "In alice.txt, Which animals served as the live mallets on the croquet ground? Give the plural noun.",
+  "expected": "flamingoes",
+  "path": "alice.txt",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "flamingoes",
+        "path": "alice.txt",
+        "line": 2089,
+        "quote": "hedgehogs, the mallets live flamingoes, and the soldiers had to double",
+        "sha256": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.984673346974887,
+      "prompt_hash": "e48d1d365bc99be62080ee2c1d8135cefa3ecb8a18e5c406d8d26209ad837f1f",
+      "finish": "stop",
+      "ttft": 0.7324735869187862,
+      "generated": 8,
+      "cached": 262272,
+      "n": 264038,
+      "decode_tps": 27.755775812169208
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.127370340982452,
+      "prompt_hash": "1f333e05683cebd82dd8c6453268d01f839df7ed23d78fcb1efe9358d54e5323",
+      "finish": "stop",
+      "ttft": 0.33455679402686656,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262817,
+      "decode_tps": 26.487942947796842
+    }
+  ],
+  "checks": [
+    {
+      "claim": "flamingoes",
+      "path": "alice.txt",
+      "start": 2070,
+      "quote": "in her life; it was all ridges and furrows; the balls were live hedgehogs, the mallets live flamingoes, and the soldiers had to double",
+      "accepted": true
+    }
+  ],
+  "elapsed": 2.2124750399962068,
+  "rank": 0
+}

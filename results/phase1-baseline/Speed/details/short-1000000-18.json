@@ -1,0 +1,55 @@
+{
+  "tag": "short-1000000-18",
+  "q": "In rfc8259.txt, What is the exact capitalized requirement keyword for the names within an object being unique?",
+  "expected": "SHOULD",
+  "path": "rfc8259.txt",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "SHOULD",
+        "path": "rfc8259.txt",
+        "line": 327,
+        "quote": "   name.  The names within an object SHOULD be unique.",
+        "sha256": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 2.032542085973546,
+      "prompt_hash": "956b9977093ad91392616ae43c20ca06a4f9c78c30df5326de1c57dda405fed5",
+      "finish": "stop",
+      "ttft": 1.8836808039341122,
+      "generated": 7,
+      "cached": 1000320,
+      "n": 1001856,
+      "decode_tps": 40.30598096293827
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.0338635619264096,
+      "prompt_hash": "5fb56c4d7a869e5d718466649cd93cd16f8974d56aa483a62b4ce852c6c64579",
+      "finish": "stop",
+      "ttft": 0.7436119029298425,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000799,
+      "decode_tps": 44.78871902039241
+    }
+  ],
+  "checks": [
+    {
+      "claim": "SHOULD",
+      "path": "rfc8259.txt",
+      "start": 310,
+      "quote": "name. The names within an object SHOULD be unique.",
+      "accepted": true
+    }
+  ],
+  "elapsed": 3.228266857098788,
+  "rank": 0
+}

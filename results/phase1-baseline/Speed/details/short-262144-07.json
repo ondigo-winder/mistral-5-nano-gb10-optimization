@@ -1,0 +1,55 @@
+{
+  "tag": "short-262144-07",
+  "q": "In pretzel.txt, What understatement threshold makes Franchisee bear the cost of the audit? Copy the spelled percentage and parenthetical percentage.",
+  "expected": "two percent (2%)",
+  "path": "pretzel.txt",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "two percent (2%)",
+        "path": "pretzel.txt",
+        "line": 1354,
+        "quote": " In the event that an audit discloses that Franchisee's actual net revenues exceed Franchisee's reported net revenues by two percent (2%) or more for any thirty day period,",
+        "sha256": "ca02d0f9455e83d2cee718324bea3e4604f025a1c8c065a662d4dbbb3b299571"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.9746747999452055,
+      "prompt_hash": "31af7a62242863c12a88eb137ddede60f71dc77c64860bd64198f5466be52a32",
+      "finish": "stop",
+      "ttft": 0.8304638779954985,
+      "generated": 9,
+      "cached": 262272,
+      "n": 264100,
+      "decode_tps": 55.47430036394865
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.6009307750500739,
+      "prompt_hash": "7f46190712ab695e49f5aa5c1c531df4fad90ab694435e81217a78ac159b124c",
+      "finish": "stop",
+      "ttft": 0.36151805706322193,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262762,
+      "decode_tps": 54.2995380918483
+    }
+  ],
+  "checks": [
+    {
+      "claim": "two percent (2%)",
+      "path": "pretzel.txt",
+      "start": 1352,
+      "quote": "In the event that an audit discloses that Franchisee's actual net revenues exceed Franchisee's reported net revenues by two percent (2%) or more for any thirty day period, Franchisee is obligated to pay to Pretzel Time, within fifteen (15) days after receipt of the inspection or audit report, the royalty of seven percent (7%) and the Advertising Fund Fee of one percent (1%) of the amount of such understatement plus interest from the date such payments were originally due. The audit will be conducted at the expense of Pretzel Time, provided that if an audit disclosed an understatement of two percent (2%), as described above, Franchisee will bear the cost of the audit, including without limitation, the",
+      "accepted": true
+    }
+  ],
+  "elapsed": 1.631262229057029,
+  "rank": 0
+}

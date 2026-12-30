@@ -1,0 +1,25 @@
+profile,case,kind,words,status,seconds,calls,judge_calls,links,found,anchors,chapter_words,repetition,correct,expected
+Precision,held-long-p1-encoder,long,898,checked,197.5,104,92,4,4,5,325/287/286,0.038,,
+Precision,held-long-p2-encoder,long,1058,checked,253.4,111,104,2,4,5,364/357/337,0.07,,
+Precision,held-short-00,short,,literal_match,3.2,2,,,,,,,True,nan
+Precision,held-short-01,short,,literal_match,3.48,2,,,,,,,True,Expecting property name enclosed in double quotes
+Precision,held-short-02,short,,literal_match,3.48,2,,,,,,,True,JSONDecoder
+Precision,held-short-03,short,,literal_match,3.05,2,,,,,,,True,9000
+Precision,held-short-04,short,,literal_match,3.09,2,,,,,,,True,TransactionManagementError
+Precision,held-short-05,short,,literal_match,3.86,2,,,,,,,True,Invalid control character at
+Precision,held-short-06,short,,literal_match,2.96,2,,,,,,,True,False
+Precision,held-short-07,short,,literal_match,2.94,2,,,,,,,True,False
+Precision,held-short-08,short,,literal_match,3.15,2,,,,,,,True,NUMBER_RE
+Precision,held-short-09,short,,abstain,4.11,2,,,,,,,True,UNKNOWN
+Speed,held-long-p1-encoder,long,998,checked,168.62,113,103,3,4,5,362/284/352,0.079,,
+Speed,held-long-p2-encoder,long,869,review,180.94,91,75,3,5,5,236/270/363,0.0,,
+Speed,held-short-00,short,,literal_match,3.34,2,,,,,,,True,nan
+Speed,held-short-01,short,,literal_match,3.41,2,,,,,,,True,Expecting property name enclosed in double quotes
+Speed,held-short-02,short,,literal_match,3.59,2,,,,,,,True,JSONDecoder
+Speed,held-short-03,short,,literal_match,2.94,2,,,,,,,True,9000
+Speed,held-short-04,short,,literal_match,3.11,2,,,,,,,True,TransactionManagementError
+Speed,held-short-05,short,,literal_match,3.66,2,,,,,,,True,Invalid control character at
+Speed,held-short-06,short,,literal_match,3.06,2,,,,,,,True,False
+Speed,held-short-07,short,,literal_match,2.59,2,,,,,,,True,False
+Speed,held-short-08,short,,literal_match,3.18,2,,,,,,,True,NUMBER_RE
+Speed,held-short-09,short,,abstain,4.45,2,,,,,,,True,UNKNOWN

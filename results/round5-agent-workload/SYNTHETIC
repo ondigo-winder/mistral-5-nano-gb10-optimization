@@ -1,0 +1,2 @@
+SYNTHETIC workload: agent-platform sessions are simulated from token statistics of real agent platform runs (numbers only).
+Timing and engine behaviour are real GPU measurements on the four GB10s.

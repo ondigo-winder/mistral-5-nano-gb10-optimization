@@ -1,0 +1,55 @@
+{
+  "tag": "short-1000000-05",
+  "q": "In pretzel.txt, How many years from the Effective Date until the initial term shall expire? Copy the spelled number, parenthetical digits and unit.",
+  "expected": "twenty (20) years",
+  "path": "pretzel.txt",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "twenty (20) years",
+        "path": "pretzel.txt",
+        "line": 377,
+        "quote": " The term of this Agreement shall commence on the Effective Date of this Agreement and shall expire twenty (20) years from the effective date of this Agreement. References in this Agreement to the term of this Agreement mean the initial term and any renewal term.",
+        "sha256": "ca02d0f9455e83d2cee718324bea3e4604f025a1c8c065a662d4dbbb3b299571"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.4774380431044847,
+      "prompt_hash": "6edc5804063b8d0e1e17fae8517b6e10d3092771555eb1f1bd1777215b3495fe",
+      "finish": "stop",
+      "ttft": 0.14089609310030937,
+      "generated": 10,
+      "cached": 1002240,
+      "n": 1002265,
+      "decode_tps": 26.742579936582473
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.7490182910114527,
+      "prompt_hash": "04426a4a6f9bd80d60dc28995ba0f796df5a313fdd86be7e65341dd1477abee1",
+      "finish": "stop",
+      "ttft": 0.2667733170092106,
+      "generated": 14,
+      "cached": 1000704,
+      "n": 1000841,
+      "decode_tps": 26.957253472463478
+    }
+  ],
+  "checks": [
+    {
+      "claim": "twenty (20) years",
+      "path": "pretzel.txt",
+      "start": 370,
+      "quote": "The term of this Agreement shall commence on the Effective Date of this Agreement and shall expire twenty (20) years from the effective date of this Agreement. References in this Agreement to the term of this Agreement mean the initial term and any renewal term.",
+      "accepted": true
+    }
+  ],
+  "elapsed": 1.3994174720719457,
+  "rank": 0
+}

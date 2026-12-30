@@ -1,0 +1,5 @@
+[W1229 11:42:34.099198914 Context.cpp:629] Warning: torch.backends.cuda.preferred_blas_library is an experimental feature. If you see any error or unexpected behavior when this flag is set please file an issue on GitHub. (function operator())
+[rank3]: Traceback (most recent call last):
+[rank3]:     raise RuntimeError(f"NCCL error: {error_str}")
+[rank3]: RuntimeError: NCCL error: internal error - please report this issue to the NCCL developers
+[rank3]: Last error:

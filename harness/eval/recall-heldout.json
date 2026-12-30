@@ -1,0 +1,562 @@
+[
+ {
+  "set": "mixed",
+  "finder": "baseline",
+  "path": "Lib/concurrent/futures/thread.py",
+  "query": "_python_exit shutdown global lock threads queue",
+  "gold": 23,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   18,
+   37,
+   161
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "baseline",
+  "path": "Lib/concurrent/futures/thread.py",
+  "query": "submit RuntimeError cannot schedule new futures after shutdown",
+  "gold": 171,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   166,
+   215,
+   160
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "baseline",
+  "path": "Lib/concurrent/futures/thread.py",
+  "query": "_adjust_thread_count idle semaphore num_threads",
+  "gold": 184,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   179,
+   150,
+   83
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "baseline",
+  "path": "Lib/functools.py",
+  "query": "total_ordering must define at least one ordering operation",
+  "gold": 193,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   188,
+   8,
+   76
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "baseline",
+  "path": "Lib/functools.py",
+  "query": "cached_property cannot be used without calling __set_name__",
+  "gold": 984,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   979,
+   959,
+   10
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "baseline",
+  "path": "Lib/functools.py",
+  "query": "reduce of empty iterable with no initial value TypeError",
+  "gold": 258,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   253,
+   234,
+   984
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "baseline",
+  "path": "Lib/functools.py",
+  "query": "cmp_to_key class K __lt__ mycmp",
+  "gold": 206,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   201,
+   8,
+   221
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "baseline",
+  "path": "django/core/cache/backends/base.py",
+  "query": "validate_key memcache_key_warnings CacheKeyWarning",
+  "gold": 111,
+  "top1": false,
+  "top3": true,
+  "starts": [
+   390,
+   112,
+   106
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "baseline",
+  "path": "django/core/cache/backends/base.py",
+  "query": "incr_version delta ValueError key not found",
+  "gold": 345,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   340,
+   257,
+   363
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "baseline",
+  "path": "django/core/cache/backends/locmem.py",
+  "query": "incr ValueError key not found pickle loads",
+  "gold": 65,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   65,
+   39,
+   20
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "baseline",
+  "path": "django/db/transaction.py",
+  "query": "mark_for_rollback_on_error needs_rollback in_atomic_block",
+  "gold": 101,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   96,
+   204,
+   272
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "baseline",
+  "path": "django/db/transaction.py",
+  "query": "durable atomic block cannot be nested within another atomic block",
+  "gold": 191,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   186,
+   164,
+   311
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "code-aware",
+  "path": "Lib/concurrent/futures/thread.py",
+  "query": "_python_exit shutdown global lock threads queue",
+  "gold": 23,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   23,
+   32,
+   16
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "code-aware",
+  "path": "Lib/concurrent/futures/thread.py",
+  "query": "submit RuntimeError cannot schedule new futures after shutdown",
+  "gold": 171,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   165,
+   220,
+   37
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "code-aware",
+  "path": "Lib/concurrent/futures/thread.py",
+  "query": "_adjust_thread_count idle semaphore num_threads",
+  "gold": 184,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   184,
+   165,
+   150
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "code-aware",
+  "path": "Lib/functools.py",
+  "query": "total_ordering must define at least one ordering operation",
+  "gold": 193,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   188,
+   8,
+   76
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "code-aware",
+  "path": "Lib/functools.py",
+  "query": "cached_property cannot be used without calling __set_name__",
+  "gold": 984,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   979,
+   964,
+   10
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "code-aware",
+  "path": "Lib/functools.py",
+  "query": "reduce of empty iterable with no initial value TypeError",
+  "gold": 258,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   237,
+   285,
+   319
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "code-aware",
+  "path": "Lib/functools.py",
+  "query": "cmp_to_key class K __lt__ mycmp",
+  "gold": 206,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   206,
+   8,
+   198
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "code-aware",
+  "path": "django/core/cache/backends/base.py",
+  "query": "validate_key memcache_key_warnings CacheKeyWarning",
+  "gold": 111,
+  "top1": false,
+  "top3": true,
+  "starts": [
+   395,
+   111,
+   16
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "code-aware",
+  "path": "django/core/cache/backends/base.py",
+  "query": "incr_version delta ValueError key not found",
+  "gold": 345,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   345,
+   361,
+   262
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "code-aware",
+  "path": "django/core/cache/backends/locmem.py",
+  "query": "incr ValueError key not found pickle loads",
+  "gold": 65,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   65,
+   44,
+   34
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "code-aware",
+  "path": "django/db/transaction.py",
+  "query": "mark_for_rollback_on_error needs_rollback in_atomic_block",
+  "gold": 101,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   100,
+   204,
+   270
+  ]
+ },
+ {
+  "set": "mixed",
+  "finder": "code-aware",
+  "path": "django/db/transaction.py",
+  "query": "durable atomic block cannot be nested within another atomic block",
+  "gold": 191,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   182,
+   164,
+   316
+  ]
+ },
+ {
+  "set": "repo",
+  "finder": "baseline",
+  "path": "Lib/json/__init__.py",
+  "query": "loads TypeError the JSON object must be str bytes or bytearray",
+  "gold": 339,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   334,
+   296,
+   73
+  ]
+ },
+ {
+  "set": "repo",
+  "finder": "baseline",
+  "path": "Lib/json/__init__.py",
+  "query": "detect_encoding BOM utf-32 utf-16 utf-8-sig",
+  "gold": 244,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   239,
+   330,
+   266
+  ]
+ },
+ {
+  "set": "repo",
+  "finder": "baseline",
+  "path": "Lib/json/decoder.py",
+  "query": "JSONArray Expecting comma delimiter value",
+  "gold": 218,
+  "top1": false,
+  "top3": true,
+  "starts": [
+   170,
+   198,
+   238
+  ]
+ },
+ {
+  "set": "repo",
+  "finder": "baseline",
+  "path": "Lib/json/decoder.py",
+  "query": "_decode_uXXXX Invalid \\uXXXX escape",
+  "gold": 60,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   55,
+   113,
+   104
+  ]
+ },
+ {
+  "set": "repo",
+  "finder": "baseline",
+  "path": "Modules/_json.c",
+  "query": "raise_errmsg JSONDecodeError msg end",
+  "gold": 306,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   301,
+   92,
+   456
+  ]
+ },
+ {
+  "set": "repo",
+  "finder": "baseline",
+  "path": "Modules/_json.c",
+  "query": "_build_rval_index_tuple rval idx tuple",
+  "gold": 336,
+  "top1": false,
+  "top3": true,
+  "starts": [
+   70,
+   331,
+   1137
+  ]
+ },
+ {
+  "set": "repo",
+  "finder": "baseline",
+  "path": "django/db/transaction.py",
+  "query": "Atomic __exit__ connection.closed_in_transaction rollback savepoint",
+  "gold": 224,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   219,
+   148,
+   196
+  ]
+ },
+ {
+  "set": "repo",
+  "finder": "baseline",
+  "path": "django/db/transaction.py",
+  "query": "non_atomic_requests _non_atomic_requests view",
+  "gold": 326,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   321,
+   137,
+   311
+  ]
+ },
+ {
+  "set": "repo",
+  "finder": "code-aware",
+  "path": "Lib/json/__init__.py",
+  "query": "loads TypeError the JSON object must be str bytes or bytearray",
+  "gold": 339,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   334,
+   299,
+   73
+  ]
+ },
+ {
+  "set": "repo",
+  "finder": "code-aware",
+  "path": "Lib/json/__init__.py",
+  "query": "detect_encoding BOM utf-32 utf-16 utf-8-sig",
+  "gold": 244,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   244,
+   336,
+   330
+  ]
+ },
+ {
+  "set": "repo",
+  "finder": "code-aware",
+  "path": "Lib/json/decoder.py",
+  "query": "JSONArray Expecting comma delimiter value",
+  "gold": 218,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   218,
+   170,
+   198
+  ]
+ },
+ {
+  "set": "repo",
+  "finder": "code-aware",
+  "path": "Lib/json/decoder.py",
+  "query": "_decode_uXXXX Invalid \\uXXXX escape",
+  "gold": 60,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   60,
+   113,
+   70
+  ]
+ },
+ {
+  "set": "repo",
+  "finder": "code-aware",
+  "path": "Modules/_json.c",
+  "query": "raise_errmsg JSONDecodeError msg end",
+  "gold": 306,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   305,
+   92,
+   456
+  ]
+ },
+ {
+  "set": "repo",
+  "finder": "code-aware",
+  "path": "Modules/_json.c",
+  "query": "_build_rval_index_tuple rval idx tuple",
+  "gold": 336,
+  "top1": false,
+  "top3": true,
+  "starts": [
+   70,
+   335,
+   1118
+  ]
+ },
+ {
+  "set": "repo",
+  "finder": "code-aware",
+  "path": "django/db/transaction.py",
+  "query": "Atomic __exit__ connection.closed_in_transaction rollback savepoint",
+  "gold": 224,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   224,
+   299,
+   142
+  ]
+ },
+ {
+  "set": "repo",
+  "finder": "code-aware",
+  "path": "django/db/transaction.py",
+  "query": "non_atomic_requests _non_atomic_requests view",
+  "gold": 326,
+  "top1": true,
+  "top3": true,
+  "starts": [
+   326,
+   334,
+   142
+  ]
+ }
+]

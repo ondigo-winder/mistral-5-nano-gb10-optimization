@@ -1,0 +1,201 @@
+STEP smoke-contract 1 chapter stop 170
+STEP smoke-contract 10 chapter stop 159
+CHAPTER smoke-contract 1 306 17
+STEP smoke-contract 18 chapter stop 194
+STEP smoke-contract 20 judge stop 5
+STEP smoke-contract 23 chapter stop 174
+STEP smoke-contract 30 chapter stop 184
+CHAPTER smoke-contract 2 354 33
+STEP smoke-contract 34 chapter stop 175
+STEP smoke-contract 40 chapter stop 183
+STEP smoke-contract 46 chapter stop 180
+STEP smoke-contract 50 judge stop 5
+CHAPTER smoke-contract 3 349 50
+contract 1009 checked 50 2 0 0.0
+STEP smoke-code 1 chapter stop 49
+STEP smoke-code 6 chapter stop 26
+STEP smoke-code 8 chapter stop 54
+STEP smoke-code 10 judge stop 5
+STEP smoke-code 14 chapter stop 10
+STEP smoke-code 16 chapter stop 26
+STEP smoke-code 20 chapter stop 35
+CHAPTER smoke-code 1 240 28
+STEP smoke-code 29 chapter stop 34
+STEP smoke-code 30 judge stop 5
+STEP smoke-code 32 chapter stop 10
+STEP smoke-code 35 chapter stop 26
+STEP smoke-code 36 chapter stop 54
+STEP smoke-code 40 judge stop 5
+STEP smoke-code 41 chapter stop 29
+CHAPTER smoke-code 2 138 48
+STEP smoke-code 49 chapter stop 14
+STEP smoke-code 50 judge stop 5
+STEP smoke-code 52 chapter stop 16
+STEP smoke-code 56 chapter stop 16
+STEP smoke-code 57 chapter stop 1
+STEP smoke-code 58 chapter stop 5
+STEP smoke-code 59 chapter stop 29
+STEP smoke-code 60 judge-batch stop 28
+CHAPTER smoke-code 3 68 62
+code 446 review 62 6 0 0.09433962264150944
+STEP smoke-tech 1 chapter stop 57
+STEP smoke-tech 7 chapter stop 57
+STEP smoke-tech 8 chapter stop 57
+STEP smoke-tech 10 judge-batch stop 14
+STEP smoke-tech 14 chapter stop 54
+STEP smoke-tech 20 judge-batch stop 28
+STEP smoke-tech 30 judge stop 5
+CHAPTER smoke-tech 1 301 30
+STEP smoke-tech 31 chapter stop 69
+STEP smoke-tech 37 chapter stop 58
+STEP smoke-tech 40 judge stop 5
+STEP smoke-tech 42 chapter stop 40
+STEP smoke-tech 49 chapter stop 50
+STEP smoke-tech 50 judge-batch stop 28
+STEP smoke-tech 52 chapter stop 46
+STEP smoke-tech 57 chapter stop 60
+STEP smoke-tech 60 judge stop 5
+CHAPTER smoke-tech 2 333 63
+STEP smoke-tech 64 chapter stop 58
+STEP smoke-tech 70 judge stop 5
+STEP smoke-tech 71 chapter stop 55
+STEP smoke-tech 74 chapter stop 34
+STEP smoke-tech 77 chapter stop 52
+STEP smoke-tech 80 judge stop 5
+STEP smoke-tech 85 chapter stop 69
+STEP smoke-tech 88 chapter stop 62
+STEP smoke-tech 90 judge stop 5
+STEP smoke-tech 93 chapter stop 58
+CHAPTER smoke-tech 3 338 99
+tech 972 checked 99 12 0 0.02912621359223301
+STEP smoke-general 1 chapter stop 72
+STEP smoke-general 5 chapter stop 76
+STEP smoke-general 10 judge stop 5
+STEP smoke-general 12 chapter stop 84
+STEP smoke-general 16 chapter stop 76
+STEP smoke-general 20 judge stop 5
+CHAPTER smoke-general 1 327 20
+STEP smoke-general 21 chapter stop 61
+STEP smoke-general 28 chapter stop 68
+STEP smoke-general 30 judge stop 5
+STEP smoke-general 35 chapter stop 64
+STEP smoke-general 40 judge stop 5
+STEP smoke-general 42 chapter stop 66
+STEP smoke-general 50 judge-batch stop 14
+CHAPTER smoke-general 2 355 53
+STEP smoke-general 54 chapter stop 74
+STEP smoke-general 60 judge stop 5
+STEP smoke-general 62 chapter stop 78
+STEP smoke-general 68 chapter stop 78
+STEP smoke-general 70 judge stop 5
+STEP smoke-general 72 chapter stop 54
+CHAPTER smoke-general 3 296 77
+general 978 checked 77 10 0 0.011904761904761904
+abstain
+abstain
+abstain
+abstain
+abstain
+STEP smoke-cpython 1 chapter stop 55
+STEP smoke-cpython 8 chapter stop 60
+STEP smoke-cpython 10 judge stop 5
+STEP smoke-cpython 13 chapter stop 40
+STEP smoke-cpython 17 chapter stop 37
+STEP smoke-cpython 20 judge stop 5
+STEP smoke-cpython 21 chapter stop 16
+STEP smoke-cpython 25 chapter stop 70
+STEP smoke-cpython 30 judge stop 5
+CHAPTER smoke-cpython 1 299 30
+STEP smoke-cpython 31 chapter stop 40
+STEP smoke-cpython 37 chapter stop 49
+STEP smoke-cpython 40 judge stop 5
+STEP smoke-cpython 42 chapter stop 51
+STEP smoke-cpython 47 chapter stop 43
+STEP smoke-cpython 50 judge stop 5
+STEP smoke-cpython 53 chapter stop 45
+STEP smoke-cpython 60 chapter stop 21
+STEP smoke-cpython 63 chapter stop 57
+CHAPTER smoke-cpython 2 299 67
+STEP smoke-cpython 68 chapter stop 15
+STEP smoke-cpython 70 chapter stop 53
+STEP smoke-cpython 75 chapter stop 58
+STEP smoke-cpython 80 judge stop 5
+STEP smoke-cpython 81 chapter stop 25
+STEP smoke-cpython 86 chapter stop 55
+STEP smoke-cpython 89 chapter stop 59
+STEP smoke-cpython 90 judge stop 5
+STEP smoke-cpython 95 chapter stop 1
+STEP smoke-cpython 96 chapter stop 42
+STEP smoke-cpython 100 judge stop 5
+CHAPTER smoke-cpython 3 288 102
+cpython 886 checked 102 {'whole_symbol': 43, 'signature_window': 33, 'lexical_window': 52}
+STEP smoke-django 1 chapter stop 20
+STEP smoke-django 4 chapter stop 52
+STEP smoke-django 10 judge stop 5
+STEP smoke-django 11 chapter stop 23
+STEP smoke-django 14 chapter stop 12
+STEP smoke-django 17 chapter stop 21
+STEP smoke-django 20 chapter stop 20
+STEP smoke-django 30 judge stop 5
+CHAPTER smoke-django 1 216 31
+STEP smoke-django 32 chapter stop 33
+STEP smoke-django 36 chapter stop 21
+STEP smoke-django 38 chapter stop 8
+STEP smoke-django 40 chapter stop 1
+STEP smoke-django 41 chapter stop 12
+STEP smoke-django 42 chapter stop 1
+STEP smoke-django 43 chapter stop 1
+STEP smoke-django 44 chapter stop 1
+CHAPTER smoke-django 2 54 46
+STEP smoke-django 47 chapter stop 10
+STEP smoke-django 50 chapter stop 11
+STEP smoke-django 53 chapter stop 62
+STEP smoke-django 58 chapter stop 12
+STEP smoke-django 60 judge stop 5
+STEP smoke-django 61 chapter stop 33
+STEP smoke-django 68 chapter stop 51
+STEP smoke-django 70 judge stop 5
+STEP smoke-django 73 chapter stop 1
+STEP smoke-django 74 chapter stop 15
+STEP smoke-django 78 chapter stop 47
+STEP smoke-django 80 judge stop 5
+STEP smoke-django 90 judge stop 5
+CHAPTER smoke-django 3 361 97
+django 631 review 97 {'whole_symbol': 206, 'signature_window': 48, 'lexical_window': 79, 'cross': 7}
+STEP deep 1 chapter stop 20
+STEP deep 4 chapter stop 23
+STEP deep 7 chapter stop 21
+STEP deep 10 recover stop 1
+CHAPTER deep 1 71 10
+STEP deep 11 chapter stop 52
+STEP deep 18 chapter stop 12
+STEP deep 20 judge stop 5
+STEP deep 21 chapter stop 20
+STEP deep 30 judge stop 5
+CHAPTER deep 2 145 31
+STEP deep 32 chapter stop 33
+STEP deep 36 chapter stop 21
+STEP deep 38 chapter stop 1
+STEP deep 39 chapter stop 12
+STEP deep 40 chapter stop 1
+CHAPTER deep 3 45 41
+STEP deep 42 chapter stop 8
+STEP deep 44 chapter stop 1
+STEP deep 45 chapter stop 1
+CHAPTER deep 4 9 46
+STEP deep 47 chapter stop 10
+STEP deep 50 chapter stop 12
+STEP deep 53 chapter stop 1
+CHAPTER deep 5 67 59
+STEP deep 60 chapter stop 11
+STEP deep 63 chapter stop 62
+STEP deep 68 chapter stop 33
+STEP deep 70 judge stop 5
+STEP deep 75 chapter stop 51
+STEP deep 80 chapter stop 15
+STEP deep 84 chapter stop 47
+STEP deep 90 judge stop 5
+STEP deep 100 recover stop 1
+CHAPTER deep 6 373 105
+deep 710 [71, 145, 45, 9, 67, 373] 105
+seconds 6.5

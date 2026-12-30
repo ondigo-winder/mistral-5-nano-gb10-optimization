@@ -1,0 +1,3 @@
+profile,name,n,generated,total_tokens,finish,ttft,decode_tps,first_eos_token_approx,cached,words,status,prompt,max_tokens,torch_allocated_gib,min_mem_available_gib,repetition
+Precision,capacity-forced,1015808,32768,1048576,length,16.605516631971113,24.99655300125765,5646,1000320,,,,,29.81,81.52,
+Precision,natural-output,1000364,6510,,stop,0.16110628901515156,25.518897126218704,,1000320,5058,,,,27.99,81.56,0.381

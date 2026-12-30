@@ -1,0 +1,4 @@
+Task sources: 60 bug-fix tasks built from CPython/Django functions in the phase-1 code corpus (one injected single-token bug each);
+HumanEval (OpenAI, MIT licence, openai/openai_humaneval on Hugging Face); MBPP sanitized test split (Google Research, CC BY 4.0, first 100 tasks);
+output prediction on HumanEval reference solutions (expected output computed by running the reference solution).
+Generated code was executed only in an isolated sandbox (no network, CPU/memory limits), never on the GB10s.

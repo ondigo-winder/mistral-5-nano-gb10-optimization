@@ -1,0 +1,10 @@
+profile,run,stage,calls,p50_seconds,p95_seconds,median_ttft,median_decode_tps,generated_tokens
+Precision,new,chapter,157,5.253,14.929,0.786,34.476,29867
+Precision,new,chapter-code,17,9.555,18.021,0.51,34.525,5855
+Precision,new,judge,990,3.389,8.877,2.717,29.432,16491
+Precision,new,recover,10,9.058,14.215,0.848,34.477,2659
+Precision,new,recover-code,5,7.512,15.864,0.471,34.523,1433
+Precision,new,short,46,1.415,2.319,1.232,34.976,334
+Precision,old,chapter,178,6.27,12.066,0.598,25.291,28527
+Precision,old,judge,689,1.143,1.435,0.614,25.908,11686
+Precision,old,short,46,0.801,1.201,0.639,27.473,318

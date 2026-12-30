@@ -1,0 +1,55 @@
+{
+  "tag": "short-262144-16",
+  "q": "In django/db/transaction.py, What exception class is raised when a durable atomic block is illegally nested?",
+  "expected": "RuntimeError",
+  "path": "django/db/transaction.py",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "RuntimeError",
+        "path": "django/db/transaction.py",
+        "line": 169,
+        "quote": "    RuntimeError if it's nested within another atomic block. This guarantees",
+        "sha256": "13c70fbd1dcecbd6420156bacdafc5e759e0d562c3c854bef718fa4d7c7c1704"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.8667192950379103,
+      "prompt_hash": "15583176b6bbe7c153d6e7ce5147eca4f3922c326e1cc60f157b00566f2b9e36",
+      "finish": "stop",
+      "ttft": 0.7231013630516827,
+      "generated": 6,
+      "cached": 262272,
+      "n": 263856,
+      "decode_tps": 34.81459404720769
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.6577774309553206,
+      "prompt_hash": "e3e987d621949705e919aa6e71ac56d1ef575020daebfa71ff2afe35ce704292",
+      "finish": "stop",
+      "ttft": 0.3281569939572364,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262712,
+      "decode_tps": 63.70964188765412
+    }
+  ],
+  "checks": [
+    {
+      "claim": "RuntimeError",
+      "path": "django/db/transaction.py",
+      "start": 169,
+      "quote": "raise RuntimeError( \"A durable atomic block cannot be nested within another \" \"atomic block.\"",
+      "accepted": true
+    }
+  ],
+  "elapsed": 1.5780480658868328,
+  "rank": 0
+}

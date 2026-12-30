@@ -1,0 +1,10 @@
+case,run,words,seconds,calls
+cpython,phase-1 archive (ver2),642,93.4,67
+cpython,speed-it2 ab-off (phase-1 pipeline),699,105.8,75
+cpython,speed-it4 ab-off (phase-1 pipeline),721,125.1,81
+django,phase-1 archive (ver2),915,163.2,108
+django,speed-it2 ab-off (phase-1 pipeline),928,136.9,94
+django,speed-it4 ab-off (phase-1 pipeline),584,135.1,85
+deep,phase-1 archive (ver2),1250,292.4,204
+deep,speed-it2 ab-off (phase-1 pipeline),1606,313.5,188
+deep,speed-it4 ab-off (phase-1 pipeline),1401,268.5,173

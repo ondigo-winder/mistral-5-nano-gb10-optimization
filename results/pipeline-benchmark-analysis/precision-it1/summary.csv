@@ -1,0 +1,2 @@
+profile,tokens,short_old,short_new,short_n,reports,old_links,links,anchors,old_found,found,old_in_range,in_range,old_all_chapters,all_chapters,short_old_seconds,short_seconds,long_old_seconds,long_seconds,long_old_calls,long_calls,long_old_judge_calls,long_judge_calls,old_repetition,repetition
+Precision,1000000,20,18,21,4,21,21,24,24,24,2,3,1,1,1.43,3.56,166.69,250.08,66.5,96.0,51.5,67.0,0.11,0.04

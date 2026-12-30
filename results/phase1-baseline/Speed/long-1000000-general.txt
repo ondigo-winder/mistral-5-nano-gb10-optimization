@@ -1,0 +1,142 @@
+Write a close reading of how ordinary objects and games become unreliable in Alice. Follow the fall, the tea party and the croquet game. Make each episode concrete. Contrast the three scenes, clearly marking interpretation and avoiding invented quotations.
+
+She took down a jar from one of the shelves as she passed; it was labelled “ORANGE MARMALADE”, but to her great disappointment it was empty: she did not like to drop the jar for fear of killing somebody underneath, so managed to put it into one of the cupboards as she fell past it. [S1]
+
+The jar was taken from a shelf while Alice was falling down the rabbit-hole. [S1]
+
+The jar was labelled “ORANGE MARMALADE”. [S1]
+
+Alice was disappointed because the jar was empty. [S1]
+
+Alice did not want to drop the jar because she feared killing somebody underneath. [S1]
+
+Alice put the jar into one of the cupboards as she fell past it. [S1]
+
+Proposed test: check whether the jar is described as empty and whether Alice avoids dropping it because of the fear of killing somebody underneath. [S1]
+
+Interpretation: the empty jar and Alice’s fear show how ordinary objects become unreliable during the fall. [S1]
+
+I wonder if I shall fall right _through_ the earth! [S2]
+
+How funny it’ll seem to come out among the people that walk with their heads downward! [S2]
+
+The jar was labelled “ORANGE MARMALADE” but was empty. [S3]
+
+Alice did not like to drop the jar for fear of killing somebody underneath. [S3]
+
+She managed to put it into one of the cupboards as she fell past it. [S3]
+
+No, please go on!” Alice said very humbly; “I won’t interrupt again. [S6]
+
+“One, indeed!” said the Dormouse indignantly. [S6]
+
+“What did they draw?” said Alice, quite forgetting her promise. [S6]
+
+“Treacle,” said the Dormouse, without considering at all this time. [S6]
+
+He moved on as he spoke, and the Dormouse followed him: the March Hare moved into the Dormouse’s place, and Alice rather unwillingly took the place of the March Hare. [S6]
+
+The Hatter was the only one who got any advantage from the change: and Alice was a good deal worse off than before, as the March Hare had just upset the milk-jug into his plate. [S6]
+
+Alice did not wish to offend the Dormouse again, so she began very cautiously: “But I don’t understand. [S6]
+
+Elsie, Lacie, and Tillie are the three little sisters in the Dormouse’s story. [S7]
+
+They live at the bottom of a well. [S7]
+
+Alice says they could not have done that and would have been ill. [S7]
+
+The Dormouse agrees that they were very ill. [S7]
+
+Alice asks why they lived at the bottom of a well. [S8]
+
+The Dormouse answers that it was a treacle-well. [S7]
+
+The Dormouse sulkily says that if Alice cannot be civil, she should finish the story herself. [S9]
+
+Alice asks politely for the story to continue without interruption. [S7]
+
+The three sisters were learning to draw. [S7]
+
+The Hatter interrupts and asks for a clean cup. [S7]
+
+He says they should all move one place on. [S8]
+
+He moves on as he speaks. [S7]
+
+The March Hare moves into the Dormouse’s place. [S8]
+
+Alice rather unwillingly takes the place of the March Hare. [S10]
+
+Alice is a good deal worse off than before. [S11]
+
+The March Hare has just upset the milk-jug into his plate. [S12]
+
+Alice does not wish to offend the Dormouse again. [S13]
+
+She asks where the sisters drew the treacle from. [S7]
+
+The Hatter says that one can draw water out of a water-well. [S7]
+
+He suggests that one could draw treacle out of a treacle-well. [S7]
+
+Alice says that the sisters were in the well. [S7]
+
+The Dormouse says that the sisters were learning to draw. [S7]
+
+The croquet game is described as a curious ground with ridges and furrows. [S14]
+
+The balls are live hedgehogs, the mallets are live flamingoes, and the soldiers must double themselves up and stand on their hands and feet to make the arches. [S14]
+
+Alice finds the chief difficulty is managing her flamingo, as it twists itself round and looks up in her face with a puzzled expression. [S14]
+
+The hedgehog also unrolls itself and crawls away, and there are ridges or furrows in the way wherever she wants to send the hedgehog. [S15]
+
+The doubled-up soldiers are always getting up and walking off to other parts of the ground. [S14]
+
+The croquet mallet is a live flamingo. [S19]
+
+Alice finds it difficult to manage because the flamingo twists itself round and looks up in her face with a puzzled expression. [S20]
+
+The hedgehog, used as a ball, also unrolls itself and crawls away. [S21]
+
+The soldiers must double themselves up and stand on their hands and feet to make the arches. [S22]
+
+The ground is full of ridges and furrows, making it difficult to send the hedgehog where she wants. [S18]
+
+The soldiers report that the three gardeners’ heads are gone. [S23]
+
+The Queen asks whether they can play croquet, and Alice answers yes. [S23]
+
+The Queen then orders Alice to join the procession, while Alice wonders what will happen next. [S23]
+
+A timid voice beside her says it is a very fine day, and she is walking beside the White Rabbit, who is peeping anxiously into her face. [S23]
+
+Alice replies “Very” and asks where the Duchess is. [S23]
+
+[S1] alice.txt L85-108
+[S2] alice.txt L106-127
+[S3] alice.txt L97-118
+[S4] alice.txt L114-135
+[S5] alice.txt L101-124
+[S6] alice.txt L1842-1865
+[S7] alice.txt L1779-1802
+[S8] alice.txt L1795-1818
+[S9] alice.txt L1834-1857
+[S10] alice.txt L1852-1875
+[S11] alice.txt L1854-1877
+[S12] alice.txt L1855-1878
+[S13] alice.txt L1857-1880
+[S14] alice.txt L2070-2093
+[S15] alice.txt L2084-2103
+[S16] alice.txt L734-755
+[S17] alice.txt L1254-1277
+[S18] alice.txt L739-762
+[S19] alice.txt L2083-2103
+[S20] alice.txt L2092-2113
+[S21] alice.txt L2091-2113
+[S22] alice.txt L2085-2105
+[S23] alice.txt L2042-2065
+[S24] alice.txt L2293-2316
+[S25] alice.txt L1159-1182
+[S26] alice.txt L1960-1981

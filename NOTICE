@@ -1,0 +1,23 @@
+mistral-5-nano-gb10-optimization
+Copyright 2026 ondigo-winder
+
+Licensed under the MIT Non-Commercial License (MIT-NC, see LICENSE).
+
+The patch in patches/ modifies vLLM (https://github.com/vllm-project/vllm) as extended by Mistral's fork
+https://github.com/mistral/Mistral5-NemoChonk-Preview. Copyright the vLLM project contributors, Apache-2.0;
+those portions stay under Apache-2.0.
+
+This project does not distribute model weights. The model is mistralai/NemoChonk-Nano-95B-A7B-Preview on
+Hugging Face, under the licence on its model card.
+
+The patched NCCL comes from https://github.com/ondigo-winder/SWITCHLESS-NCCL-RING-4-GB10 and keeps NVIDIA's
+NCCL licence.
+
+Test data. The raw results and task files contain excerpts of, and tasks derived from:
+- CUAD, The Atticus Project, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Project Gutenberg texts (Alice's Adventures in Wonderland, The Federalist Papers), public domain in the US
+- IETF RFC 8259, 9000, 9110, 9111, 9112, under the IETF Trust's licence provisions
+- CPython 3.12.8, Python Software Foundation Licence; Django 5.1.4, BSD 3-Clause
+- HumanEval (OpenAI), MIT; MBPP sanitized (Google Research), CC BY 4.0
+
+Unofficial project, not affiliated with Mistral AI, NVIDIA, Dell or the vLLM project.

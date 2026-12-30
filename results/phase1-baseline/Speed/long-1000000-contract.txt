@@ -1,0 +1,116 @@
+Write a review memo comparing the two contracts. Explain timing, who pays, thresholds, conditions, governing law, and what cannot be known. Distinguish the two forms of notice and the two audit regimes. Describe the assignment exception. Do not supply legal advice.
+
+Franchisee must give Pretzel Time written notice of its election to obtain a Successor Franchise. [S1]
+
+The notice must be given not more than twelve months before the expiration of the current Agreement term. [S1]
+
+The notice must also be given not less than six months before that expiration. [S1]
+
+The excerpt does not specify the exact form or delivery method for this written notice. [S1]
+
+The excerpt does not state any consequence for missing this twelve-month window. [S1]
+
+The excerpt does not identify any specific recipient address for this notice. [S1]
+
+The excerpt does not define what counts as a valid Successor Franchise election. [S1]
+
+The excerpt does not provide a template or required wording for the notice. [S1]
+
+The excerpt does not state whether the notice must be signed or notarized. [S1]
+
+The excerpt does not specify a deadline time of day for the notice. [S1]
+
+The excerpt does not address what happens if the notice is sent by email. [S2]
+
+The term of this Agreement shall commence on the Effective Date of this Agreement and shall expire twenty (20) years from the effective date of this Agreement. [S3]
+
+References in this Agreement to the term of this Agreement mean the initial term and any renewal term. [S3]
+
+The Agreement begins on the Effective Date. [S3]
+
+The Agreement expires twenty years after the effective date. [S3]
+
+The Agreement has an initial term and any renewal term. [S3]
+
+The excerpt does not specify the exact calendar date of the Effective Date. [S3]
+
+The excerpt does not state whether the Agreement automatically renews. [S3]
+
+The excerpt does not state whether either party may terminate early. [S3]
+
+The excerpt does not state whether the twenty-year period is extendable. [S3]
+
+The excerpt does not state whether the term is exclusive. [S3]
+
+The excerpt does not state whether the term is subject to conditions precedent. [S3]
+
+The excerpt does not state whether the term is subject to a cure period. [S3]
+
+The excerpt does not state whether the term is subject to a notice requirement. [S3]
+
+The excerpt does not state whether the term is subject to a force majeure clause. [S3]
+
+The excerpt states that Pretzel Time may elect not to renew the Franchise Agreement at its option, with reasonable cause and upon written notice. [S4]
+
+Pretzel Time must notify Franchisee of the nonrenewal not less than six months prior to the expiration of the term of this Agreement. [S4]
+
+If applicable law requires that Pretzel Time give longer notice to Franchisee prior to the expiration of the term than is specified in the Franchise Agreement, the Franchise Agreement will remain in effect on a month-to-month basis until the requisite notice has been given. [S5]
+
+The excerpt does not specify what longer notice period applicable law requires, nor does it identify any particular law or jurisdiction. [S4]
+
+If an audit shows Franchisee’s actual net revenues exceed reported net revenues by two percent (2%) or more for any thirty-day period, Franchisee must pay Pretzel Time within fifteen (15) days after receiving the inspection or audit report. [S6]
+
+The payment equals the royalty of seven percent (7%) plus the Advertising Fund Fee of one percent (1%) of the understated amount, plus interest from the date those payments were originally due. [S6]
+
+The audit is conducted at Pretzel Time’s expense, except when the audit discloses an understatement of two percent (2%) or more as described above. [S6]
+
+Franchisee is not obligated to pay more than ten thousand dollars ($10,000) for such inspection or audit costs. [S6]
+
+The excerpt states that the agreement, related agreements, and the offer and sale of the franchise are governed in all respects and aspects by the laws of the Commonwealth of Pennsylvania. [S7]
+
+It expressly excludes laws pertaining to the choice of law and conflict of laws. [S7]
+
+This exclusion applies except to the extent governed by the U.S. Trademark Act of 1946, also known as the Lanham Act, cited as 15 U.S.C. "1051 et seq." The excerpt does not identify a specific Lanham Act provision, case, or conflict-of-laws rule. [S7]
+
+It also does not explain how the Lanham Act exception interacts with Pennsylvania law or resolve any particular legal dispute. [S7]
+
+Any proposed test or interpretation of that interaction would go beyond the supplied text. [S7]
+
+The Auditor must sign a reasonable confidentiality agreement before beginning any inspection. [S8]
+
+Inspections may occur no more than once per calendar year, at reasonable times and with reasonable prior written notice. [S8]
+
+Records for any particular calendar quarter may be inspected no more than once. [S8]
+
+Inspections are conducted at Array’s expense unless a variation or error producing an underpayment exceeding [ * ] of the amount paid for the inspected period is established. [S8]
+
+If such an underpayment is established, all reasonable costs relating to the inspection for that period and any unpaid amounts discovered must be paid by Ono. [S8]
+
+Ono must also pay interest on those unpaid amounts at the rate set forth in Section 7.1 above. [S8]
+
+This Agreement and all questions regarding its validity or interpretation, or the breach or performance of this Agreement, shall be governed by, and construed and enforced in accordance with, the laws of the State of New York, United States, without reference to conflict of law principles. [S9]
+
+The Parties hereby agree that the provisions of the United Nations Convention on Contracts for the International Sale of Goods shall not apply to this Agreement and are strictly excluded. [S9]
+
+This passage states that the agreement and all questions about its validity, interpretation, breach, or performance are governed by New York State law in the United States. [S9]
+
+Assigning Party may transfer this Agreement to an entity acquiring substantially all of its business or assets, whether through merger, acquisition, or otherwise, without the other Party’s written consent. [S10]
+
+The acquiring party must agree in writing, delivered to the non-assigning Party, to assume all rights and obligations of the assigning Party under this Agreement. [S10]
+
+This exception applies only when the acquiring party assumes those rights and obligations in the required writing. [S10]
+
+The excerpt does not specify a separate monetary threshold, timing deadline, governing law, notice form, or audit regime for this assignment exception. [S10]
+
+It also does not establish whether the acquiring party’s assumption is conditional on any additional approval or performance requirement. [S10]
+
+[S1] pretzel.txt L520-535
+[S2] pretzel.txt L530-540
+[S3] pretzel.txt L370-384
+[S4] pretzel.txt L512-522
+[S5] pretzel.txt L518-528
+[S6] pretzel.txt L1352-1359
+[S7] pretzel.txt L2036-2048
+[S8] array.txt L1646-1652
+[S9] array.txt L2800-2806
+[S10] array.txt L2863-2870

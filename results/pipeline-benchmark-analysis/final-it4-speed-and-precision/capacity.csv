@@ -1,0 +1,2 @@
+profile,name,n,generated,total_tokens,finish,ttft,decode_tps,first_eos_token_approx,cached,words,status,prompt,max_tokens,torch_allocated_gib,min_mem_available_gib,repetition
+Precision,capacity-over,,,,,,,,,,"rejected: VLLMValidationError: This model's maximum context length is 1048576 tokens. However, your prompt contains at least 1048577 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of",1048577,1,,,

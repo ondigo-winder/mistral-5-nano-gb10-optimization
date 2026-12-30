@@ -1,0 +1,55 @@
+{
+  "tag": "short-1000000-06",
+  "q": "In pretzel.txt, In the governing law clause, which Commonwealth governs except to the extent governed by the U.S. Trademark Act? Give the state name only.",
+  "expected": "Pennsylvania",
+  "path": "pretzel.txt",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "Commonwealth of Pennsylvania",
+        "path": "pretzel.txt",
+        "line": 2039,
+        "quote": " Except to the extent governed by the U.S. Trademark Act of 1946 (Lanham Act, 15 U.S.C. \"1051 et seq.), this Agreement, the other agreements referred herein, and the offer and the sale of the franchise shall be governed in all respects and aspects by the laws of the Commonwealth of Pennsylvania and expressly excluding the laws pertaining to the choice of law and conflict of laws.",
+        "sha256": "ca02d0f9455e83d2cee718324bea3e4604f025a1c8c065a662d4dbbb3b299571"
+      }
+    ]
+  },
+  "correct": false,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.4065757659263909,
+      "prompt_hash": "7912fc2c3ab5cbc47b71ab0b8f18c659eb7fa659c359ce2b7e411208a1c4dd06",
+      "finish": "stop",
+      "ttft": 0.14034449495375156,
+      "generated": 8,
+      "cached": 1002240,
+      "n": 1002252,
+      "decode_tps": 26.292929355843373
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.7248835110804066,
+      "prompt_hash": "35080984b71703942f73a8fd8d4a017f6639961b48a493f3f8cd3b72604c93a9",
+      "finish": "stop",
+      "ttft": 0.24180516402702779,
+      "generated": 14,
+      "cached": 1000704,
+      "n": 1000816,
+      "decode_tps": 26.910748700072737
+    }
+  ],
+  "checks": [
+    {
+      "claim": "Commonwealth of Pennsylvania",
+      "path": "pretzel.txt",
+      "start": 2036,
+      "quote": "Except to the extent governed by the U.S. Trademark Act of 1946 (Lanham Act, 15 U.S.C. \"1051 et seq.), this Agreement, the other agreements referred herein, and the offer and the sale of the franchise shall be governed in all respects and aspects by the laws of the Commonwealth of Pennsylvania and expressly excluding the laws pertaining to the choice of law and conflict of laws.",
+      "accepted": true
+    }
+  ],
+  "elapsed": 1.3152713610325009,
+  "rank": 0
+}

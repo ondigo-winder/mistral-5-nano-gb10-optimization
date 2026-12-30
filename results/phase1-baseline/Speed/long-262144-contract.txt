@@ -1,0 +1,89 @@
+Write a review memo comparing the two contracts. Explain timing, who pays, thresholds, conditions, governing law, and what cannot be known. Distinguish the two forms of notice and the two audit regimes. Describe the assignment exception. Do not supply legal advice.
+
+Franchisee must give Pretzel Time written notice of its election to obtain a Successor Franchise not more than twelve (12) months and not less than six (6) months prior to the expiration of the Agreement. [S1]
+
+This notice window is bounded by two limits: the earliest permissible notice is twelve months before expiration, and the latest permissible notice is six months before expiration. [S1]
+
+The excerpt specifies that this written notice requirement applies specifically to the election to obtain a Successor Franchise. [S1]
+
+The passage does not supply the form, delivery method, or recipient address for this notice within the provided text. [S1]
+
+The excerpt does not state what happens if Franchisee misses this twelve-to-six-month notice window. [S1]
+
+The excerpt does not specify whether this notice must be given by Franchisee's Owners or only by Franchisee itself. [S1]
+
+The excerpt does not define what constitutes "written notice" for this election. [S1]
+
+The excerpt does not provide a specific deadline date or calendar calculation for when the twelve-month or six-month periods begin. [S1]
+
+The term of the Agreement commences on the Effective Date of the Agreement. [S2]
+
+The term of the Agreement expires twenty (20) years from the effective date of this Agreement. [S2]
+
+References in this Agreement to the term of this Agreement mean the initial term and any renewal term. [S2]
+
+Pretzel Time may elect not to renew the Franchise Agreement at its option, but only with reasonable cause and upon written notice. [S7]
+
+The notice must be given not less than six (6) months prior to the expiration of the term of this Agreement. [S7]
+
+If applicable law requires that Pretzel Time give longer notice to Franchisee prior to the expiration of the term than is specified in the Franchise Agreement, the Franchise Agreement will remain in effect on a month-to-month basis until the requisite notice has been given. [S7]
+
+If the Franchisee's actual net revenues exceed reported net revenues by two percent (2%) or more for any thirty day period, the Franchisee must pay Pretzel Time the seven percent (7%) royalty and one percent (1%) Advertising Fund Fee on the understated amount within fifteen (15) days of receiving the audit report, plus interest from the original due date. [S8]
+
+The audit is normally conducted at Pretzel Time's expense, but if the understatement reaches two percent (2%), the Franchisee bears the audit costs, including attorneys, independent accountants, travel, room and board, and compensation of Pretzel Time's representatives and accountants. [S8]
+
+The excerpt governs the Pretzel Time franchise agreement under Pennsylvania law, expressly excluding choice-of-law and conflict-of-laws rules, except where the U.S. Trademark Act of 1946 (Lanham Act, 15 U.S.C. §1051 et seq.) applies. [S9]
+
+The agreement is the entire understanding between Pretzel Time and the Franchisee, superseding all prior oral or written agreements except those in Pretzel Time's FTC-required Offering Circular. [S9]
+
+No agreement is binding unless made in writing and duly executed by both parties. [S9]
+
+The excerpt does not specify timing, payment thresholds, audit regimes, or assignment exceptions. [S9]
+
+Pretzel Time may elect not to renew the Franchise Agreement with reasonable cause and written notice. [S10]
+
+If applicable law requires a longer notice period than specified in the Franchise Agreement, the agreement remains in effect on a month-to-month basis until the requisite notice has been given. [S10]
+
+Section 7.4 inspections are conducted at Array's expense unless an underpayment exceeding [ * ] of the amount paid for the inspected period is established. [S11]
+
+If such an underpayment is established, all reasonable costs relating to the inspection for that period and any unpaid amounts discovered shall be paid by Ono. [S11]
+
+Ono must also pay interest on such unpaid amounts at the rate set forth in Section 7.1. [S11]
+
+The Parties will endeavor to minimize disruption of Ono's normal business activities to the extent reasonably practicable. [S11]
+
+The excerpt does not specify the exact [ * ] threshold percentage or the Section 7.1 interest rate. [S11]
+
+The excerpt states that the Agreement and all questions regarding its validity, interpretation, breach, or performance are governed by the laws of the State of New York, United States. [S12]
+
+It specifies that conflict of law principles are excluded from this governing law determination. [S12]
+
+The parties also agree that the United Nations Convention on Contracts for the International Sale of Goods does not apply and is strictly excluded. [S12]
+
+The excerpt is irrelevant to the requested comparison of two contracts. [S13]
+
+It contains only a fragment of Section 18.9 (Assignment) from the Array BioPharma/Ono Pharmaceutical agreement, which is cut off mid-sentence. [S13]
+
+The excerpt states that inspections under Section 7.4 are at Array's expense unless an underpayment exceeding [ * ] is established. [S14]
+
+If such an underpayment is found, Ono must pay all reasonable inspection costs for that period plus any unpaid amounts discovered. [S14]
+
+This Agreement and all questions regarding its validity or interpretation, or the breach or performance of this Agreement, shall be governed by, and construed and enforced in accordance with, the laws of the State of New York, United States, without reference to conflict of law principles. [S12]
+
+The Parties hereby agree that the provisions of the United Nations Convention on Contracts for the International Sale of Goods shall not apply to this Agreement and are strictly excluded. [S12]
+
+[S1] pretzel.txt L520-535
+[S2] pretzel.txt L370-384
+[S3] pretzel.txt L530-540
+[S4] pretzel.txt L372-391
+[S5] pretzel.txt L490-499
+[S6] pretzel.txt L481-493
+[S7] pretzel.txt L512-522
+[S8] pretzel.txt L1352-1359
+[S9] pretzel.txt L2036-2048
+[S10] pretzel.txt L517-528
+[S11] array.txt L1646-1652
+[S12] array.txt L2800-2806
+[S13] array.txt L2863-2870
+[S14] array.txt L1643-1649
+[S15] array.txt L2729-2738

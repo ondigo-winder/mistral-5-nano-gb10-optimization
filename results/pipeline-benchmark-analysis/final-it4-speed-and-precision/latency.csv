@@ -1,0 +1,17 @@
+profile,run,stage,calls,p50_seconds,p95_seconds,median_ttft,median_decode_tps,generated_tokens
+Precision,new,chapter,176,5.832,14.442,0.525,25.92,26904
+Precision,new,judge,591,1.154,1.514,0.645,26.075,9764
+Precision,new,judge-batch,36,3.251,5.55,0.727,25.919,3129
+Precision,new,recover,12,2.482,10.927,0.778,25.445,1058
+Precision,new,short,46,1.485,2.455,1.242,25.975,335
+Precision,old,chapter,178,6.27,12.066,0.598,25.291,28527
+Precision,old,judge,689,1.143,1.435,0.614,25.908,11686
+Precision,old,short,46,0.801,1.201,0.639,27.473,318
+Speed,new,chapter,172,3.283,7.573,0.596,53.703,28839
+Speed,new,judge,607,0.969,1.204,0.682,53.844,9938
+Speed,new,judge-batch,33,1.877,2.845,0.784,65.188,2971
+Speed,new,recover,12,1.012,5.102,0.785,38.994,975
+Speed,new,short,46,1.528,2.49,1.383,47.638,334
+Speed,old,chapter,164,3.175,7.545,0.607,53.938,26806
+Speed,old,judge,841,0.975,1.174,0.697,53.688,13778
+Speed,old,short,46,1.52,2.492,1.38,42.717,331

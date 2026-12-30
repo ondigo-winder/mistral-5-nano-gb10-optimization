@@ -1,0 +1,16 @@
+[
+ {
+  "profile": "Precision",
+  "records_per_rank": 142,
+  "records_total": 568,
+  "mismatches": 0,
+  "issues": []
+ },
+ {
+  "profile": "Speed",
+  "records_per_rank": 148,
+  "records_total": 592,
+  "mismatches": 0,
+  "issues": []
+ }
+]

@@ -1,0 +1,3 @@
+(MainProcess pid=1) INFO 12-29 11:41:33 [kv_cache_utils.py:1200] GPU KV cache size: 8,376,742 tokens, Maximum concurrency for 1,048,576 tokens per request: 7.99x
+[rank2]: Traceback (most recent call last):
+[rank2]: AssertionError: MTP with cp_kv_cache_interleave_size > 1 is not supported in SparseMQAImpl.

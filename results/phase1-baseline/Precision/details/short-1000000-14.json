@@ -1,0 +1,55 @@
+{
+  "tag": "short-1000000-14",
+  "q": "In django/core/cache/backends/base.py, Which integer is the default CULL_FREQUENCY for BaseCache?",
+  "expected": "3",
+  "path": "django/core/cache/backends/base.py",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "3",
+        "path": "django/core/cache/backends/base.py",
+        "line": 76,
+        "quote": "        cull_frequency = params.get(\"cull_frequency\", options.get(\"CULL_FREQUENCY\", 3))",
+        "sha256": "cd015c4c2448cf79f38af2490eeaeb6dac35de00abff6727132253ebb3eee272"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.5778554530115798,
+      "prompt_hash": "ce5769d14793a5356e5e06e68ced13308ca6e9854b3f58046e94c56cc9f88751",
+      "finish": "stop",
+      "ttft": 0.43462781398557127,
+      "generated": 5,
+      "cached": 1001472,
+      "n": 1001782,
+      "decode_tps": 27.927570594622765
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.7194339929847047,
+      "prompt_hash": "71b82676c83b1a9b1ab009cd5eda72c36206efd1d12c562a54897cf2f6f27bc9",
+      "finish": "stop",
+      "ttft": 0.23701556294690818,
+      "generated": 14,
+      "cached": 1000704,
+      "n": 1000809,
+      "decode_tps": 26.947560852891705
+    }
+  ],
+  "checks": [
+    {
+      "claim": "3",
+      "path": "django/core/cache/backends/base.py",
+      "start": 64,
+      "quote": "cull_frequency = params.get(\"cull_frequency\", options.get(\"CULL_FREQUENCY\", 3)) try: self._cull_frequency = int(cull_frequency) except (ValueError, TypeError): self._cull_frequency = 3",
+      "accepted": true
+    }
+  ],
+  "elapsed": 1.4588001529918984,
+  "rank": 0
+}

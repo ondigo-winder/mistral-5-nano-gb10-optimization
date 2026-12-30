@@ -1,0 +1,4 @@
+profile,name,fingerprint_match,tokens,old_ttft,ttft,prefill_tps,torch_allocated_gib,torch_reserved_gib,min_mem_available_gib
+Speed,prime1000000,True,1000335,602.73,606.61,1649.2,30.64,31.51,79.53
+Speed,prime262144,True,262287,66.53,66.88,3922.3,30.22,31.51,78.19
+Speed,codeprime1000000,True,1000335,603.23,607.65,1646.4,30.64,31.51,78.09

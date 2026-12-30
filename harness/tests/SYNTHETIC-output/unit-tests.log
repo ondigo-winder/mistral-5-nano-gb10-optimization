@@ -1,0 +1,89 @@
+test_same_sequence_as_phase1 (__main__.TestBaselineEquivalence.test_same_sequence_as_phase1) ... ok
+test_dedup_drops_repeats_keeps_new_numbers (__main__.TestChapterRecovery.test_dedup_drops_repeats_keeps_new_numbers) ... STEP test 1 chapter stop 40
+STEP test 4 chapter stop 40
+STEP test 7 chapter stop 40
+CHAPTER test 1 84 9
+STEP test 10 chapter stop 40
+STEP test 13 chapter stop 40
+STEP test 16 chapter stop 40
+CHAPTER test 2 56 16
+ok
+test_no_filler_when_nothing_supported (__main__.TestChapterRecovery.test_no_filler_when_nothing_supported) ... STEP test 1 chapter stop 7
+STEP test 4 chapter stop 7
+STEP test 5 chapter stop 7
+CHAPTER test 1 0 8
+STEP test 9 chapter stop 7
+STEP test 10 judge stop 5
+STEP test 12 chapter stop 7
+STEP test 13 chapter stop 7
+CHAPTER test 2 0 15
+ok
+test_recovers_missing_topic_with_distinct_passage (__main__.TestChapterRecovery.test_recovers_missing_topic_with_distinct_passage) ... STEP test 1 chapter stop 1
+STEP test 2 chapter stop 1
+STEP test 3 chapter stop 1
+CHAPTER test 1 0 3
+STEP test 4 chapter stop 1
+STEP test 5 chapter stop 1
+STEP test 6 chapter stop 65
+STEP test 10 judge stop 5
+CHAPTER test 2 70 11
+STEP test 1 chapter stop 1
+STEP test 2 chapter stop 1
+STEP test 3 chapter stop 1
+CHAPTER test 1 0 4
+STEP test 5 chapter stop 1
+STEP test 6 chapter stop 65
+STEP test 10 judge stop 5
+STEP test 12 chapter stop 65
+CHAPTER test 2 98 15
+ok
+test_salient_focus (__main__.TestChapterRecovery.test_salient_focus) ... ok
+test_spent_topic_not_regenerated (__main__.TestChapterRecovery.test_spent_topic_not_regenerated) ... STEP test 1 chapter stop 13
+STEP test 3 chapter stop 13
+STEP test 4 chapter stop 13
+STEP test 5 chapter stop 13
+CHAPTER test 1 14 5
+ok
+test_truncated_chapter_keeps_only_complete_rows (__main__.TestChapterRecovery.test_truncated_chapter_keeps_only_complete_rows) ... STEP test 1 chapter length 44
+STEP test 5 chapter length 44
+CHAPTER test 1 84 8
+STEP test 9 chapter length 44
+STEP test 10 judge stop 5
+STEP test 13 chapter length 44
+CHAPTER test 2 84 16
+ok
+test_definition_and_lines (__main__.TestCodeFinder.test_definition_and_lines) ... ok
+test_non_code_unchanged (__main__.TestCodeFinder.test_non_code_unchanged) ... ok
+test_rebuild_bodies_from_parts (__main__.TestCodeFinder.test_rebuild_bodies_from_parts) ... ok
+test_c_structural (__main__.TestCodeIndex.test_c_structural) ... ok
+test_c_unbalanced_falls_back (__main__.TestCodeIndex.test_c_unbalanced_falls_back) ... ok
+test_python_ast_no_execution (__main__.TestCodeIndex.test_python_ast_no_execution) ... ok
+test_query_identifiers (__main__.TestCodeIndex.test_query_identifiers) ... ok
+test_syntax_error_falls_back (__main__.TestCodeIndex.test_syntax_error_falls_back) ... ok
+test_measurement (__main__.TestDedup.test_measurement) ... ok
+test_relations (__main__.TestDedup.test_relations) ... ok
+test_overlap_and_distinct (__main__.TestDistinctPassages.test_overlap_and_distinct) ... ok
+test_meta_statements (__main__.TestMeta.test_meta_statements) ... ok
+test_parallel_path_verifies_every_row (__main__.TestParallel.test_parallel_path_verifies_every_row) ... STEP par 1 chapter stop 78
+BATCH par 6 judge 0.02
+CHAPTER par 1 84 7
+STEP par 8 chapter stop 78
+BATCH par 6 judge 0.02
+CHAPTER par 2 84 14
+ok
+test_batch_validation (__main__.TestParsing.test_batch_validation) ... ok
+test_malformed_single_is_rejection (__main__.TestParsing.test_malformed_single_is_rejection) ... ok
+test_hash_seed_independent (__main__.TestRankDeterminism.test_hash_seed_independent) ... ok
+test_gate_identifiers (__main__.TestRiskAndGate.test_gate_identifiers) ... ok
+test_gate_numbers_and_words (__main__.TestRiskAndGate.test_gate_numbers_and_words) ... ok
+test_risk_levels (__main__.TestRiskAndGate.test_risk_levels) ... ok
+test_batch_and_individual_fallback (__main__.TestVerifier.test_batch_and_individual_fallback) ... ok
+test_cache_scope (__main__.TestVerifier.test_cache_scope) ... ok
+test_gate_reject_without_call (__main__.TestVerifier.test_gate_reject_without_call) ... ok
+test_high_risk_single_and_unsupported (__main__.TestVerifier.test_high_risk_single_and_unsupported) ... ok
+test_liar_verifier_fails_closed (__main__.TestVerifier.test_liar_verifier_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.400s
+
+OK

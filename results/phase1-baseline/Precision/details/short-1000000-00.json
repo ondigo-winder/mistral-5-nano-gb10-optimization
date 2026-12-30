@@ -1,0 +1,55 @@
+{
+  "tag": "short-1000000-00",
+  "q": "In alice.txt, What was the exact label on the empty jar of marmalade Alice took from the shelf? Preserve capitals.",
+  "expected": "ORANGE MARMALADE",
+  "path": "alice.txt",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "ORANGE MARMALADE",
+        "path": "alice.txt",
+        "line": 101,
+        "quote": "passed; it was labelled \u201cORANGE MARMALADE\u201d, but to her great",
+        "sha256": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.6992051840061322,
+      "prompt_hash": "47b025e825c69631f35c89f2485e5c2319dcb9b25b9d2d4feab7a66926ee5a8c",
+      "finish": "stop",
+      "ttft": 0.406561444979161,
+      "generated": 9,
+      "cached": 1002240,
+      "n": 1002514,
+      "decode_tps": 27.33699352871749
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.8240996280219406,
+      "prompt_hash": "981b624cc0c51a5308da78e21adff697b9456a812ca6972eceeeec3efa359fb9",
+      "finish": "stop",
+      "ttft": 0.33462200302165,
+      "generated": 14,
+      "cached": 1000704,
+      "n": 1000904,
+      "decode_tps": 26.55892595701853
+    }
+  ],
+  "checks": [
+    {
+      "claim": "ORANGE MARMALADE",
+      "path": "alice.txt",
+      "start": 85,
+      "quote": "passed; it was labelled \u201cORANGE MARMALADE\u201d, but to her great",
+      "accepted": true
+    }
+  ],
+  "elapsed": 1.6987228220095858,
+  "rank": 0
+}

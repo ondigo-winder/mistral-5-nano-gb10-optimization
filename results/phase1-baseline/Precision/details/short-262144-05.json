@@ -1,0 +1,55 @@
+{
+  "tag": "short-262144-05",
+  "q": "In pretzel.txt, How many years from the Effective Date until the initial term shall expire? Copy the spelled number, parenthetical digits and unit.",
+  "expected": "twenty (20) years",
+  "path": "pretzel.txt",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "twenty (20) years",
+        "path": "pretzel.txt",
+        "line": 377,
+        "quote": " The term of this Agreement shall commence on the Effective Date of this Agreement and shall expire twenty (20) years from the effective date of this Agreement. References in this Agreement to the term of this Agreement mean the initial term and any renewal term.",
+        "sha256": "ca02d0f9455e83d2cee718324bea3e4604f025a1c8c065a662d4dbbb3b299571"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 1.1506650919327512,
+      "prompt_hash": "51a7823c521c15ecf3f79d503f69632dde4be2f59423d8f137d115ff7ca7b626",
+      "finish": "stop",
+      "ttft": 0.8145075510255992,
+      "generated": 10,
+      "cached": 262272,
+      "n": 264197,
+      "decode_tps": 26.773161106880643
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.8095330210635439,
+      "prompt_hash": "6870150eeb938fd623e8078da5e4575f1408ca736fc346e9c11a7b51b98f76da",
+      "finish": "stop",
+      "ttft": 0.32862546702381223,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262793,
+      "decode_tps": 27.032222494317413
+    }
+  ],
+  "checks": [
+    {
+      "claim": "twenty (20) years",
+      "path": "pretzel.txt",
+      "start": 370,
+      "quote": "The term of this Agreement shall commence on the Effective Date of this Agreement and shall expire twenty (20) years from the effective date of this Agreement. References in this Agreement to the term of this Agreement mean the initial term and any renewal term.",
+      "accepted": true
+    }
+  ],
+  "elapsed": 2.062254899996333,
+  "rank": 0
+}

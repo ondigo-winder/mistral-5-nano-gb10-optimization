@@ -1,0 +1,55 @@
+{
+  "tag": "short-262144-19",
+  "q": "In rfc8259.txt, What Unicode code point in parentheses represents the byte order mark? Omit parentheses.",
+  "expected": "U+FEFF",
+  "path": "rfc8259.txt",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "U+FEFF",
+        "path": "rfc8259.txt",
+        "line": 502,
+        "quote": "   Implementations MUST NOT add a byte order mark (U+FEFF) to the",
+        "sha256": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.9235537420026958,
+      "prompt_hash": "f26cad2f8be193779fb7e7cea877538f1aa34dbee3e65c37da3c8fe38a810ef6",
+      "finish": "stop",
+      "ttft": 0.6632510609924793,
+      "generated": 8,
+      "cached": 262272,
+      "n": 263900,
+      "decode_tps": 26.891770660346218
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.113674395950511,
+      "prompt_hash": "e3a743597707319ecd13ecefe9f7ad9676b5b3304f5dd5ffacee47d4c263932e",
+      "finish": "stop",
+      "ttft": 0.2888799939537421,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262676,
+      "decode_tps": 25.460890555465074
+    }
+  ],
+  "checks": [
+    {
+      "claim": "U+FEFF",
+      "path": "rfc8259.txt",
+      "start": 499,
+      "quote": "Implementations MUST NOT add a byte order mark (U+FEFF) to the",
+      "accepted": true
+    }
+  ],
+  "elapsed": 2.14200662903022,
+  "rank": 0
+}

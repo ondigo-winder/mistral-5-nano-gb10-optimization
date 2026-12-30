@@ -1,0 +1,55 @@
+{
+  "tag": "short-1000000-07",
+  "q": "In pretzel.txt, What understatement threshold makes Franchisee bear the cost of the audit? Copy the spelled percentage and parenthetical percentage.",
+  "expected": "two percent (2%)",
+  "path": "pretzel.txt",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "two percent (2%)",
+        "path": "pretzel.txt",
+        "line": 1357,
+        "quote": "Time, provided that if an audit disclosed an understatement of two percent (2%), as described above, Franchisee will bear the cost of the audit, including without limitation, the",
+        "sha256": "ca02d0f9455e83d2cee718324bea3e4604f025a1c8c065a662d4dbbb3b299571"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 2.40545101207681,
+      "prompt_hash": "62dfedc2666474970719b7461d5ac29b3d8985db98846e53adfd061ef2e2ae4e",
+      "finish": "stop",
+      "ttft": 2.2094526840373874,
+      "generated": 9,
+      "cached": 1000320,
+      "n": 1002170,
+      "decode_tps": 40.816674713627656
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 1.121578435995616,
+      "prompt_hash": "880b2ed1d1b7e907c5a42368a39248cdf87b9f5fe93e87f6ae31d01026618077",
+      "finish": "stop",
+      "ttft": 0.8344198479317129,
+      "generated": 14,
+      "cached": 1000320,
+      "n": 1000846,
+      "decode_tps": 45.27115169234302
+    }
+  ],
+  "checks": [
+    {
+      "claim": "two percent (2%)",
+      "path": "pretzel.txt",
+      "start": 1357,
+      "quote": "Time, provided that if an audit disclosed an understatement of two percent (2%), as described above, Franchisee will bear the cost of the audit, including without limitation, the",
+      "accepted": true
+    }
+  ],
+  "elapsed": 3.6802058439934626,
+  "rank": 0
+}

@@ -1,0 +1,55 @@
+{
+  "tag": "short-262144-20",
+  "q": "In rfc8259.txt, Which non-number value listed beside Infinity is not permitted?",
+  "expected": "NaN",
+  "path": "rfc8259.txt",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "NaN",
+        "path": "rfc8259.txt",
+        "line": 384,
+        "quote": "   as Infinity and NaN) are not permitted.",
+        "sha256": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.8615637449547648,
+      "prompt_hash": "8f1f86e2b44a20d87e3f88ed71327f2b2e9c0c06dd0df9b5a97db255eaa2678e",
+      "finish": "stop",
+      "ttft": 0.764961926965043,
+      "generated": 6,
+      "cached": 262272,
+      "n": 263947,
+      "decode_tps": 51.75886027871632
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.6646337680285797,
+      "prompt_hash": "a181586df096cc07b69a3c3d50fb4f1875fd1c690df48940720b6f109001ec55",
+      "finish": "stop",
+      "ttft": 0.3351389600429684,
+      "generated": 22,
+      "cached": 262272,
+      "n": 262743,
+      "decode_tps": 63.73393295143227
+    }
+  ],
+  "checks": [
+    {
+      "claim": "NaN",
+      "path": "rfc8259.txt",
+      "start": 373,
+      "quote": "Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are not permitted.",
+      "accepted": true
+    }
+  ],
+  "elapsed": 1.5796914929524064,
+  "rank": 0
+}

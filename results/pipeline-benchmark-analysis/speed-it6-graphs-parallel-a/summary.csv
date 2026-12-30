@@ -1,0 +1,3 @@
+profile,tokens,short_old,short_new,short_n,reports,old_links,links,anchors,old_found,found,old_in_range,in_range,old_all_chapters,all_chapters,short_old_seconds,short_seconds,long_old_seconds,long_seconds,long_old_calls,long_calls,long_old_judge_calls,long_judge_calls,old_repetition,repetition
+Speed,262144,20,20,21,4,22,21,24,24,23,3,4,1,3,1.63,1.58,78.33,49.52,69.0,74.5,55.0,62.0,0.14,0.07
+Speed,1000000,19,20,21,6,28,31,36,35,33,4,6,1,6,3.5,3.52,118.75,117.31,81.0,100.5,68.5,84.0,0.1,0.06

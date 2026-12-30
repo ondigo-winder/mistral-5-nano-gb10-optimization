@@ -1,0 +1,10 @@
+profile,run,stage,calls,p50_seconds,p95_seconds,median_ttft,median_decode_tps,generated_tokens
+Speed,new,chapter,151,3.665,9.747,0.798,52.267,27573
+Speed,new,chapter-code,16,5.211,10.322,0.429,46.353,4167
+Speed,new,judge,981,3.352,9.234,2.652,28.369,15821
+Speed,new,recover,9,3.177,8.195,0.758,57.678,1939
+Speed,new,recover-code,2,7.273,7.375,0.469,43.173,589
+Speed,new,short,46,1.469,2.497,1.33,42.962,318
+Speed,old,chapter,164,3.175,7.545,0.607,53.938,26806
+Speed,old,judge,841,0.975,1.174,0.697,53.688,13778
+Speed,old,short,46,1.52,2.492,1.38,42.717,331

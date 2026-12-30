@@ -1,0 +1,55 @@
+{
+  "tag": "short-1000000-12",
+  "q": "In Lib/concurrent/futures/thread.py, What exception class is raised if max_workers is less than or equal to zero?",
+  "expected": "ValueError",
+  "path": "Lib/concurrent/futures/thread.py",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "ValueError",
+        "path": "Lib/concurrent/futures/thread.py",
+        "line": 148,
+        "quote": "            raise ValueError(\"max_workers must be greater than 0\")",
+        "sha256": "f3d22b2712ef11ca556935252253338ddf15245e37d743ad7ebda0b8fafc6799"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.3322031300049275,
+      "prompt_hash": "cb35db27ff7571c94e9b9513003763a8f4f1c4c1672d98de76263c7fc2dc68bd",
+      "finish": "stop",
+      "ttft": 0.14353093295358121,
+      "generated": 6,
+      "cached": 1001856,
+      "n": 1001875,
+      "decode_tps": 26.500989961119032
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.723605164908804,
+      "prompt_hash": "7eb277919ff589c6f4e0f75f0ce2610cc72a647c65cc5343d96f451326f30550",
+      "finish": "stop",
+      "ttft": 0.2397311069071293,
+      "generated": 14,
+      "cached": 1000704,
+      "n": 1000815,
+      "decode_tps": 26.866495082807283
+    }
+  ],
+  "checks": [
+    {
+      "claim": "ValueError",
+      "path": "Lib/concurrent/futures/thread.py",
+      "start": 148,
+      "quote": "raise ValueError(\"max_workers must be greater than 0\")",
+      "accepted": true
+    }
+  ],
+  "elapsed": 1.236709858989343,
+  "rank": 0
+}

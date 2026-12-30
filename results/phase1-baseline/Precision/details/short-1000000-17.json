@@ -1,0 +1,55 @@
+{
+  "tag": "short-1000000-17",
+  "q": "In rfc8259.txt, Which character encoding MUST be used for JSON text exchanged between systems outside a closed ecosystem?",
+  "expected": "UTF-8",
+  "path": "rfc8259.txt",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "UTF-8",
+        "path": "rfc8259.txt",
+        "line": 494,
+        "quote": "   ecosystem MUST be encoded using UTF-8 [RFC3629].",
+        "sha256": "ba2bc60689a4d8d415d5f0849f6ea2b5d3779165502961eb1ab0cfcef0de61f9"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.49698301299940795,
+      "prompt_hash": "617188c1344a60db2385dffe954360487594cc16d62fe87db6a3cd255fceb2db",
+      "finish": "stop",
+      "ttft": 0.283264791010879,
+      "generated": 7,
+      "cached": 1001856,
+      "n": 1002011,
+      "decode_tps": 28.07434922569233
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.7306587770581245,
+      "prompt_hash": "bbfdfe4db755d09733b662840d73031fe1058ba69a91fff2e9cbbeadf8bc43dd",
+      "finish": "stop",
+      "ttft": 0.24932432803325355,
+      "generated": 14,
+      "cached": 1000704,
+      "n": 1000822,
+      "decode_tps": 27.008247646385016
+    }
+  ],
+  "checks": [
+    {
+      "claim": "UTF-8",
+      "path": "rfc8259.txt",
+      "start": 478,
+      "quote": "JSON text exchanged between systems that are not part of a closed ecosystem MUST be encoded using UTF-8 [RFC3629].",
+      "accepted": true
+    }
+  ],
+  "elapsed": 1.4044378619873896,
+  "rank": 0
+}

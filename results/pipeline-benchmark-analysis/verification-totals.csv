@@ -1,0 +1,4 @@
+reports,run,accept,batch,batch_accept,batch_items,batch_reject,cache_hits,fallback,gate_reject,high,judge_generated,judge_new_prompt_tokens,judge_seconds,low,meta_skip,reject,single
+11,speed-it4,501,33,67,101,20,16,14,70,564,12285,286517,578.9,178,171,241,555
+11,precision-it4,490,36,52,104,48,0,4,31,500,12313,286109,782.8,184,144,194,549
+11,speed-it2,595,40,55,118,48,20,15,49,755,17477,402878,801.5,217,,377,785

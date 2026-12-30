@@ -1,0 +1,55 @@
+{
+  "tag": "short-262144-02",
+  "q": "In alice.txt, What food did the three little sisters live on according to the Dormouse? Lowercase noun.",
+  "expected": "treacle",
+  "path": "alice.txt",
+  "review": {
+    "status": "literal_match",
+    "citations": [
+      {
+        "value": "treacle",
+        "path": "alice.txt",
+        "line": 1806,
+        "quote": "\u201cThey lived on treacle,\u201d said the Dormouse, after thinking a minute or",
+        "sha256": "efc910929277837dad68be0f08211569280f3c5aa8cf0e548f2717abedc26d52"
+      }
+    ]
+  },
+  "correct": true,
+  "calls": [
+    {
+      "stage": "short",
+      "seconds": 0.9314146159449592,
+      "prompt_hash": "f6fcb18cfafd463805de6ff11d82026cdb5144570b6b48d2ba348b587c83f0a4",
+      "finish": "stop",
+      "ttft": 0.7542692389106378,
+      "generated": 6,
+      "cached": 262272,
+      "n": 264121,
+      "decode_tps": 28.225404939758963
+    },
+    {
+      "stage": "judge",
+      "sample": "",
+      "seconds": 0.8069152990356088,
+      "prompt_hash": "33c7cdfe5a673be18cf9dc713cbeaac5db7d28d037f9a5b20178c5e720e39697",
+      "finish": "stop",
+      "ttft": 0.3226009550271556,
+      "generated": 14,
+      "cached": 262272,
+      "n": 262772,
+      "decode_tps": 26.84207098308263
+    }
+  ],
+  "checks": [
+    {
+      "claim": "treacle",
+      "path": "alice.txt",
+      "start": 1800,
+      "quote": "\u201cThey lived on treacle,\u201d said the Dormouse, after thinking a minute or",
+      "accepted": true
+    }
+  ],
+  "elapsed": 1.8395197769859806,
+  "rank": 0
+}

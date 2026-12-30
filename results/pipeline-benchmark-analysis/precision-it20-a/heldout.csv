@@ -1,0 +1,13 @@
+profile,case,kind,words,status,seconds,calls,judge_calls,links,found,anchors,chapter_words,repetition,correct,expected
+Precision,held-long-p1-encoder,long,991,checked,154.96,85,78,3,4,5,310/323/358,0.137,,
+Precision,held-long-p2-encoder,long,978,checked,103.32,106,88,4,4,5,355/289/334,0.036,,
+Precision,held-short-00,short,,literal_match,3.06,2,,,,,,,True,nan
+Precision,held-short-01,short,,literal_match,3.53,2,,,,,,,True,Expecting property name enclosed in double quotes
+Precision,held-short-02,short,,literal_match,3.56,2,,,,,,,True,JSONDecoder
+Precision,held-short-03,short,,literal_match,3.2,2,,,,,,,True,9000
+Precision,held-short-04,short,,literal_match,2.35,2,,,,,,,True,TransactionManagementError
+Precision,held-short-05,short,,literal_match,3.87,2,,,,,,,True,Invalid control character at
+Precision,held-short-06,short,,literal_match,3.34,2,,,,,,,True,False
+Precision,held-short-07,short,,literal_match,3.02,2,,,,,,,True,False
+Precision,held-short-08,short,,literal_match,3.52,2,,,,,,,True,NUMBER_RE
+Precision,held-short-09,short,,abstain,4.06,2,,,,,,,True,UNKNOWN

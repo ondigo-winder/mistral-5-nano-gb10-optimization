@@ -1,0 +1,5 @@
+profile,case,old_seconds,seconds,old_calls,calls,old_judge_calls,judge_calls,old_judge_tokens,judge_tokens,old_judge_seconds,judge_seconds,batch_calls,batch_items,fallbacks,gate_rejects,cache_hits,accepted,rejected,old_accepted,old_words,words,old_in_range,in_range,old_all_chapters,all_chapters,chapter_words,old_chapter_words,status,old_links,links,old_found,found,old_repetition,repetition,recovery_calls,dedup_drops
+Precision,long-1000000-code,216.86,379.05,86,101,65,68,934,1050,76.2,80.5,2,4,0,19,3,54,38,40,673,841,False,False,False,False,122/363/356,156/239/278,review,6,6,6,6,0.2,0.093,12,64
+Precision,long-1000000-contract,135.62,218.69,55,71,45,48,638,791,53.0,61.5,1,3,0,0,0,39,11,42,978,870,True,True,True,False,141/365/364,297/315/366,review,6,6,6,6,0.143,0.051,4,70
+Precision,long-1000000-general,188.55,266.67,68,106,51,97,714,2444,63.9,162.8,10,39,0,0,0,62,64,37,688,1005,False,True,False,True,286/361/358,341/216/131,checked,4,5,6,6,0.054,0.0,0,10
+Precision,long-1000000-tech,144.84,233.49,65,91,52,66,728,1068,59.0,82.4,2,5,0,4,0,54,19,51,898,854,True,True,False,False,275/343/236,269/318/311,review,5,4,6,6,0.078,0.037,8,85

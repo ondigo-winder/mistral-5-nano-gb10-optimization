@@ -1,0 +1,90 @@
+Write an engineering review explaining how the thread pool chooses its default, handles invalid arguments and initializer failure. Then trace cache defaults, ordering on reads, insertion, eviction and the zero frequency edge case across Django files. Include test scenarios that distinguish paths. Separate proposed tests from implemented behavior.
+
+max_workers defaults to min(32, (os.cpu_count() or 1) + 4) when omitted. [S1]
+
+A value of max_workers <= 0 raises ValueError("max_workers must be greater than 0"). [S1]
+
+The initializer must be callable or a TypeError is raised. [S1]
+
+Proposed test: verify the default cap and the ValueError for zero or negative max_workers. [S1]
+
+self._broken = ('A thread initializer failed, the thread pool is not usable anymore') [S4]
+
+raise RuntimeError('cannot schedule new futures after shutdown') [S7]
+
+The `BaseCache` constructor reads `max_entries` from `params.get("max_entries", options.get("MAX_ENTRIES", 300))`, so the default is 300 when neither key is supplied. [S8]
+
+It converts that value with `int(max_entries)` and falls back to `self._max_entries = 300` if conversion raises `ValueError` or `TypeError`. [S8]
+
+The constructor similarly reads `cull_frequency` from `params.get("cull_frequency", options.get("CULL_FREQUENCY", 3))`, defaulting to 3. [S8]
+
+It converts that value with `int(cull_frequency)` and falls back to `self._cull_frequency = 3` on `ValueError` or `TypeError`. [S8]
+
+The excerpt does not show how `LocMemCache._cull()` uses these values, so any claim about eviction behavior or the zero-frequency edge case is not supported here. [S8]
+
+Proposed test: instantiate `BaseCache` with `params={}` and assert `self._max_entries == 300` and `self._cull_frequency == 3`. [S8]
+
+Proposed test: pass `params={"max_entries": "bad", "cull_frequency": "bad"}` and assert both attributes fall back to 300 and 3. [S8]
+
+Proposed test: pass `params={"max_entries": 10, "cull_frequency": 0}` and assert the attributes become 10 and 0, without inferring eviction behavior. [S8]
+
+The constructor reads `max_entries` from `params.get("max_entries", options.get("MAX_ENTRIES", 300))`. [S11]
+
+It converts that value with `int(max_entries)`. [S10]
+
+If conversion raises `ValueError` or `TypeError`, it sets `self._max_entries = 300`. [S10]
+
+It reads `cull_frequency` from `params.get("cull_frequency", options.get("CULL_FREQUENCY", 3))`. [S10]
+
+It converts that value with `int(cull_frequency)`. [S10]
+
+If conversion raises `ValueError` or `TypeError`, it sets `self._cull_frequency = 3`. [S10]
+
+It also sets `self.key_prefix = params.get("KEY_PREFIX", "")`. [S10]
+
+It sets `self.version = params.get("VERSION", 1)`. [S10]
+
+It sets `self.key_func = get_key_func(params.get("KEY_FUNCTION"))`. [S10]
+
+max_entries = params.get("max_entries", options.get("MAX_ENTRIES", 300)) [S11]
+
+cull_frequency = params.get("cull_frequency", options.get("CULL_FREQUENCY", 3)) [S11]
+
+_cull() clears both the cache and expiration metadata when the cull frequency is zero. [S13]
+
+Otherwise, it removes a number of entries equal to the cache length divided by the cull frequency. [S13]
+
+Each removal uses popitem() and deletes the corresponding expiration entry. [S13]
+
+The `get` method validates the key and acquires `self._lock`. [S14]
+
+It checks `_has_expired(key)` and deletes expired entries, returning `default` when expired. [S14]
+
+Otherwise, it retrieves `pickled = self._cache[key]` and calls `self._cache.move_to_end(key, last=False)`. [S14]
+
+The method then returns `pickle.loads(pickled)` after releasing the lock. [S14]
+
+Proposed test: verify that `get` moves a retrieved key to the front and returns the unpickled value. [S14]
+
+get acquires self._lock, checks _has_expired(key), deletes expired entries and returns default when expired. [S19]
+
+[S1] Lib/concurrent/futures/thread.py L127-150
+[S2] Lib/concurrent/futures/thread.py L190-213
+[S3] Lib/concurrent/futures/thread.py L141-164
+[S4] Lib/concurrent/futures/thread.py L202-225
+[S5] Lib/concurrent/futures/thread.py L122-145
+[S6] Lib/concurrent/futures/thread.py L78-101
+[S7] Lib/concurrent/futures/thread.py L148-171
+[S8] django/core/cache/backends/base.py L64-87
+[S9] Lib/concurrent/futures/thread.py L160-183
+[S10] django/core/cache/backends/base.py L71-94
+[S11] django/core/cache/backends/base.py L65-88
+[S12] Lib/concurrent/futures/thread.py L111-134
+[S13] django/core/cache/backends/locmem.py L85-108
+[S14] django/core/cache/backends/locmem.py L22-45
+[S15] django/core/cache/backends/locmem.py L86-109
+[S16] django/core/cache/backends/locmem.py L43-66
+[S17] django/core/cache/backends/locmem.py L39-62
+[S18] django/core/cache/backends/locmem.py L112-117
+[S19] django/core/cache/backends/locmem.py L36-59
+[S20] django/core/cache/backends/locmem.py L71-94

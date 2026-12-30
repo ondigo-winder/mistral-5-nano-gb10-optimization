@@ -1,0 +1,93 @@
+Review JSON parsing in CPython across Python and C implementations. Trace decode versus raw_decode, starting whitespace, invalid input and trailing data, non-finite constants, the role of strict, and how to reject nonstandard values. Include a matrix of at least six proposed tests. Distinguish tests you propose from existing tests. No claims of executing code.
+
+raw_decode decodes a JSON document from a string beginning with a JSON document and returns a 2-tuple containing the Python representation and the index in the string where the document ended. [S1]
+
+This can be used to decode a JSON document from a string that may have extraneous data at the end. [S1]
+
+The decode method calls raw_decode with the index after leading whitespace, then checks whether the end index equals the string length. [S1]
+
+If the end index differs from the string length, decode raises JSONDecodeError with the message "Extra data", the original string, and the end index. [S1]
+
+The raw_decode method calls scan_once on the string and starting index, and returns the scanned object together with the end index. [S1]
+
+If scan_once raises StopIteration, raw_decode raises JSONDecodeError with the message "Expecting value", the string, and the value carried by the exception. [S1]
+
+Proposed test: verify that raw_decode returns the decoded object and the index where the document ended. [S1]
+
+Proposed test: verify that raw_decode raises JSONDecodeError with "Expecting value" when scan_once raises StopIteration. [S1]
+
+The JSONDecoder constructor accepts a strict keyword argument. [S2]
+
+When strict is false, control characters are allowed inside strings. [S2]
+
+Control characters in this context have character codes in the 0-31 range. [S2]
+
+Examples include tab, newline, carriage return, and null. [S2]
+
+The constructor also accepts a parse_constant keyword argument. [S2]
+
+If specified, it is called with one of these strings: -Infinity, Infinity, or NaN. [S2]
+
+This can be used to raise an exception if invalid JSON numbers are encountered. [S2]
+
+A proposed test could verify that strict=false permits control characters inside strings. [S2]
+
+A proposed test could verify that parse_constant can raise an exception for invalid JSON numbers. [S2]
+
+raw_decode is the lower-level JSON decoding method. [S12]
+
+It takes a string and an optional starting index, then returns a tuple containing the decoded Python object and the index where decoding ended. [S13]
+
+The excerpt shows a test for negative indices, where raw_decode is called with a string of 42 'a' characters and a starting index of -50000, expecting a ValueError. [S12]
+
+Another test checks the integer string conversion length limitation, where a string of 5000 '1' characters is successfully parsed, but a string of 5001 characters raises a ValueError. [S12]
+
+Proposed tests include verifying that raw_decode handles negative indices correctly and that it enforces the integer string conversion length limit. [S12]
+
+The `loads` function deserializes a JSON string, bytes, or bytearray into a Python object. [S15]
+
+It accepts a `cls` keyword argument to specify a custom `JSONDecoder` subclass; otherwise, the standard `JSONDecoder` is used. [S14]
+
+The `parse_constant` parameter is an optional function called with one of the strings `-Infinity`, `Infinity`, or `NaN`. [S16]
+
+This allows raising an exception if invalid JSON numbers are encountered. [S17]
+
+The function also supports `object_hook`, `parse_float`, `parse_int`, and `object_pairs_hook` for custom decoding behavior. [S14]
+
+If `cls` is `None` and no other custom hooks are provided, a default decoder is used. [S14]
+
+The excerpt describes JSON handling of non-finite numbers. [S18]
+
+The RFC does not permit infinite or NaN values, but by default the module accepts and outputs Infinity, -Infinity, and NaN as if they were valid JSON number literals. [S18]
+
+For example, json.dumps(float('-inf')) returns '-Infinity', json.dumps(float('nan')) returns 'NaN', and json.loads('-Infinity') and json.loads('NaN') return -inf and nan respectively. [S18]
+
+In the serializer, the allow_nan parameter can alter this behavior. [S18]
+
+In the deserializer, the parse_constant parameter can be used to alter this behavior. [S18]
+
+The excerpt does not provide details on how parse_constant should be implemented or what specific values it should return. [S18]
+
+A proposed test would be to verify that parse_constant can be used to reject nonstandard values such as Infinity, -Infinity, and NaN during deserialization. [S18]
+
+Another proposed test would be to check that allow_nan=False in the serializer raises a ValueError when attempting to serialize non-finite floats. [S19]
+
+[S1] Lib/json/decoder.py L337-357
+[S2] Lib/json/decoder.py L295-318
+[S3] Lib/json/scanner.py L43-66
+[S4] Modules/_json.c L862-885
+[S5] Modules/_json.c L358-381
+[S6] Lib/json/scanner.py L52-73
+[S7] Modules/_json.c L1092-1115
+[S8] Modules/_json.c L558-581
+[S9] Lib/json/scanner.py L23-46
+[S10] Modules/_json.c L859-882
+[S11] Modules/_json.c L700-723
+[S12] Lib/test/test_json/test_decode.py L106-129
+[S13] Lib/test/test_json/test_decode.py L117-135
+[S14] Lib/json/__init__.py L274-297
+[S15] Lib/json/__init__.py L295-318
+[S16] Lib/json/__init__.py L320-343
+[S17] Lib/json/__init__.py L322-345
+[S18] Doc/library/json.rst L589-612
+[S19] Doc/library/json.rst L160-183

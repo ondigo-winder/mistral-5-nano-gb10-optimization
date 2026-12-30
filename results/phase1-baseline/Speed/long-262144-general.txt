@@ -1,0 +1,120 @@
+Write a close reading of how ordinary objects and games become unreliable in Alice. Follow the fall, the tea party and the croquet game. Make each episode concrete. Contrast the three scenes, clearly marking interpretation and avoiding invented quotations.
+
+Alice takes down a jar from a shelf as she falls down the rabbit-hole. [S1]
+
+The jar is labelled "ORANGE MARMALADE" but is empty. [S1]
+
+She does not drop it because she fears killing somebody underneath. [S1]
+
+Instead, she puts it into one of the cupboards as she falls past it. [S1]
+
+Alice is falling down a rabbit-hole and wonders how many miles she has fallen. [S2]
+
+She estimates four thousand miles down, which would place her near the centre of the earth. [S2]
+
+She recalls learning this in schoolroom lessons, though there is no one to listen to her, so it is good practice to say it over. [S2]
+
+She then wonders what Latitude or Longitude she has reached, admitting she has no idea what either term means but thinking they are nice grand words to say. [S2]
+
+She wonders if she will fall right through the earth and come out among the Antipathies, people who walk with their heads downward. [S2]
+
+She is glad there is no one listening because the word does not sound right. [S2]
+
+She decides she will have to ask them what the name of the country is, such as New Zealand or Australia, and tries to curtsey as she speaks while falling through the air. [S2]
+
+She worries that an ignorant little girl asking such a question will be thought foolish, so she decides not to ask and hopes to see the answer written up somewhere. [S2]
+
+Alice takes down a jar from a shelf as she falls past it. [S3]
+
+The jar is labelled "ORANGE MARMALADE" but is empty, disappointing her. [S3]
+
+She does not drop it for fear of killing somebody underneath, so she puts it into one of the cupboards as she falls past it. [S3]
+
+The Dormouse explains that three sisters named Elsie, Lacie, and Tillie lived at the bottom of a well and learned to draw. [S4]
+
+Alice asks what they drew, and the Dormouse answers "Treacle" without considering the question. [S4]
+
+The Hatter interrupts to request a clean cup and suggests everyone move one place on. [S4]
+
+The seating rearrangement results in the Hatter gaining advantage while Alice is worse off because the March Hare upset the milk-jug into his plate. [S4]
+
+Alice cautiously asks where the sisters drew the treacle from, not wishing to offend the Dormouse again. [S4]
+
+The Dormouse begins a story about three little sisters named Elsie, Lacie, and Tillie who live at the bottom of a well. [S5]
+
+The March Hare and the Hatter pinch the Dormouse on both sides to wake it up before it tells the story. [S5]
+
+Alice pleads for the Dormouse to tell a story, and the Hatter warns that the Dormouse will fall asleep again before it is done. [S5]
+
+The Dormouse says it was not asleep and heard every word the others were saying. [S5]
+
+Alice asks what they live on, showing her interest in eating and drinking. [S6]
+
+The Dormouse answers that they live on treacle after thinking for a minute or two. [S6]
+
+Alice remarks that they couldn't have done that because they'd have been ill. [S6]
+
+The Dormouse agrees, saying they were very ill. [S6]
+
+Alice tries to imagine this extraordinary way of living but finds it too puzzling, so she asks why they lived at the bottom of a well. [S6]
+
+The March Hare then says, "Take some more tea," to Alice very earnestly. [S7]
+
+The three little sisters—Elsie, Lacie, and Tillie—live at the bottom of a well. [S8]
+
+They live on treacle, which Alice notes would make them ill, and the Dormouse agrees they were very ill. [S9]
+
+Alice asks why they lived at the bottom of a well, but the March Hare interrupts by offering her more tea. [S10]
+
+The Dormouse then explains they were learning to draw, and when Alice asks what they drew, the Dormouse answers "Treacle" without considering. [S8]
+
+Alice's croquet game transforms ordinary objects into unreliable participants. [S11]
+
+The balls are live hedgehogs, the mallets are live flamingoes, and the soldiers must double themselves up and stand on their hands and feet to make the arches. [S11]
+
+Alice finds the chief difficulty is managing her flamingo, whose body she tucks away comfortably under her arm with its legs hanging down. [S11]
+
+Alice's croquet mallet is a live flamingo, and its neck is unreliable because it twists itself round and looks up in her face with a puzzled expression, making her burst out laughing. [S13]
+
+This prevents her from giving the hedgehog a blow with its head. [S14]
+
+The hedgehog also unrolls itself and crawls away when she tries to begin again. [S15]
+
+Additionally, there is generally a ridge or furrow in the way wherever she wants to send the hedgehog to. [S16]
+
+Alice's Adventures in Wonderland presents a world where ordinary objects and games become unreliable through the fall, the tea party, and the croquet game. [S17]
+
+At the tea party, the March Hare, the Hatter, and the Dormouse sit at a table with no room, and the Hatter's watch tells the day of the month but not the time. [S18]
+
+In the croquet game, the Queen's ground is all ridges and furrows, the balls are live hedgehogs, the mallets are live flamingoes, and the soldiers must double themselves up to form arches. [S19]
+
+The Queen's croquet passage shows how the game becomes chaotic: the players quarrel, the Queen shouts "Off with his head!" or "Off with her head!" about once in a minute, and Alice feels uneasy because she does not know whether it is her turn. [S20]
+
+The Cheshire Cat appears and disappears, and the King and Queen argue about whether a cat's head can be cut off. [S21]
+
+The executioner says he has never cut off a head before, the King says anything with a head can be beheaded, and the Queen demands action in less than no time. [S21]
+
+Alice is appealed to by all three to settle the question, but she cannot make out what they say because they all speak at once. [S22]
+
+[S1] alice.txt L85-108
+[S2] alice.txt L106-127
+[S3] alice.txt L97-118
+[S4] alice.txt L1842-1865
+[S5] alice.txt L1779-1802
+[S6] alice.txt L1794-1817
+[S7] alice.txt L1795-1818
+[S8] alice.txt L1830-1853
+[S9] alice.txt L1807-1830
+[S10] alice.txt L1813-1836
+[S11] alice.txt L2070-2093
+[S12] alice.txt L734-755
+[S13] alice.txt L2092-2113
+[S14] alice.txt L2091-2113
+[S15] alice.txt L2094-2117
+[S16] alice.txt L2096-2119
+[S17] alice.txt L1254-1277
+[S18] alice.txt L1667-1690
+[S19] alice.txt L2084-2103
+[S20] alice.txt L2104-2127
+[S21] alice.txt L2204-2227
+[S22] alice.txt L2199-2222
